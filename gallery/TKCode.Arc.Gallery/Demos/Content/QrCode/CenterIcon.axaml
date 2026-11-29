@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.QrCodeCenterIconDemo">
+    <WrapPanel Orientation="Horizontal" ItemSpacing="24" LineSpacing="20" HorizontalAlignment="Center">
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://docs.tkcode.si"
+                        IconSource="avares://TKCode.Arc.Gallery/Assets/icon.png"
+                        ModuleShape="Rounded"
+                        AccessibleLabel="TKCode.Arc app icon QR code" />
+            <TextBlock Text="IconSource (auto ECC High)"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="otpauth://totp/TKCode:alex@acme.dev?secret=JBSWY3DPEHPK3PXP&amp;issuer=TKCode"
+                        ModuleShape="Dots"
+                        FinderShape="Circle"
+                        AccessibleLabel="Two-factor authentication setup QR code">
+                <arc:QrCode.CenterContent>
+                    <arc:ArcGlyph Data="{x:Static arc:ArcIcons.ShieldCheck}"
+                                  Size="22"
+                                  Foreground="{arc:ArcDesignTokenResource Accent}" />
+                </arc:QrCode.CenterContent>
+            </arc:QrCode>
+            <TextBlock Text="CenterContent (ArcGlyph)"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+    </WrapPanel>
+</UserControl>

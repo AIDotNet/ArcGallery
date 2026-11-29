@@ -37,7 +37,7 @@ public class GallerySmokeTests
             + GalleryCatalog.Blocks.AllEntries.Count() + GalleryCatalog.Screens.AllEntries.Count() + GalleryCatalog.Special.Sum(c => c.Entries.Length) + GalleryCatalog.Mobile.AllEntries.Count());
         GalleryCatalog.AllEntries.Select(e => e.ClassName).ShouldBeUnique();
         // The sidebar footer counts the whole Components section, extras included.
-        GalleryCatalog.ComponentCount.ShouldBe(GalleryCatalog.Count + 39);
+        GalleryCatalog.ComponentCount.ShouldBe(GalleryCatalog.Count + 40);
         GalleryCatalog.ComponentEntries.Count().ShouldBe(GalleryCatalog.ComponentCount);
     }
 

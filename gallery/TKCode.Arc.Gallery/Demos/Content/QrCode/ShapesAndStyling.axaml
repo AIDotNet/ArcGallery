@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.QrCodeShapesAndStylingDemo">
+    <WrapPanel Orientation="Horizontal" ItemSpacing="20" LineSpacing="20" HorizontalAlignment="Center">
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://github.com/AIDotNet/TKCode.Arc"
+                        Size="Small"
+                        ModuleShape="Square" />
+            <TextBlock Text="Square"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://github.com/AIDotNet/TKCode.Arc"
+                        Size="Small"
+                        ModuleShape="Rounded"
+                        FinderShape="Rounded"
+                        FinderBrush="{arc:ArcDesignTokenResource Accent}" />
+            <TextBlock Text="Rounded + Accent"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://github.com/AIDotNet/TKCode.Arc"
+                        Size="Small"
+                        ModuleShape="Dots"
+                        FinderShape="Circle" />
+            <TextBlock Text="Dots + Circle"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://github.com/AIDotNet/TKCode.Arc"
+                        Size="Small"
+                        ColorScheme="Adaptive" />
+            <TextBlock Text="Adaptive"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+    </WrapPanel>
+</UserControl>

@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.QrCodePreviewDemo">
+    <StackPanel Spacing="16" MaxWidth="440" HorizontalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <arc:QrCode x:Name="PreviewQr"
+                        Value="https://docs.tkcode.si"
+                        ModuleShape="Rounded"
+                        FinderShape="Rounded"
+                        FinderBrush="{arc:ArcDesignTokenResource Accent}"
+                        AccessibleLabel="TKCode.Arc documentation link" />
+            <StackPanel Spacing="10" VerticalAlignment="Center" Width="190">
+                <TextBlock Text="Live payload"
+                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                           FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                           Foreground="{arc:ArcDesignTokenResource Foreground}" />
+                <arc:Input x:Name="ValueInput"
+                           Text="https://docs.tkcode.si"
+                           Placeholder="Enter text or URL"
+                           Size="Small" />
+                <TextBlock x:Name="MetaText"
+                           FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                <arc:Button x:Name="CopySvgButton"
+                            Content="Copy SVG"
+                            Variant="Secondary"
+                            Size="Small"
+                            HorizontalAlignment="Left" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

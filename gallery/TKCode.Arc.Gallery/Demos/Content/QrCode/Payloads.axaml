@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.QrCodePayloadsDemo">
+    <StackPanel Spacing="14" MaxWidth="460" HorizontalAlignment="Center">
+        <arc:SegmentedControl x:Name="KindPicker" HorizontalAlignment="Center" SelectedIndex="0">
+            <arc:SegmentedOption Label="Wi-Fi" Value="wifi" />
+            <arc:SegmentedOption Label="2FA TOTP" Value="totp" />
+            <arc:SegmentedOption Label="vCard" Value="vcard" />
+            <arc:SegmentedOption Label="Geo" Value="geo" />
+        </arc:SegmentedControl>
+
+        <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
+            <arc:QrCode x:Name="PayloadQr" Size="Small" />
+            <Border Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                    BorderBrush="{arc:ArcDesignTokenResource Border}"
+                    BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                    CornerRadius="{arc:ArcDesignTokenResource RadiusStep12}"
+                    Padding="12"
+                    Width="250"
+                    VerticalAlignment="Center">
+                <TextBlock x:Name="PayloadText"
+                           FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                           TextWrapping="Wrap" />
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.QrCodeStatusOverlaysDemo">
+    <StackPanel Spacing="16" HorizontalAlignment="Center">
+        <arc:SegmentedControl x:Name="StatusPicker" HorizontalAlignment="Center" SelectedIndex="1">
+            <arc:SegmentedOption Label="Active" Value="Active" />
+            <arc:SegmentedOption Label="Expired" Value="Expired" />
+            <arc:SegmentedOption Label="Loading" Value="Loading" />
+            <arc:SegmentedOption Label="Scanned" Value="Scanned" />
+            <arc:SegmentedOption Label="Error" Value="Error" />
+        </arc:SegmentedControl>
+
+        <arc:QrCode x:Name="SessionQr"
+                    Value="https://acme.dev/login/session-01"
+                    Status="Expired"
+                    HorizontalAlignment="Center"
+                    AccessibleLabel="Sign-in session QR code" />
+
+        <TextBlock x:Name="EventLog"
+                   Text="Click Refresh on Expired or Error to issue a new session token."
+                   HorizontalAlignment="Center"
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+    </StackPanel>
+</UserControl>

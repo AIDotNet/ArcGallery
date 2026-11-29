@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.QrCodeSizesAndVariantsDemo">
+    <WrapPanel Orientation="Horizontal" ItemSpacing="20" LineSpacing="20" HorizontalAlignment="Center">
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://docs.tkcode.si" Size="Small" />
+            <TextBlock Text="Small (128)"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://docs.tkcode.si" Size="Medium" />
+            <TextBlock Text="Medium (180)"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <arc:QrCode Value="https://docs.tkcode.si" Size="Small" Variant="Borderless" />
+            <TextBlock Text="Borderless"
+                       HorizontalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+    </WrapPanel>
+</UserControl>

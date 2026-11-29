@@ -44456,6 +44456,126 @@
         <source>Raised whenever `SelectedIndex` changes.</source>
         <target>每当 `SelectedIndex` 发生变化时触发。</target>
       </trans-unit>
+      <trans-unit id="QrCode">
+        <source>Generates and renders a scannable ISO/IEC 18004 QR Code with Arc tokens, optional centered logo excavation, configurable module and finder geometry, and built-in `Status` overlays (loading, expired, scanned, and error). In `Scannable` mode (the default), the symbol maintains dark modules on a light surface in both light and dark themes so every camera and hardware scanner reads it reliably. Switching `ColorScheme` to `Adaptive` binds modules and surface to the active theme's foreground and surface tokens.</source>
+        <target>基于 Arc 设计令牌生成并渲染符合 ISO/IEC 18004 标准的二维码，支持可选中心图标安全挖空、可配置的模块与定位角几何形状，以及内置的 `Status` 状态遮罩（加载中、已过期、已扫描与错误）。默认 `Scannable` 模式下在浅色和深色主题下均保持深码浅底，确保各类相机和扫码枪稳定识别；将 `ColorScheme` 切换为 `Adaptive` 可使模块与背景跟随当前主题的前景和表面令牌。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Value">
+        <source>Text or URI encoded into the QR code. Null or empty enters the `:empty` state.</source>
+        <target>要编码到二维码中的文本或 URI。为 null 或空字符串时进入 `:empty` 状态。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.ErrorCorrectionLevel">
+        <source>Requested ISO/IEC 18004 error correction level (default `Medium`).</source>
+        <target>请求的 ISO/IEC 18004 纠错等级（默认 `Medium`）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.BoostErrorCorrection">
+        <source>When true (the default), upgrades the error correction level automatically if a higher level fits in the same symbol version, and ensures at least `High` when a centered icon is shown.</source>
+        <target>为 true（默认）时，若同一符号版本下可容纳更高等级则自动提升纠错等级，并在显示中心图标时确保纠错等级至少为 `High`。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.MinVersion">
+        <source>Smallest QR code version to use (1–40, default 1).</source>
+        <target>允许使用的最小二维码版本（1–40，默认 1）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.MaxVersion">
+        <source>Largest QR code version to use (1–40, default 40).</source>
+        <target>允许使用的最大二维码版本（1–40，默认 40）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.QuietZoneModules">
+        <source>Quiet zone margin around the symbol in modules (ISO standard: 4; clamped to 0–8).</source>
+        <target>符号四周以模块数为单位的静区留白（ISO 标准为 4；限制在 0–8 之间）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Size">
+        <source>Preset outer dimension: `Small` (128), `Medium` (180, default), or `Large` (240).</source>
+        <target>预设外部尺寸：`Small`（128）、`Medium`（180，默认）或 `Large`（240）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Variant">
+        <source>Visual framing: `Bordered` (card frame, default) or `Borderless`.</source>
+        <target>视觉外框样式：`Bordered`（卡片边框，默认）或 `Borderless`（无边框）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.ModuleShape">
+        <source>Geometry of individual data modules: `Square` (default), `Rounded`, or `Dots`.</source>
+        <target>单个数据模块的几何形状：`Square`（默认）、`Rounded` 或 `Dots`。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.FinderShape">
+        <source>Geometry of the three corner finder patterns (default `Auto`).</source>
+        <target>三个角落定位图案的几何形状（默认 `Auto`）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.FinderBrush">
+        <source>Optional brush for the three corner finder patterns; null draws them with `Foreground`.</source>
+        <target>三个角落定位图案的可选画刷；为 null 时使用 `Foreground` 绘制。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.ColorScheme">
+        <source>Default color behavior across light and dark themes (default `Scannable`).</source>
+        <target>在浅色与深色主题下的默认配色行为（默认 `Scannable`）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.IconSource">
+        <source>Optional centered logo image loaded asynchronously via `ArcImage`.</source>
+        <target>可选的中心 Logo 图片，通过 `ArcImage` 异步加载。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.CenterContent">
+        <source>Optional custom content centered inside the QR code; takes precedence over `IconSource`.</source>
+        <target>可选的二维码中心自定义内容；优先于 `IconSource` 显示。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.CenterContentTemplate">
+        <source>Data template used to display `CenterContent`.</source>
+        <target>用于显示 `CenterContent` 的数据模板。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.IconScale">
+        <source>Centered icon diameter as a fraction of the symbol side length (default 0.22; clamped to 0.10–0.30).</source>
+        <target>中心图标直径占符号边长的比例（默认 0.22；限制在 0.10–0.30 之间）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.IconPadding">
+        <source>Padding around the centered icon inside its excavated quiet badge (default 4).</source>
+        <target>中心图标在挖空静区徽章内的内边距（默认 4）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Status">
+        <source>Operational lifecycle status (default `Active`).</source>
+        <target>运行生命周期状态（默认 `Active`）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.StatusContent">
+        <source>Optional custom content replacing the built-in status overlay when `Status` is not `Active`.</source>
+        <target>当 `Status` 不为 `Active` 时，用于替换内置状态遮罩的可选自定义内容。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.StatusContentTemplate">
+        <source>Data template used to display `StatusContent`.</source>
+        <target>用于显示 `StatusContent` 的数据模板。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.RefreshCommand">
+        <source>Command executed when the user activates the refresh action in the expired or error overlay.</source>
+        <target>用户在过期或错误遮罩中触发刷新操作时执行的命令。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.RefreshCommandParameter">
+        <source>Parameter passed to `RefreshCommand`.</source>
+        <target>传递给 `RefreshCommand` 的参数。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.AccessibleLabel">
+        <source>Accessible description read by screen readers. Intentionally separate from `Value` so sensitive payloads (such as 2FA secrets or payment tokens) are never announced verbatim.</source>
+        <target>供屏幕阅读器朗读的无障碍描述。特意与 `Value` 分离，确保敏感载荷（如 2FA 密钥或支付令牌）不会被原样播报。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Matrix">
+        <source>The currently encoded immutable QR matrix, or `null` when empty or failed.</source>
+        <target>当前编码生成的不可变二维码矩阵；为空或编码失败时为 `null`。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.ActualErrorCorrectionLevel">
+        <source>Actual error correction level encoded in `Matrix` (reflects boosting and icon safety upgrade).</source>
+        <target>`Matrix` 中实际采用的纠错等级（反映自动提升及中心图标安全升级后的结果）。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Version">
+        <source>Encoded QR version (1–40), or 0 when no matrix is available.</source>
+        <target>当前编码的二维码版本（1–40）；无可用矩阵时为 0。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.EncodeError">
+        <source>Error code from the most recent encoding attempt.</source>
+        <target>最近一次编码尝试的错误代码。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Refreshed">
+        <source>Raised when the user triggers the refresh action in the expired or error overlay.</source>
+        <target>用户在过期或错误遮罩中触发刷新操作时引发。</target>
+      </trans-unit>
+      <trans-unit id="QrCode.Encoded">
+        <source>Raised whenever `Matrix` or `EncodeError` is recomputed.</source>
+        <target>每当重新计算 `Matrix` 或 `EncodeError` 时引发。</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -266,6 +266,9 @@ public static partial class GalleryCatalog
             new("OnScreenKeyboard", "On-screen keyboard", "on-screen-keyboard", 0,
                 "A touch keyboard for kiosks and panels without a physical one: QWERTY, a number pad, a PIN pad or a layout of your own, typing into the focused field without taking its focus.",
                 IsArc: false, AddedOn: "2026-11-13"),
+            new("QrCode", "QR code", "qr-code", 0,
+                "Generate and render scannable ISO/IEC 18004 QR codes with zero external dependencies: square, rounded or dot modules, finder styling, safe center icon excavation, status overlays, payload builders and SVG export.",
+                IsArc: false, AddedOn: "2026-11-29"),
         ], IsArc: false),
     ];
 
