@@ -61,7 +61,7 @@ public class GalleryNewBadgeTests
             .ToList();
         entries.Count.ShouldBeGreaterThan(0);
         entries.Where(e => !DateOnly.TryParseExact(e.AddedOn, "yyyy-MM-dd", out _)).Select(e => e.ClassName).ShouldBeEmpty();
-        GalleryCatalog.Mobile.Entries.First(e => e.ClassName == "MobileDialog").IsNewOn(new DateOnly(2026, 10, 27)).ShouldBeTrue();
+        GalleryCatalog.Mobile.AllEntries.First(e => e.ClassName == "MobileDialog").IsNewOn(new DateOnly(2026, 10, 27)).ShouldBeTrue();
     }
 
     [AvaloniaFact]

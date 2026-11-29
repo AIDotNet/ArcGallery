@@ -23017,8 +23017,8 @@
         <target>`Segmented` 的一個分段：標籤就是內容。選中的一個浮在 Surface 填充上。</target>
       </trans-unit>
       <trans-unit id="MobileSheet">
-        <source>A bottom sheet: a panel that rises over a `Page` with a scrim behind it. The person closes it by tapping the scrim, pulling the handle down or flicking it, or with Escape. Put it in `Overlay` and open it with `IsOpen`; it sizes to its content, up to `MaxHeightFraction` of the page, and the content scrolls beyond that. Closed, it does not catch touches. With `Detents` the sheet rests at several heights instead (a peek and a full view): a pull follows the finger, stretches like a rubber band past the tallest detent, and on release looks 0.2 s ahead to pick the nearest detent or close; a flick always moves at least one detent. The content scrolls only at the tallest detent, and a pull down from its top moves the sheet. The scrim follows the position. The panel's position is a `MotionValue`, not a ControlTheme transition: a drag writes it on every move, a release hands the finger's velocity to the spring, and the scrim is computed from the position each frame. Under reduced motion the panel jumps instead of gliding.</source>
-        <target>底部面板：從 `Page` 上方升起、背後帶遮罩的面板。點遮罩、下拉把手、快速下滑或按 Esc 都能關閉它。把它放進 `Overlay`，用 `IsOpen` 開啟；它的高度隨內容而定，最高到頁面的 `MaxHeightFraction`，超出後內容捲動。關閉時它不攔截觸控。設定 `Detents` 後，面板改為停在多個高度（先露出一部分，再展開）：拖曳時一比一跟隨手指，越過最高的停靠高度後像橡皮筋一樣有阻力，放開時向前看 0.2 秒，停在最近的停靠高度或關閉；快速滑動至少會移動一個停靠高度。內容只在最高的停靠高度捲動，從內容頂部下拉會移動面板。遮罩跟隨位置。面板的位置是 `MotionValue`，不是 ControlTheme 過渡：拖曳時每次移動都會寫入它，放開時手指的速度交給彈簧，遮罩由每幀的位置計算。減弱動效時，面板直接跳到位置而不滑動。</target>
+        <source>A bottom sheet: a panel that rises over a `Page` with a scrim behind it. The person closes it by tapping the scrim, pulling the handle down or flicking it, or with Escape (and the Android system back button/gesture). Put it in `Overlay` and open it with `IsOpen`; it sizes to its content, up to `MaxHeightFraction` of the available height above any soft keyboard, and the content scrolls beyond that. Closed, it does not catch touches. With `Detents` the sheet rests at several heights instead (a peek and a full view): a pull follows the finger, stretches like a rubber band past the tallest detent, and on release looks 0.2 s ahead to pick the nearest detent or close; a flick always moves at least one detent. The content scrolls only at the tallest detent, and a pull down from its top moves the sheet. The scrim follows the position. The panel's position is a `MotionValue`, not a ControlTheme transition: a drag writes it on every move, a release hands the finger's velocity to the spring, and the scrim is computed from the position each frame. Under reduced motion the panel jumps instead of gliding.</source>
+        <target>底部面板：從 `Page` 上方升起、背後帶遮罩的面板。點遮罩、下拉把手、快速下滑或按 Esc（以及 Android 系統返回鍵/手勢）都能關閉它。把它放進 `Overlay`，用 `IsOpen` 開啟；它的高度隨內容而定，最高到軟鍵盤上方可用高度的 `MaxHeightFraction`，超出後內容捲動。關閉時它不攔截觸控。設定 `Detents` 後，面板改為停在多個高度（先露出一部分，再展開）：拖曳時一比一跟隨手指，越過最高的停靠高度後像橡皮筋一樣有阻力，放開時向前看 0.2 秒，停在最近的停靠高度或關閉；快速滑動至少會移動一個停靠高度。內容只在最高的停靠高度捲動，從內容頂部下拉會移動面板。遮罩跟隨位置。面板的位置是 `MotionValue`，不是 ControlTheme 過渡：拖曳時每次移動都會寫入它，放開時手指的速度交給彈簧，遮罩由每幀的位置計算。減弱動效時，面板直接跳到位置而不滑動。</target>
       </trans-unit>
       <trans-unit id="MobileSheet.DetentChanged">
         <source>The sheet came to rest on another detent.</source>
@@ -23064,17 +23064,201 @@
         <source>Mobile switch: a 51 by 31 toggle for settings that take effect immediately. The thumb glides on a spring, the hit area is at least 44 by 44, and there is no hover state. The track fills with the on color when checked.</source>
         <target>移動端開關：51 乘 31 的切換控制項，用於立即生效的設定。滑塊沿彈簧滑動，點按區域至少 44 乘 44，沒有懸停狀態。選取時滑軌填滿為開啟色。</target>
       </trans-unit>
+      <trans-unit id="MobileSwipeRowAction">
+        <source>One action revealed behind a `SwipeableRow` when the person swipes it horizontally.</source>
+        <target>橫向滑動 `SwipeableRow` 時露出的單個操作項。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.Label">
+        <source>The short label shown inside the action button.</source>
+        <target>操作按鈕內顯示的簡短標籤。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.Icon">
+        <source>An optional glyph geometry shown above `Label` (for example a Lucide icon).</source>
+        <target>顯示在 `Label` 上方的可選圖示幾何（例如 Lucide 圖示）。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.Role">
+        <source>How the action is colored: neutral, accent or destructive.</source>
+        <target>操作按鈕的配色語義：中性、強調色或破壞性。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.Command">
+        <source>The command run when the action is invoked.</source>
+        <target>觸發該操作時執行的命令。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.CommandParameter">
+        <source>The parameter passed to `Command`.</source>
+        <target>傳給 `Command` 的參數。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.ClosesOnInvoke">
+        <source>Whether invoking this action closes the `SwipeableRow`: true by default.</source>
+        <target>觸發此操作後是否自動收起 `SwipeableRow`：預設為 true。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.IsEnabled">
+        <source>Whether the action can be invoked: true by default.</source>
+        <target>此操作是否可用：預設為 true。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeRowAction.IsVisible">
+        <source>Whether the action is shown in the tray: true by default.</source>
+        <target>此操作是否顯示在操作列中：預設為 true。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeableRow">
+        <source>A mobile list row that slides horizontally to reveal `LeadingActions` (swipe right) and `TrailingActions` (swipe left), such as Archive, Pin or Delete. Wrap a `ListItem`, `ListCell` or custom row inside it; `ListGroup` treats it as a native row container. A horizontal swipe follows the finger 1:1 with rubber-band resistance past the tray width and settles onto the tray or back to closed with the finger's velocity. Swiping past the full-swipe threshold when `AllowFullSwipe` is on triggers the primary action on that side with a haptic cue. Inside a `NavigationStack` that can go back, a rightward swipe starting inside the left edge (`EdgeWidth`) yields to the stack's edge-back gesture. Under reduced motion the row jumps instead of springing.</source>
+        <target>行動端側滑清單列：橫向滑動可露出 `LeadingActions`（右滑）與 `TrailingActions`（左滑），如封存、釘選或刪除。可在其中包裹 `ListItem`、`ListCell` 或自訂列；`ListGroup` 將其視為原生列容器。橫向滑動在操作列寬度內一比一跟手，超出後帶橡皮筋阻尼，放開時結合手指速度吸附到展開或收起狀態。開啟 `AllowFullSwipe` 時，滑過全滑門檻會帶觸覺回饋觸發該側主操作。位於可返回的 `NavigationStack` 內時，從左邊緣（`EdgeWidth`）起手的右滑會讓路給頁面堆疊的邊緣返回手勢。減弱動效時列直接跳到目標位置而不彈簧過渡。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeableRow.IsOpen">
+        <source>Whether either action tray is currently open. Setting it false closes the row; setting it true opens the trailing (or leading) tray.</source>
+        <target>目前是否有任一側操作列處於展開狀態。設為 false 收起該列；設為 true 展開右側（或左側）操作列。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeableRow.OpenSide">
+        <source>Which side's tray is open: `None` while closed.</source>
+        <target>目前展開的是哪一側的操作列：收起時為 `None`。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeableRow.AllowFullSwipe">
+        <source>Whether dragging far past the tray width automatically invokes the first visible enabled action on that side: true.</source>
+        <target>大幅拖過操作列寬度後是否自動觸發該側首個可見且可用的操作：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileSwipeableRow.ActionInvoked">
+        <source>Raised when a revealed action button is pressed or triggered by a full swipe.</source>
+        <target>點擊露出的操作按鈕或透過全滑觸發操作時引發。</target>
+      </trans-unit>
       <trans-unit id="MobileTabbar">
         <source>The bottom tab bar of a `Page`. Put `TabbarItem`s in it; the selected one is highlighted and the items share the width equally. One accent pill glides behind the icon of the selected item on a spring, and jumps with reduced motion.</source>
         <target>`Page` 的底部標籤列。把 `TabbarItem` 放進去；選中的一項醒目顯示，各項平分寬度。一個強調色膠囊沿彈簧在選中項的圖示後面滑動，減少動效時直接跳轉。</target>
       </trans-unit>
       <trans-unit id="MobileTabbarItem">
-        <source>One tab of a `Tabbar`: an `Icon` above its label (the content). It is at least 44 high and has no hover state.</source>
-        <target>`Tabbar` 的一個標籤：標籤文字（內容）上方有一個 `Icon`。它至少 44 高，沒有懸停狀態。</target>
+        <source>One tab of a `Tabbar`: an `Icon` above its label (the content), with optional `Badge` text or unread `ShowBadgeDot` indicator. It is at least 44 high and has no hover state.</source>
+        <target>`Tabbar` 的一個標籤：標籤文字（內容）上方有一個 `Icon`，支援可選數字徽章 `Badge` 或未讀紅點 `ShowBadgeDot`。最小高度 44，沒有懸停狀態。</target>
       </trans-unit>
       <trans-unit id="MobileTabbarItem.Icon">
         <source>The glyph geometry shown above the label, for example a Lucide icon.</source>
         <target>顯示在標籤文字上方的圖示幾何，例如 Lucide 圖示。</target>
+      </trans-unit>
+      <trans-unit id="MobileTabbarItem.Badge">
+        <source>Optional short badge text (for example "3" or "99+") anchored over the top-right corner of the icon.</source>
+        <target>固定在圖示右上角的可選短徽章文案（例如 "3" 或 "99+"）。</target>
+      </trans-unit>
+      <trans-unit id="MobileTabbarItem.ShowBadgeDot">
+        <source>Whether to show a compact unread dot over the top-right corner of the icon when `Badge` is empty: false.</source>
+        <target>當 `Badge` 為空時是否在圖示右上角顯示緊湊未讀紅點：false。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage">
+        <source>A full-screen or card-style modal page that slides up over a `Page` in `Overlay`: use it for self-contained multi-field flows such as composing a post, editing a profile or signing in. Provides `Header`, `Content` and `Footer` slots, optional vertical scrolling (`IsScrollable`), automatic safe-area insets from `InheritedSafeAreaProperty`, automatic soft-keyboard avoidance (`AvoidKeyboard`), pull-down dismissal in `Sheet` presentation, Escape key and Android system back handling. Under reduced motion the surface jumps open and closed without sliding.</source>
+        <target>全螢幕或卡片式模態頁，從 `Page` 的 `Overlay` 槽底部滑入：適合發佈內容、編輯資料或登入等獨立多欄位流程。提供 `Header`、`Content` 與 `Footer` 槽位、可選縱向捲動（`IsScrollable`）、自動繼承 `InheritedSafeAreaProperty` 安全區、自動軟鍵盤避讓（`AvoidKeyboard`）、`Sheet` 形態下拉關閉、Esc 與 Android 系統返回鍵處理。減弱動效時直接跳變開啟與關閉。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage.IsOpen">
+        <source>Whether the modal page is open.</source>
+        <target>模態頁是否處於開啟狀態。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage.Presentation">
+        <source>Visual style: near-full-screen rounded `Sheet` (default) or `FullScreen`.</source>
+        <target>展示形態：近全螢幕圓角卡片 `Sheet`（預設）或全螢幕 `FullScreen`。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage.Header">
+        <source>The top slot, usually a `Navbar` with Cancel and Save actions.</source>
+        <target>頂部槽位，通常放置帶取消與儲存操作的 `Navbar`。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage.Footer">
+        <source>The bottom slot, for example a `Toolbar` or primary action button.</source>
+        <target>底部槽位，例如 `Toolbar` 或主操作按鈕。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage.IsScrollable">
+        <source>Whether the body scrolls vertically inside the modal page.</source>
+        <target>主體內容是否在模態頁內縱向捲動。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage.IsDismissible">
+        <source>Whether pulling down (in Sheet presentation), tapping the top scrim, pressing Escape or Android system back closes the modal page: true.</source>
+        <target>是否允許在 Sheet 形態下拉、點擊頂部遮罩、按 Esc 或觸發 Android 系統返回鍵關閉模態頁：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileModalPage.AvoidKeyboard">
+        <source>Whether the modal page lifts its content above the soft keyboard reported by `KeyboardInsetProperty`: true.</source>
+        <target>是否根據 `KeyboardInsetProperty` 將內容抬升至軟鍵盤上方：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileTextArea">
+        <source>Mobile multiline text area: a touch-first filled box with wrapping text, multiline soft-keyboard hints, `MinLines` / `MaxLines` sizing (inherited from `TextBox`, defaulting to 3 minimum lines), an optional character counter (`ShowCounter`) and the long-press `TextEditMenu` (with native iOS 16+ menu support through `TKCode.Arc.Mobile.iOS`). There is no hover state; the border takes the accent color while focused.</source>
+        <target>行動端多行文字方塊：觸控優先的填充輸入框，支援自動換行、多行軟鍵盤提示、繼承自 `TextBox` 的 `MinLines` / `MaxLines` 行數尺寸（預設最少 3 行）、可選字元計數器（`ShowCounter`）及長按 `TextEditMenu`（透過 `TKCode.Arc.Mobile.iOS` 支援 iOS 16+ 原生編輯選單）。無懸停態，聚焦時邊框呈強調色。</target>
+      </trans-unit>
+      <trans-unit id="MobileTextArea.ShowClearButton">
+        <source>Whether a clear button shows in the top-right corner while focused and non-empty: false.</source>
+        <target>聚焦且非空時是否在右上角顯示清除按鈕：false。</target>
+      </trans-unit>
+      <trans-unit id="MobileTextArea.ShowCounter">
+        <source>Whether to show a character count in the bottom-right corner (uses `MaxLength` when set): false.</source>
+        <target>是否在右下角顯示字元計數（設定 `MaxLength` 時同時顯示上限）：false。</target>
+      </trans-unit>
+      <trans-unit id="MobileTextArea.IsClearVisible">
+        <source>Whether the clear button is currently shown.</source>
+        <target>清除按鈕目前是否顯示。</target>
+      </trans-unit>
+      <trans-unit id="MobileTextArea.IsCounterVisible">
+        <source>Whether the character counter is currently shown.</source>
+        <target>字元計數器目前是否顯示。</target>
+      </trans-unit>
+      <trans-unit id="MobileTextArea.CounterText">
+        <source>Formatted counter text (for example "12 / 140" when `MaxLength` is set, or "12").</source>
+        <target>格式化後的計數文字（設定 `MaxLength` 時如 "12 / 140"，否則如 "12"）。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper">
+        <source>A touch-first mobile numeric stepper with 44 by 44 decrement and increment buttons around the current value. Ideal for quantities, counts and compact settings inside `Trailing`. Holding either button repeats the step automatically and accelerates after a short hold; each step triggers a selection haptic cue through `Haptics` (and a light cue on hitting a bound). Keyboard arrows, Home and End also adjust the value. No hover state.</source>
+        <target>觸控優先的行動端數值步進器，在目前值兩側提供 44 × 44 的減號與加號按鈕，適合數量、人數以及嵌入 `Trailing` 的緊湊設定。長按任一按鈕會自動連發並加速；每次步進透過 `Haptics` 觸發選擇觸覺提示（觸及邊界時觸發輕觸提示）。同時支援鍵盤方向鍵、Home 與 End。無懸停態。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.Value">
+        <source>Current numeric value (two-way, clamped to `Minimum` .. `Maximum`): 0.</source>
+        <target>目前數值（雙向繫結，限制在 `Minimum` 到 `Maximum` 之間）：0。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.Minimum">
+        <source>Lowest allowed value: 0.</source>
+        <target>允許的最小值：0。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.Maximum">
+        <source>Highest allowed value: 100.</source>
+        <target>允許的最大值：100。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.Step">
+        <source>Amount added or subtracted per tap: 1.</source>
+        <target>每次點按增減的步長：1。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.FormatString">
+        <source>Format string applied to `Value` for display: "0.##".</source>
+        <target>用於格式化顯示 `Value` 的格式字串："0.##"。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.IsWrapping">
+        <source>Whether stepping past `Maximum` wraps to `Minimum` (and vice versa): false.</source>
+        <target>超過 `Maximum` 時是否循環回 `Minimum`（反之亦然）：false。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.FormattedValue">
+        <source>The formatted text currently displayed between the two buttons.</source>
+        <target>目前顯示在兩個按鈕中間的格式化文字。</target>
+      </trans-unit>
+      <trans-unit id="MobileNumberStepper.ValueChanged">
+        <source>Raised whenever `Value` changes.</source>
+        <target>`Value` 發生變化時引發。</target>
+      </trans-unit>
+      <trans-unit id="MobileWheelPicker">
+        <source>A mobile inertia wheel picker (similar to iOS `UIPickerView`): drag vertically with 1:1 tracking, rubber-band resistance past either end, velocity-projected snapping onto discrete items, and a selection haptic tick as each item crosses center (`Haptics`). Tap any visible item to scroll to it; mouse wheel and arrow keys also work. Under reduced motion the wheel jumps directly to the chosen item.</source>
+        <target>行動端慣性滾輪選擇器（類似 iOS `UIPickerView`）：縱向拖曳一比一跟手，越過首尾端帶橡皮筋阻尼，放開按速度投影吸附到離散項，每跨過一個選項中心均透過 `Haptics` 觸發選擇觸覺回饋。點擊任意可見項即可滾到該項；同時支援滑鼠滾輪與方向鍵。減弱動效時直接跳到選中項。</target>
+      </trans-unit>
+      <trans-unit id="MobileWheelPicker.ItemsSource">
+        <source>Choices sequence; while null, `Items` holds the choices.</source>
+        <target>可選項資料來源；為 null 時使用 `Items`。</target>
+      </trans-unit>
+      <trans-unit id="MobileWheelPicker.SelectedItem">
+        <source>Selected item (two-way).</source>
+        <target>目前選中項（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="MobileWheelPicker.SelectedIndex">
+        <source>Selected index (two-way, -1 when empty).</source>
+        <target>目前選中索引（雙向繫結，為空時為 -1）。</target>
+      </trans-unit>
+      <trans-unit id="MobileWheelPicker.DisplayMemberBinding">
+        <source>Optional binding that reads display text for each item.</source>
+        <target>用於讀取每個選項顯示文字的可選繫結。</target>
+      </trans-unit>
+      <trans-unit id="MobileWheelPicker.VisibleItemCount">
+        <source>How many rows are visible at once (forced odd, minimum 3): 5.</source>
+        <target>同時可見的列數（強制為奇數，最少 3 列）：5。</target>
+      </trans-unit>
+      <trans-unit id="MobileWheelPicker.SelectionChanged">
+        <source>Raised whenever the selected item changes.</source>
+        <target>選中項變化時引發。</target>
       </trans-unit>
       <trans-unit id="MobileTextField">
         <source>Mobile text field: a 44px filled field with an optional `Icon` before the text and a clear button that shows while the field has focus and text. The border takes the accent color while focused; there is no hover state. It derives from Avalonia's `TextBox`, so text, selection and binding work as they do there. Show a placeholder with `PlaceholderText`. A long press opens a `TextEditMenu` with Cut, Copy, Paste and Select All (its theme sets it as `ContextFlyout`; set another flyout or `ContextMenu` to replace it).</source>
@@ -43963,6 +44147,314 @@
       <trans-unit id="RadioGroup.Variant">
         <source>Row chrome: `Default` (bordered rows with gliding highlight) or `Borderless`.</source>
         <target>列外觀樣式：`Default`（帶邊框列與滑動反白）或 `Borderless`（無邊框精簡樣式）。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker">
+        <source>A mobile list row for picking a date, time or date-and-time using `WheelPicker` columns inside a bottom `Sheet`. Derives from `ListItem` so it fits directly inside a `ListGroup`, mounts its sheet on the nearest `Page` (inheriting safe area and Android system back handling), and keeps day counts valid for leap years and short months.</source>
+        <target>行動端日期時間選擇列，在底部 `Sheet` 中使用多欄聯動 `WheelPicker` 選擇日期、時間或日期時間。繼承自 `ListItem`，可直接放進 `ListGroup`，將面板掛載至最近的 `Page`（繼承安全區與 Android 系統返回處理），並自動按閏年與大小月維護合法天數。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.SelectedDateTime">
+        <source>Selected date/time value (two-way, null shows `PlaceholderText`).</source>
+        <target>目前選中的日期時間值（雙向繫結，為 null 時顯示 `PlaceholderText`）。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.Mode">
+        <source>Which columns to present: `Date` (default), `Time` or `DateTime`.</source>
+        <target>要顯示的滾輪欄模式：`Date`（預設）、`Time` 或 `DateTime`。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.MinYear">
+        <source>Earliest selectable year in `Date` and `DateTime` modes: 1920.</source>
+        <target>`Date` 與 `DateTime` 模式下可選的最早年份：1920。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.MaxYear">
+        <source>Latest selectable year in `Date` and `DateTime` modes: 2100.</source>
+        <target>`Date` 與 `DateTime` 模式下可選的最晚年份：2100。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.MinuteInterval">
+        <source>Minute step interval (1 to 30): 1.</source>
+        <target>分鐘步進間隔（1 到 30）：1。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.PlaceholderText">
+        <source>Text shown at the row's end while `SelectedDateTime` is null: "Not set".</source>
+        <target>`SelectedDateTime` 為 null 時列尾顯示的預留位置文字："Not set"。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.FormatString">
+        <source>Optional format string for the row readout (null chooses a mode-appropriate format).</source>
+        <target>列尾讀數的可選格式字串（為 null 時按模式自動選擇合適格式）。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.SheetTitle">
+        <source>Optional title in the sheet header (null falls back to the row's string content).</source>
+        <target>底部面板頂列的可選標題（為 null 時回退到清單列的字串內容）。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.CancelText">
+        <source>Label of the sheet's cancel button: "Cancel".</source>
+        <target>底部面板取消按鈕的文字："Cancel"。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.ConfirmText">
+        <source>Label of the sheet's confirm button: "Done".</source>
+        <target>底部面板確認按鈕的文字："Done"。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.IsOpen">
+        <source>Whether the wheel sheet is currently open (two-way).</source>
+        <target>滾輪面板目前是否已開啟（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.DisplayText">
+        <source>Formatted readout text shown at the trailing edge of the row.</source>
+        <target>列尾顯示的格式化日期時間文字。</target>
+      </trans-unit>
+      <trans-unit id="MobileDateWheelPicker.ValueChanged">
+        <source>Raised whenever `SelectedDateTime` changes.</source>
+        <target>每當 `SelectedDateTime` 發生變化時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider">
+        <source>A touch-first mobile slider with a 44 px vertical hit area, a 28 px circular thumb, an optional floating value bubble above the thumb while dragging (`ShowValueBubble`) so a finger does not hide the readout, and haptic cues (`Haptics`) on discrete step crossings and range bounds. No hover state.</source>
+        <target>觸控優先的行動端滑桿，具備 44 px 垂直命中熱區、28 px 圓形圓鈕、拖曳時浮於圓鈕上方的可選數值氣泡（`ShowValueBubble`）以防手指遮擋讀數，以及離散步進與邊界處的觸覺回饋（`Haptics`）。無懸停態。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.Value">
+        <source>Current numeric value (two-way, clamped to `Minimum` .. `Maximum`): 0.</source>
+        <target>目前數值（雙向繫結，限制在 `Minimum` .. `Maximum` 範圍內）：0。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.Minimum">
+        <source>Lowest allowed value: 0.</source>
+        <target>允許的最小值：0。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.Maximum">
+        <source>Highest allowed value: 100.</source>
+        <target>允許的最大值：100。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.Step">
+        <source>Discrete step increment (0 means continuous): 0.</source>
+        <target>離散步進增量（0 表示連續拖動）：0。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.ShowValueBubble">
+        <source>Whether a floating readout bubble appears above the thumb while dragging: true.</source>
+        <target>拖曳期間是否在圓鈕上方顯示懸浮數值氣泡：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.FormatString">
+        <source>Format string applied to `Value` for the floating bubble and assistive text: "0.##".</source>
+        <target>套用於 `Value` 的格式字串，用於懸浮氣泡與無障礙讀數："0.##"。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.IsDragging">
+        <source>Whether the person is currently dragging the thumb.</source>
+        <target>使用者目前是否正在拖曳圓鈕。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.FormattedValue">
+        <source>Formatted readout of `Value`.</source>
+        <target>`Value` 的格式化讀數文字。</target>
+      </trans-unit>
+      <trans-unit id="MobileTouchSlider.ValueChanged">
+        <source>Raised whenever `Value` changes.</source>
+        <target>每當 `Value` 發生變化時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll">
+        <source>Mobile infinite-scroll container: wraps list content inside a vertical `ScrollViewer` and triggers `LoadMoreRequested` and `Command` automatically as the person scrolls within `Threshold` pixels of the bottom. Shows a loading spinner while `IsLoading` is true, `FinishedText` when `HasMore` becomes false, and a tap-to-retry footer when `HasError` is true. Composes cleanly inside `PullToRefresh`.</source>
+        <target>行動端無限捲動容器：將清單內容包裹在垂直 `ScrollViewer` 中，捲動至距離底部 `Threshold` 像素內時自動觸發 `LoadMoreRequested` 與 `Command`。`IsLoading` 為 true 時顯示載入指示器，`HasMore` 為 false 時顯示 `FinishedText`，`HasError` 為 true 時顯示點擊重試底列，可平滑巢狀於 `PullToRefresh` 內部。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.IsLoading">
+        <source>Whether a page fetch is currently in progress (two-way).</source>
+        <target>目前是否正在載入下一頁資料（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.HasMore">
+        <source>Whether more items remain to be fetched: true.</source>
+        <target>是否還有更多待載入項目：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.HasError">
+        <source>Whether the last load failed, turning the footer into a tap-to-retry target: false.</source>
+        <target>上一次載入是否失敗，設為 true 時底列切換為點擊重試目標：false。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.Threshold">
+        <source>Distance in px from the bottom of the scroll viewport at which loading triggers: 80.</source>
+        <target>距離捲動檢視區底部多少像素時觸發載入更多：80。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.LoadingText">
+        <source>Text shown next to the spinner while `IsLoading` is true: "Loading more…".</source>
+        <target>`IsLoading` 為 true 時顯示在旋轉指示器旁的文字："Loading more…"。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.FinishedText">
+        <source>Text shown at the bottom once `HasMore` is false: "No more items".</source>
+        <target>`HasMore` 為 false 時顯示在底部的結束文字："No more items"。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.ErrorText">
+        <source>Text shown in the retry footer while `HasError` is true: "Failed to load. Tap to retry.".</source>
+        <target>`HasError` 為 true 時顯示在重試底列中的提示文字："Failed to load. Tap to retry."。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.Command">
+        <source>Command executed when more items are requested, passed `CommandParameter`.</source>
+        <target>請求載入更多時執行的命令，參數為 `CommandParameter`。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.CommandParameter">
+        <source>Optional parameter passed to `Command`.</source>
+        <target>傳遞給 `Command` 的可選參數。</target>
+      </trans-unit>
+      <trans-unit id="MobileInfiniteScroll.LoadMoreRequested">
+        <source>Raised when scrolling reaches the bottom threshold or the user retries from an error.</source>
+        <target>捲動到達底部閾值或使用者在錯誤態點擊重試時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput">
+        <source>Mobile OTP / PIN code input: a row of touch-sized character boxes backed by a single hidden `TextField` so iOS and Android soft keyboards, SMS one-time-code auto-fill, full-code paste, IME and hardware keyboards work seamlessly without jumping focus between boxes. Triggers `Haptics` cues on entry, completion and error.</source>
+        <target>行動端驗證碼 / PIN 宮格輸入框：由單一隱藏 `TextField` 驅動的一排觸控字元格，使 iOS / Android 軟鍵盤、簡訊一次性驗證碼自動填入、整串貼上、輸入法與實體鍵盤無需在格子間切換焦點即可順暢工作；在輸入、完成與出錯時觸發 `Haptics` 觸覺回饋。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.Code">
+        <source>Current code string (two-way, filtered when `NumericOnly` is true and truncated to `Length`).</source>
+        <target>目前驗證碼字串（雙向繫結，`NumericOnly` 為 true 時自動過濾非數字並截斷至 `Length`）。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.Length">
+        <source>Number of character cells (clamped to 1..12): 6.</source>
+        <target>字元格數量（限制在 1..12）：6。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.NumericOnly">
+        <source>Whether to accept digits only and request a numeric soft keyboard: true.</source>
+        <target>是否僅接受數字並請求數字軟鍵盤：true。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.MaskChar">
+        <source>Optional masking character (for example '•') shown instead of entered characters for PIN/passcode entry.</source>
+        <target>用於替代明文顯示的遮罩字元（例如 '•'），適合 PIN 或口令輸入。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.HasError">
+        <source>Whether the input is in an invalid/error state (highlights cells with the danger color): false.</source>
+        <target>輸入是否處於錯誤態（以危險色醒目顯示字元格邊框）：false。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.Placeholder">
+        <source>Optional placeholder character shown in empty cells (for example "○" or "-").</source>
+        <target>空字元格中顯示的可選預留位置字元（例如 "○" 或 "-"）。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.IsComplete">
+        <source>Whether `Code` has reached `Length` characters.</source>
+        <target>`Code` 是否已填滿 `Length` 位字元。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.CodeChanged">
+        <source>Raised whenever `Code` changes.</source>
+        <target>每當 `Code` 發生變化時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobilePinInput.Completed">
+        <source>Raised when `Code` reaches `Length` characters.</source>
+        <target>當 `Code` 填滿 `Length` 位字元時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification">
+        <source>Mobile in-app top banner notification: slides down below the device's top safe area (status bar / notch / Dynamic Island) inside `Overlay`, auto-dismisses after `Duration` (paused while dragging), and can be swiped upward to dismiss. Supports an optional inline action button and tone-matched `Haptics`.</source>
+        <target>行動端應用內頂部通知橫幅：在 `Overlay` 中從裝置頂部安全區（狀態列/瀏海/動態島）下方滑入，經過 `Duration` 後自動關閉（拖曳期間暫停倒數），支援上滑關閉、內嵌操作按鈕以及與語意匹配的 `Haptics` 觸覺回饋。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.IsOpen">
+        <source>Whether the banner is currently showing (two-way).</source>
+        <target>通知橫幅目前是否處於展示狀態（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.Title">
+        <source>Short headline of the notification.</source>
+        <target>通知的簡短標題。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.Message">
+        <source>Optional body message below `Title`.</source>
+        <target>顯示在 `Title` 下方的可選內文訊息。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.Icon">
+        <source>Optional leading glyph geometry (null uses a tone-appropriate icon when tone is non-neutral).</source>
+        <target>可選的前置圖示幾何路徑（為 null 且非中性色調時自動使用對應語意圖示）。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.Tone">
+        <source>Visual tone and haptic cue of the notification: `Neutral`.</source>
+        <target>通知的視覺語意色調與觸覺提示類型：`Neutral`。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.Duration">
+        <source>How long the banner stays open before dismissing itself (`Zero` disables auto-dismiss): 4 seconds.</source>
+        <target>自動關閉前的停留時長（設為 `Zero` 停用自動關閉）：4 秒。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.IsDismissible">
+        <source>Whether the person can swipe upward to dismiss the banner: true.</source>
+        <target>是否允許使用者向上滑動關閉橫幅：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.ActionText">
+        <source>Optional label for an inline action button on the trailing side of the banner.</source>
+        <target>橫幅右側可選內嵌操作按鈕的顯示文案。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.ActionCommand">
+        <source>Command executed when the inline action button is tapped.</source>
+        <target>點擊內嵌操作按鈕時執行的命令。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.ActionCommandParameter">
+        <source>Optional parameter passed to `ActionCommand`.</source>
+        <target>傳遞給 `ActionCommand` 的可選參數。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.ActionInvoked">
+        <source>Raised when the person taps the inline action button.</source>
+        <target>當使用者點擊內嵌操作按鈕時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobileBannerNotification.Dismissed">
+        <source>Raised when the banner closes (by auto-dismiss, swipe-up, action tap or setting `IsOpen` false).</source>
+        <target>當橫幅關閉時觸發（包括自動消失、上滑關閉、點擊操作按鈕或將 `IsOpen` 設為 false）。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer">
+        <source>Mobile side drawer: a left- or right-edge slide-out panel placed in `Overlay` for secondary navigation, account switching or filters. Automatically inherits `InheritedSafeAreaProperty`, clamps its width cleanly on narrow phones, supports swipe-to-close with velocity projection, scrim tap, Escape key and Android system back handling. Under reduced motion the panel jumps open and closed.</source>
+        <target>行動端側滑抽屜：放置在 `Overlay` 中從左或右邊緣滑出的面板，用於次級導覽、帳號切換或篩選。自動繼承 `InheritedSafeAreaProperty`，在窄螢幕手機上自動鉗位寬度，支援帶速度投影的橫滑關閉、點擊遮罩、Escape 鍵與 Android 系統返回處理；減弱動效時直接切換開關。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.IsOpen">
+        <source>Whether the drawer is currently open (two-way).</source>
+        <target>抽屜目前是否處於開啟狀態（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.Side">
+        <source>Which screen edge the drawer slides from: `Left` (default) or `Right`.</source>
+        <target>抽屜滑出的螢幕邊緣：`Left`（預設）或 `Right`。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.DrawerWidth">
+        <source>Preferred width of the drawer panel in px (clamped to the viewport): 280.</source>
+        <target>抽屜面板的首選寬度（單位 px，會按檢視區自動鉗位）：280。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.Header">
+        <source>Optional fixed header slot at the top of the drawer.</source>
+        <target>抽屜頂部的可選固定標頭內容槽。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.Footer">
+        <source>Optional fixed footer slot at the bottom of the drawer.</source>
+        <target>抽屜底部的可選固定頁尾內容槽。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.IsDismissible">
+        <source>Whether tapping the scrim, swiping closed, pressing Escape or Android system back closes the drawer: true.</source>
+        <target>是否允許透過點擊遮罩、側滑關閉、按 Escape 或 Android 系統返回關閉抽屜：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.EnableSwipeToClose">
+        <source>Whether dragging the drawer horizontally toward its edge closes it: true.</source>
+        <target>是否允許向螢幕邊緣橫向拖曳關閉抽屜：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.Opened">
+        <source>Raised when the drawer opens.</source>
+        <target>抽屜開啟時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobileSideDrawer.Closed">
+        <source>Raised when the drawer closes.</source>
+        <target>抽屜關閉時觸發。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager">
+        <source>Mobile horizontal touch paging carousel: displays full-width pages (onboarding slides, product photos or feature cards) with 1:1 horizontal finger tracking, rubber-band resistance at the ends, velocity flick snapping, tappable page indicator dots, optional auto-play (paused while dragging) and selection haptics. Yields the leading 24 px screen edge on page 0 so `NavigationStack` swipe-back works without conflict, and rejects vertical drags so scrolling a parent `Page` stays fluid.</source>
+        <target>行動端橫向觸控分頁輪播：展示滿寬頁面（引導頁、商品圖集或精選卡片），支援 1:1 橫向跟手、首尾橡皮筋阻尼、速度甩動吸附、可點擊圓點指示器、可選自動輪播（拖曳時暫停）與切頁觸覺回饋；在第 1 頁主動讓出左側 24 px 邊緣以免與 `NavigationStack` 滑動返回衝突，並拒絕垂直拖曳以確保父級 `Page` 流暢捲動。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.ItemsSource">
+        <source>Optional external items sequence rendered as pages (overrides inline `Items` when set).</source>
+        <target>算繪為頁面的可選外部資料序列（設定後覆蓋內嵌 `Items`）。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.ItemTemplate">
+        <source>Optional template used to render non-control page items.</source>
+        <target>用於算繪非控制項頁面項的可選資料範本。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.SelectedIndex">
+        <source>Zero-based index of the current page (two-way, clamped to available pages).</source>
+        <target>目前頁從 0 開始的索引（雙向繫結，自動鉗位到有效頁範圍）。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.ShowIndicators">
+        <source>Whether to show the tappable dot indicator strip below the pages: true.</source>
+        <target>是否在頁面下方顯示可點擊的圓點指示列：true。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.Loop">
+        <source>Whether `Next`, `Previous` and auto-play wrap around at the ends: false.</source>
+        <target>`Next`、`Previous` 與自動輪播在首尾處是否循環回繞：false。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.AutoPlayInterval">
+        <source>Optional interval between automatic page advances (`Zero` disables auto-play): 0.</source>
+        <target>自動翻頁的時間間隔（設為 `Zero` 停用自動輪播）：0。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.PageCount">
+        <source>Total number of pages currently in the carousel.</source>
+        <target>輪播目前包含的總頁數。</target>
+      </trans-unit>
+      <trans-unit id="MobileCarouselPager.SelectionChanged">
+        <source>Raised whenever `SelectedIndex` changes.</source>
+        <target>每當 `SelectedIndex` 發生變化時觸發。</target>
       </trans-unit>
     </body>
   </file>

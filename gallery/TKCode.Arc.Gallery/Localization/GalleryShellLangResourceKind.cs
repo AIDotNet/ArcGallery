@@ -411,4 +411,10 @@ public enum GalleryShellLangResourceKind
     TemplatesPromoNote,
     TemplatesPromoAction,
     TemplatesPromoLater,
+    Category_MobileShell,
+    Category_MobileOverlays,
+    Category_MobileLists,
+    Category_MobileActions,
+    Category_MobileSelection,
+    Category_MobileTextFields,
 }

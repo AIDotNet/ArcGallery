@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileTouchSliderBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Display &amp; Sound" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="18" Margin="16">
+            <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Brightness"
+                               FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                    <TextBlock Name="BrightnessLabel"
+                               Grid.Column="1"
+                               Text="68%"
+                               Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                </Grid>
+                <arcm:TouchSlider Name="BrightnessSlider"
+                                  Minimum="0"
+                                  Maximum="100"
+                                  Value="68"
+                                  FormatString="0'%'" />
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Text size"
+                               FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                    <TextBlock Name="TextSizeLabel"
+                               Grid.Column="1"
+                               Text="16 pt"
+                               Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                </Grid>
+                <arcm:TouchSlider Name="TextSizeSlider"
+                                  Minimum="12"
+                                  Maximum="24"
+                                  Step="2"
+                                  Value="16"
+                                  FormatString="0' pt'" />
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Disabled"
+                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                <arcm:TouchSlider Minimum="0"
+                                  Maximum="100"
+                                  Value="40"
+                                  IsEnabled="False" />
+            </StackPanel>
+
+            <TextBlock Text="Drag either slider to reveal the floating value bubble above the thumb."
+                       TextWrapping="Wrap"
+                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+        </StackPanel>
+    </arcm:Page>
+</UserControl>

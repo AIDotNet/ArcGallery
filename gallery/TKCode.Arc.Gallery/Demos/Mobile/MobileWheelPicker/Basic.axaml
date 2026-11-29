@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileWheelPickerBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Reminder" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="16" Margin="16">
+            <TextBlock Name="SelectedLabel"
+                       Text="Selected: 09:30"
+                       FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                       HorizontalAlignment="Center" />
+            <Border Background="{arc:ArcDesignTokenResource Surface}"
+                    BorderBrush="{arc:ArcDesignTokenResource Border}"
+                    BorderThickness="1"
+                    CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                    Padding="8">
+                <Grid ColumnDefinitions="*,*">
+                    <arcm:WheelPicker Name="HourWheel" Grid.Column="0" />
+                    <arcm:WheelPicker Name="MinuteWheel" Grid.Column="1" />
+                </Grid>
+            </Border>
+            <TextBlock Text="Drag, flick, scroll or tap any row to settle on a time."
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+        </StackPanel>
+    </arcm:Page>
+</UserControl>

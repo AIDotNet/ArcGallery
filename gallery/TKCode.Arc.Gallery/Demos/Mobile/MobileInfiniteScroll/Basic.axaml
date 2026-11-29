@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileInfiniteScrollBasicDemo">
+    <arcm:Page IsScrollable="False">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Activity feed">
+                <arcm:Navbar.Trailing>
+                    <arcm:Button Name="SimulateErrorButton" Content="Error" Variant="Plain" />
+                </arcm:Navbar.Trailing>
+            </arcm:Navbar>
+        </arcm:Page.Header>
+        <arcm:InfiniteScroll Name="FeedScroll" Padding="16">
+            <arcm:ListGroup Name="FeedGroup" Header="Recent events" />
+        </arcm:InfiniteScroll>
+    </arcm:Page>
+</UserControl>

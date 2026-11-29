@@ -34,7 +34,7 @@ public class GallerySmokeTests
         GalleryCatalog.AllEntries.First(e => e.ClassName == "SlotText").ArcUrl.ShouldBe("https://uiarc.dev/components/slot-text");
         // Blocks and Special components are listed under their own sections and not counted either.
         GalleryCatalog.AllEntries.Count().ShouldBe(GalleryCatalog.Count + GalleryCatalog.Extras.Sum(c => c.Entries.Length) + GalleryCatalog.Docs.Entries.Length
-            + GalleryCatalog.Blocks.AllEntries.Count() + GalleryCatalog.Screens.AllEntries.Count() + GalleryCatalog.Special.Sum(c => c.Entries.Length) + GalleryCatalog.Mobile.Entries.Length);
+            + GalleryCatalog.Blocks.AllEntries.Count() + GalleryCatalog.Screens.AllEntries.Count() + GalleryCatalog.Special.Sum(c => c.Entries.Length) + GalleryCatalog.Mobile.AllEntries.Count());
         GalleryCatalog.AllEntries.Select(e => e.ClassName).ShouldBeUnique();
         // The sidebar footer counts the whole Components section, extras included.
         GalleryCatalog.ComponentCount.ShouldBe(GalleryCatalog.Count + 39);

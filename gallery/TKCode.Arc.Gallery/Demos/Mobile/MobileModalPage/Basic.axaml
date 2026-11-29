@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileModalPageBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Notes" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="12" Margin="16">
+            <TextBlock Name="Status"
+                       Text="Open a card-style sheet modal or a full-screen modal page."
+                       TextWrapping="Wrap"
+                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+            <arcm:Button Name="OpenSheetButton" Content="New note (Sheet)" Variant="Filled" />
+            <arcm:Button Name="OpenFullButton" Content="New note (Full screen)" Variant="Tinted" />
+        </StackPanel>
+        <arcm:Page.Overlay>
+            <arcm:ModalPage Name="ComposeModal" IsScrollable="True">
+                <arcm:ModalPage.Header>
+                    <arcm:Navbar Title="New note">
+                        <arcm:Navbar.Leading>
+                            <arcm:Button Name="CancelButton" Content="Cancel" Variant="Plain" />
+                        </arcm:Navbar.Leading>
+                        <arcm:Navbar.Trailing>
+                            <arcm:Button Name="SaveButton" Content="Save" Variant="Plain" />
+                        </arcm:Navbar.Trailing>
+                    </arcm:Navbar>
+                </arcm:ModalPage.Header>
+                <StackPanel Spacing="12" Margin="16">
+                    <arcm:TextField Name="TitleField" PlaceholderText="Title" />
+                    <arcm:TextArea Name="BodyArea"
+                                   PlaceholderText="Write something..."
+                                   ShowCounter="True"
+                                   MaxLength="200" />
+                </StackPanel>
+            </arcm:ModalPage>
+        </arcm:Page.Overlay>
+    </arcm:Page>
+</UserControl>

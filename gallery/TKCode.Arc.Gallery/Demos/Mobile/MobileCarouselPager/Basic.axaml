@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileCarouselPagerBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Highlights" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="16" Margin="16">
+            <arcm:CarouselPager Name="Pager" Height="220" Loop="True">
+                <Border Background="{arc:ArcDesignTokenResource SurfaceRaised}"
+                        BorderBrush="{arc:ArcDesignTokenResource Border}"
+                        BorderThickness="1"
+                        CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                        Padding="20">
+                    <StackPanel VerticalAlignment="Center" Spacing="8">
+                        <TextBlock Text="01 · Touch-first"
+                                   FontSize="{arc:ArcDesignTokenResource TypeLG}"
+                                   FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                        <TextBlock Text="Swipe horizontally across cards with 1:1 finger tracking, velocity projection and rubber-band bounds."
+                                   TextWrapping="Wrap"
+                                   Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{arc:ArcDesignTokenResource SurfaceRaised}"
+                        BorderBrush="{arc:ArcDesignTokenResource Border}"
+                        BorderThickness="1"
+                        CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                        Padding="20">
+                    <StackPanel VerticalAlignment="Center" Spacing="8">
+                        <TextBlock Text="02 · Safe gesture arbitration"
+                                   FontSize="{arc:ArcDesignTokenResource TypeLG}"
+                                   FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                        <TextBlock Text="Vertical drags scroll the parent page freely, and the leading 24 px on slide 1 yields to NavigationStack swipe-back."
+                                   TextWrapping="Wrap"
+                                   Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{arc:ArcDesignTokenResource SurfaceRaised}"
+                        BorderBrush="{arc:ArcDesignTokenResource Border}"
+                        BorderThickness="1"
+                        CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                        Padding="20">
+                    <StackPanel VerticalAlignment="Center" Spacing="8">
+                        <TextBlock Text="03 · Tappable dots &amp; haptics"
+                                   FontSize="{arc:ArcDesignTokenResource TypeLG}"
+                                   FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                        <TextBlock Text="Tap any indicator dot below or use the Next / Previous buttons to jump straight to a slide."
+                                   TextWrapping="Wrap"
+                                   Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                    </StackPanel>
+                </Border>
+            </arcm:CarouselPager>
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <arcm:Button Name="PrevButton" Grid.Column="0" Content="Previous" Variant="Plain" />
+                <TextBlock Name="PageLabel"
+                           Grid.Column="1"
+                           Text="Slide 1 of 3"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                <arcm:Button Name="NextButton" Grid.Column="2" Content="Next" Variant="Tinted" />
+            </Grid>
+        </StackPanel>
+    </arcm:Page>
+</UserControl>

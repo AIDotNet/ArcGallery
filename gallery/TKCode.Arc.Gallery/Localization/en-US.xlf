@@ -2026,5 +2026,35 @@
         <source>Later</source>
       </segment>
     </unit>
+    <unit id="Category_MobileShell">
+      <segment>
+        <source>Shell</source>
+      </segment>
+    </unit>
+    <unit id="Category_MobileOverlays">
+      <segment>
+        <source>Overlays</source>
+      </segment>
+    </unit>
+    <unit id="Category_MobileLists">
+      <segment>
+        <source>Lists</source>
+      </segment>
+    </unit>
+    <unit id="Category_MobileActions">
+      <segment>
+        <source>Actions</source>
+      </segment>
+    </unit>
+    <unit id="Category_MobileSelection">
+      <segment>
+        <source>Selection</source>
+      </segment>
+    </unit>
+    <unit id="Category_MobileTextFields">
+      <segment>
+        <source>Text fields</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

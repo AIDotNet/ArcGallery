@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileSideDrawerBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Workspace">
+                <arcm:Navbar.Leading>
+                    <arcm:Button Name="LeftMenuButton" Content="Menu" Variant="Plain" />
+                </arcm:Navbar.Leading>
+                <arcm:Navbar.Trailing>
+                    <arcm:Button Name="RightFilterButton" Content="Filters" Variant="Plain" />
+                </arcm:Navbar.Trailing>
+            </arcm:Navbar>
+        </arcm:Page.Header>
+
+        <StackPanel Spacing="16" Margin="16">
+            <TextBlock Name="SelectionLabel"
+                       Text="Active view: Inbox"
+                       FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+            <TextBlock Text="Open the left navigation drawer or right filter drawer. Swipe horizontally toward its edge or tap the scrim to close."
+                       TextWrapping="Wrap"
+                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <arcm:Button Name="OpenLeftButton" Content="Open left drawer" Variant="Tinted" />
+                <arcm:Button Name="OpenRightButton" Content="Open right drawer" Variant="Plain" />
+            </StackPanel>
+        </StackPanel>
+
+        <arcm:Page.Overlay>
+            <arcm:SideDrawer Name="Drawer" Side="Left" DrawerWidth="280">
+                <arcm:SideDrawer.Header>
+                    <arcm:Navbar Name="DrawerHeader" Title="Navigation">
+                        <arcm:Navbar.Trailing>
+                            <arcm:Button Name="CloseDrawerButton" Content="Done" Variant="Plain" />
+                        </arcm:Navbar.Trailing>
+                    </arcm:Navbar>
+                </arcm:SideDrawer.Header>
+                <StackPanel Spacing="12" Margin="16">
+                    <arcm:ListGroup Header="Views">
+                        <arcm:ListItem Name="InboxItem" Content="Inbox" ShowChevron="True" />
+                        <arcm:ListItem Name="StarredItem" Content="Starred" ShowChevron="True" />
+                        <arcm:ListItem Name="ArchiveItem" Content="Archive" ShowChevron="True" />
+                    </arcm:ListGroup>
+                </StackPanel>
+            </arcm:SideDrawer>
+        </arcm:Page.Overlay>
+    </arcm:Page>
+</UserControl>

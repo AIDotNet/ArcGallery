@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileNumberStepperBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Booking" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="12">
+            <arcm:ListGroup Header="Guests">
+                <arcm:ListItem Content="Adults" Subtitle="Ages 13 or above">
+                    <arcm:ListItem.Trailing>
+                        <arcm:NumberStepper Name="AdultsStepper" Minimum="1" Maximum="10" Value="2" />
+                    </arcm:ListItem.Trailing>
+                </arcm:ListItem>
+                <arcm:ListItem Content="Children" Subtitle="Ages 2–12">
+                    <arcm:ListItem.Trailing>
+                        <arcm:NumberStepper Name="ChildrenStepper" Minimum="0" Maximum="6" Value="0" />
+                    </arcm:ListItem.Trailing>
+                </arcm:ListItem>
+                <arcm:ListItem Content="Font scale" Subtitle="Step 0.1, wraps around">
+                    <arcm:ListItem.Trailing>
+                        <arcm:NumberStepper Minimum="0.8" Maximum="1.4" Step="0.1" Value="1.0" FormatString="0.0" IsWrapping="True" />
+                    </arcm:ListItem.Trailing>
+                </arcm:ListItem>
+            </arcm:ListGroup>
+            <TextBlock Name="Summary"
+                       Margin="16,0"
+                       Text="2 guests selected. Hold + or − to repeat."
+                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+        </StackPanel>
+    </arcm:Page>
+</UserControl>

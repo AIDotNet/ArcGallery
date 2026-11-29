@@ -2431,5 +2431,41 @@
         <target state="translated">稍後再說</target>
       </segment>
     </unit>
+    <unit id="Category_MobileShell">
+      <segment>
+        <source>Shell</source>
+        <target state="translated">骨架與導覽</target>
+      </segment>
+    </unit>
+    <unit id="Category_MobileOverlays">
+      <segment>
+        <source>Overlays</source>
+        <target state="translated">彈層與回饋</target>
+      </segment>
+    </unit>
+    <unit id="Category_MobileLists">
+      <segment>
+        <source>Lists</source>
+        <target state="translated">列表與捲動</target>
+      </segment>
+    </unit>
+    <unit id="Category_MobileActions">
+      <segment>
+        <source>Actions</source>
+        <target state="translated">操作</target>
+      </segment>
+    </unit>
+    <unit id="Category_MobileSelection">
+      <segment>
+        <source>Selection</source>
+        <target state="translated">選擇與開關</target>
+      </segment>
+    </unit>
+    <unit id="Category_MobileTextFields">
+      <segment>
+        <source>Text fields</source>
+        <target state="translated">文字輸入</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

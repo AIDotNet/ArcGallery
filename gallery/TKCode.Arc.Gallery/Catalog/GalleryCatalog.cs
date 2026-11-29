@@ -106,6 +106,7 @@ public static partial class GalleryCatalog
         ("2026-11-13", ["MobilePicker", "MobileRadioCards"]),
         ("2026-11-14", ["MonthCalendar"]),
         ("2026-11-18", ["CodeReview"]),
+        ("2026-11-26", ["MobileSwipeableRow", "MobileModalPage", "MobileTextArea", "MobileWheelPicker", "MobileDateWheelPicker", "MobileNumberStepper", "MobileTouchSlider", "MobileInfiniteScroll", "MobilePinInput", "MobileSideDrawer", "MobileBannerNotification", "MobileCarouselPager"]),
     }.SelectMany(g => g.Classes.Select(c => (c, g.Date))).ToDictionary(e => e.c, e => e.Date);
 
     private static string? AddedOnOf(string className) => s_addedOn.GetValueOrDefault(className);
@@ -605,13 +606,18 @@ public static partial class GalleryCatalog
                 .ToArray())).ToArray();
 
     /// <summary>
-    /// The Mobile section of the sidebar: the components of TKCode.Arc.Mobile, whose live demos run inside a phone frame
-    /// (<see cref="Shell.PhoneFrame"/>). Their pages live under <c>/components/</c> like the Special components, and they
-    /// are not part of the Arc components (<see cref="Count"/>).
+    /// The Mobile section of the sidebar: the components of TKCode.Arc.Mobile, grouped by role, whose live demos run inside
+    /// a phone frame (<see cref="Shell.PhoneFrame"/>). Their pages live under <c>/components/</c> like the Special
+    /// components, and they are not part of the Arc components (<see cref="Count"/>).
     /// </summary>
-    public static readonly GalleryCategory Mobile = new(MobileCatalog.Folder, "Mobile", "移动端",
-        MobileCatalog.Components.Select(c => new GalleryEntry(c.ClassName, c.Title, c.Slug, 0, c.Description, IsArc: false, AddedOn: AddedOnOf(c.ClassName))).ToArray(),
-        IsArc: false);
+    public static readonly GalleryCategory Mobile = new(MobileCatalog.Folder, "Mobile", "移动端", [],
+        IsArc: false, Subcategories: MobileGroups());
+
+    private static GalleryCategory[] MobileGroups() =>
+        MobileCatalog.Groups.Select(g => new GalleryCategory(g.Code, g.Title, g.ChineseTitle,
+            MobileCatalog.Components.Where(c => c.Group == g.Code)
+                .Select(c => new GalleryEntry(c.ClassName, c.Title, c.Slug, 0, c.Description, IsArc: false, AddedOn: AddedOnOf(c.ClassName)))
+                .ToArray(), IsArc: false)).ToArray();
 
     /// <summary>
     /// The Docs section of the sidebar: the gallery's own documentation pages, listed first, as on uiarc.dev. Not Arc

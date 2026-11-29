@@ -354,7 +354,7 @@ public class GallerySiteTests
             page.Show(4);
             Dispatcher.UIThread.RunJobs();
             page.Current.Build();
-            page.Current.VisibleEntries.Count().ShouldBe(TKCode.Arc.Gallery.Catalog.GalleryCatalog.Mobile.Entries.Length);
+            page.Current.VisibleEntries.Count().ShouldBe(TKCode.Arc.Gallery.Catalog.GalleryCatalog.Mobile.AllEntries.Count());
         }, GalleryRoute.ComponentsIndex);
     }
 

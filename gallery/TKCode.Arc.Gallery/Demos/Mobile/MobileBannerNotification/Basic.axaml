@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileBannerNotificationBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Notifications" />
+        </arcm:Page.Header>
+
+        <StackPanel Spacing="12" Margin="16">
+            <TextBlock Name="StatusLabel"
+                       Text="Tap any button below to drop a top banner below the safe area."
+                       TextWrapping="Wrap"
+                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+            <arcm:Button Name="InfoButton" Content="Show info banner" Variant="Tinted" />
+            <arcm:Button Name="SuccessButton" Content="Show success banner" Variant="Tinted" />
+            <arcm:Button Name="WarningButton" Content="Show warning banner" Variant="Tinted" />
+            <arcm:Button Name="DangerButton" Content="Show error with Retry" Variant="Filled" />
+        </StackPanel>
+
+        <arcm:Page.Overlay>
+            <arcm:BannerNotification Name="Banner" />
+        </arcm:Page.Overlay>
+    </arcm:Page>
+</UserControl>

@@ -12,8 +12,8 @@
             <arcm:Tabbar SelectedIndex="0">
                 <arcm:TabbarItem Content="Home" Icon="{x:Static arc:ArcIcons.House}" />
                 <arcm:TabbarItem Content="Search" Icon="{x:Static arc:ArcIcons.Search}" />
-                <arcm:TabbarItem Content="Alerts" Icon="{x:Static arc:ArcIcons.Bell}" />
-                <arcm:TabbarItem Content="Profile" Icon="{x:Static arc:ArcIcons.User}" />
+                <arcm:TabbarItem Content="Alerts" Icon="{x:Static arc:ArcIcons.Bell}" Badge="3" />
+                <arcm:TabbarItem Content="Profile" Icon="{x:Static arc:ArcIcons.User}" ShowBadgeDot="True" />
             </arcm:Tabbar>
         </arcm:Page.Footer>
     </arcm:Page>

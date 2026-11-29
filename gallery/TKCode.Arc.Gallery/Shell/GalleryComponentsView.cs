@@ -28,7 +28,7 @@ internal sealed class GalleryComponentsView : UserControl
             new GalleryAtlas(shell, GalleryCatalog.Blocks.Subcategories ?? []),
             new GalleryAtlas(shell, GalleryCatalog.Screens.Subcategories ?? []),
             new GalleryAtlas(shell, GalleryCatalog.Special),
-            new GalleryAtlas(shell, [GalleryCatalog.Mobile])
+            new GalleryAtlas(shell, GalleryCatalog.Mobile.Subcategories ?? [])
         ];
         GalleryShellLangResourceKind[] labels =
         [

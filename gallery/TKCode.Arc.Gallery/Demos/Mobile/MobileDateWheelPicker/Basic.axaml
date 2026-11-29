@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileDateWheelPickerBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="New event" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="16" Margin="16">
+            <arcm:ListGroup Header="Schedule">
+                <arcm:DateWheelPicker Name="DateRow"
+                                      Content="Date"
+                                      Mode="Date"
+                                      SheetTitle="Choose date" />
+                <arcm:DateWheelPicker Name="TimeRow"
+                                      Content="Reminder time"
+                                      Mode="Time"
+                                      MinuteInterval="5"
+                                      SheetTitle="Reminder time" />
+                <arcm:DateWheelPicker Name="DateTimeRow"
+                                      Content="Starts"
+                                      Mode="DateTime"
+                                      MinuteInterval="15"
+                                      PlaceholderText="Pick date &amp; time"
+                                      SheetTitle="Start date &amp; time" />
+            </arcm:ListGroup>
+            <TextBlock Name="SummaryLabel"
+                       Text="Tap any row to open synchronized wheel pickers inside a bottom sheet."
+                       TextWrapping="Wrap"
+                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+        </StackPanel>
+    </arcm:Page>
+</UserControl>

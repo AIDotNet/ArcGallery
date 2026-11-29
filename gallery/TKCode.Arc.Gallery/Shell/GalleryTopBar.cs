@@ -491,7 +491,7 @@ public sealed class GalleryTopBar : Border
         Add(GalleryShellLangResourceKind.ProductAllComponents, GalleryShellLangResourceKind.ProductArcNav, ArcIcons.Layers, () => GalleryRoute.ComponentsIndex);
         Add(GalleryShellLangResourceKind.Category_Blocks, GalleryShellLangResourceKind.ProductBlocksNav, ArcIcons.LayoutTemplate, () => shell.RouteFor(GalleryRouteKind.Blocks));
         Add(GalleryShellLangResourceKind.ProductSpecial, GalleryShellLangResourceKind.ProductSpecialNav, ArcIcons.Sparkles, () => GalleryRoute.To(GalleryCatalog.Special[0].AllEntries.First()));
-        Add(GalleryShellLangResourceKind.ProductMobile, GalleryShellLangResourceKind.ProductMobileNav, GalleryIcons.Smartphone, () => GalleryRoute.To(GalleryCatalog.Mobile.Entries[0]));
+        Add(GalleryShellLangResourceKind.ProductMobile, GalleryShellLangResourceKind.ProductMobileNav, GalleryIcons.Smartphone, () => GalleryRoute.To(GalleryCatalog.Mobile.AllEntries.First()));
         Add(GalleryShellLangResourceKind.NavDemo, GalleryShellLangResourceKind.ProductDemoNav, ArcIcons.Monitor, () => GalleryRoute.Demo());
         Add(GalleryShellLangResourceKind.ProductTemplates, GalleryShellLangResourceKind.ProductTemplatesNav, ArcIcons.Package, () => GallerySite.Docs("DocsTemplates"));
         SyncComponentsMenu();

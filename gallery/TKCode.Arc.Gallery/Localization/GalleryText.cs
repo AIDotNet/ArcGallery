@@ -132,6 +132,12 @@ public static class GalleryText
             "Screens" => GalleryShellLangResourceKind.Category_Screens,
             "Docs" => GalleryShellLangResourceKind.Category_Docs,
             "Mobile" => GalleryShellLangResourceKind.Category_Mobile,
+            "MobileShell" => GalleryShellLangResourceKind.Category_MobileShell,
+            "MobileOverlays" => GalleryShellLangResourceKind.Category_MobileOverlays,
+            "MobileLists" => GalleryShellLangResourceKind.Category_MobileLists,
+            "MobileActions" => GalleryShellLangResourceKind.Category_MobileActions,
+            "MobileSelection" => GalleryShellLangResourceKind.Category_MobileSelection,
+            "MobileTextFields" => GalleryShellLangResourceKind.Category_MobileTextFields,
             _ => null
         };
         kind = found.GetValueOrDefault();

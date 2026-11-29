@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobilePinInputBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Verify phone" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="18" Margin="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="6-digit SMS verification code"
+                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                <arcm:PinInput Name="OtpInput" Length="6" Placeholder="·" />
+                <TextBlock Name="OtpStatus"
+                           Text="Tap the boxes and type or paste a 6-digit code."
+                           TextWrapping="Wrap"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <arcm:Button Name="FillButton" Content="Simulate paste" Variant="Tinted" />
+                    <arcm:Button Name="ErrorButton" Content="Toggle error" Variant="Plain" />
+                    <arcm:Button Name="ClearButton" Content="Clear" Variant="Plain" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="4-digit masked passcode"
+                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                <arcm:PinInput Name="PasscodeInput" Length="4" MaskChar="•" Code="2580" />
+            </StackPanel>
+        </StackPanel>
+    </arcm:Page>
+</UserControl>

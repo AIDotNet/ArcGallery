@@ -21,9 +21,11 @@ public class GalleryMobileTests
     [AvaloniaFact]
     public void Mobile_Section_Lists_The_Catalog_Components_In_Order_And_Is_Not_Counted_As_Arc()
     {
-        Mobile.Entries.Select(e => e.ClassName).ShouldBe(MobileCatalog.Components.Select(c => c.ClassName));
-        Mobile.Entries.Select(e => e.ClassName).ShouldBe(["MobilePage", "MobileNavbar", "MobileToolbar", "MobileTabbar", "MobileNavigationStack", "MobileListGroup", "MobilePullToRefresh", "MobileDialog", "MobileToast", "MobileSheet", "MobileActionSheet", "MobileButton", "MobileSwitch", "MobileTextField", "MobileSearchbar", "MobileCheckbox", "MobileRadio", "MobileIconButton", "MobileSegmented", "MobilePicker", "MobileRadioCards"]);
-        Mobile.Entries.ShouldAllBe(e => !e.IsArc && e.ArcUrl == null);
+        Mobile.Subcategories.ShouldNotBeNull();
+        Mobile.Subcategories!.Select(g => g.Code).ShouldBe(MobileCatalog.Groups.Select(g => g.Code));
+        Mobile.AllEntries.Select(e => e.ClassName).ShouldBe(MobileCatalog.Components.Select(c => c.ClassName));
+        Mobile.AllEntries.Select(e => e.ClassName).ShouldBe(["MobilePage", "MobileNavbar", "MobileToolbar", "MobileTabbar", "MobileNavigationStack", "MobileSideDrawer", "MobileSheet", "MobileActionSheet", "MobileModalPage", "MobileDialog", "MobileToast", "MobileBannerNotification", "MobileListGroup", "MobileSwipeableRow", "MobilePullToRefresh", "MobileInfiniteScroll", "MobileCarouselPager", "MobileButton", "MobileIconButton", "MobileSwitch", "MobileCheckbox", "MobileRadio", "MobileRadioCards", "MobileSegmented", "MobilePicker", "MobileWheelPicker", "MobileDateWheelPicker", "MobileNumberStepper", "MobileTouchSlider", "MobileTextField", "MobileTextArea", "MobileSearchbar", "MobilePinInput"]);
+        Mobile.AllEntries.ShouldAllBe(e => !e.IsArc && e.ArcUrl == null);
         GalleryCatalog.Count.ShouldBe(130);
         GalleryCatalog.AllCategories.ShouldNotContain(Mobile);
         GalleryCatalog.AllEntries.Select(e => e.ClassName).ShouldBeUnique();
@@ -35,7 +37,7 @@ public class GalleryMobileTests
     [AvaloniaFact]
     public void Every_Mobile_Component_Has_Demos_And_An_Up_To_Date_Page_In_Every_Language()
     {
-        foreach (var entry in Mobile.Entries)
+        foreach (var entry in Mobile.AllEntries)
         {
             GalleryDocs.Has(entry.ClassName).ShouldBeTrue($"{entry.ClassName} has no docs page");
             GalleryDocs.HasDemos(entry.ClassName).ShouldBeTrue($"{entry.ClassName} has no demos");
@@ -75,7 +77,7 @@ public class GalleryMobileTests
     [AvaloniaFact]
     public void Mobile_Pages_Have_Routes_Under_Components()
     {
-        foreach (var entry in Mobile.Entries)
+        foreach (var entry in Mobile.AllEntries)
         {
             var route = GalleryRoute.To(entry);
             route.Kind.ShouldBe(GalleryRouteKind.Components);
@@ -87,12 +89,12 @@ public class GalleryMobileTests
     [AvaloniaFact]
     public void Mobile_Demos_Run_Inside_A_Phone_Frame_And_Other_Demos_Do_Not()
     {
-        foreach (var entry in Mobile.Entries)
+        foreach (var entry in Mobile.AllEntries)
         {
             GalleryDemos.All.Where(d => d.Component == entry.ClassName).ShouldNotBeEmpty(entry.ClassName);
         }
         GalleryDemos.All.Where(d => GalleryDemoView.IsMobileDemo(d)).Select(d => d.Component).Distinct()
-            .ShouldBe(Mobile.Entries.Select(e => e.ClassName), ignoreOrder: true);
+            .ShouldBe(Mobile.AllEntries.Select(e => e.ClassName), ignoreOrder: true);
 
         var mobile = TestHelpers.Show(new GalleryDemoView("MobilePage.Basic"));
         try
@@ -272,5 +274,10 @@ public class GalleryMobileTests
         GalleryText.TryGetCategory("Mobile", out var section).ShouldBeTrue();
         section.ShouldBe(GalleryShellLangResourceKind.Category_Mobile);
         GalleryText.Get(section).ShouldBe(Mobile.Title);
+        foreach (var group in MobileCatalog.Groups)
+        {
+            GalleryText.TryGetCategory(group.Code, out var groupKind).ShouldBeTrue(group.Code);
+            GalleryText.Get(groupKind).ShouldBe(group.Title);
+        }
     }
 }

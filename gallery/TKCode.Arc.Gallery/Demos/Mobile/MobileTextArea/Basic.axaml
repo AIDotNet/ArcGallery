@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:arcm="https://github.com/AIDotNet/TKCode.Arc.Mobile"
+             x:Class="TKCode.Arc.Gallery.Demos.MobileTextAreaBasicDemo">
+    <arcm:Page IsScrollable="True">
+        <arcm:Page.Header>
+            <arcm:Navbar Title="Feedback" />
+        </arcm:Page.Header>
+        <StackPanel Spacing="16" Margin="16">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Bio"
+                           FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                <arcm:TextArea PlaceholderText="Tell people a little about yourself"
+                               ShowCounter="True"
+                               MaxLength="140" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+                <TextBlock Text="Notes (max 5 lines, clear button)"
+                           FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                <arcm:TextArea PlaceholderText="Write a note..."
+                               MinLines="2"
+                               MaxLines="5"
+                               ShowClearButton="True" />
+            </StackPanel>
+        </StackPanel>
+    </arcm:Page>
+</UserControl>

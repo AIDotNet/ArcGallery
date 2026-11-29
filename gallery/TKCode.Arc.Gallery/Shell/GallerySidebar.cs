@@ -261,8 +261,8 @@ public sealed class GallerySidebar : Border
         {
             yield return step;
         }
-        // The Mobile section: the TKCode.Arc.Mobile components, listed flat (their demos run inside a phone frame).
-        foreach (var step in BuildSection(GalleryShellLangResourceKind.Category_Mobile, ArcIcons.Smartphone, [GalleryCatalog.Mobile], flatten: true))
+        // The Mobile section: the TKCode.Arc.Mobile components, grouped by role (their demos run inside a phone frame).
+        foreach (var step in BuildSection(GalleryShellLangResourceKind.Category_Mobile, ArcIcons.Smartphone, GalleryCatalog.Mobile.Subcategories!))
         {
             yield return step;
         }
