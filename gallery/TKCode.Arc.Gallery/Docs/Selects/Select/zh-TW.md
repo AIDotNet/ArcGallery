@@ -1,7 +1,7 @@
 ---
 title: 下拉選擇
 summary: 從簡短固定清單中選擇一個值的下拉欄位，帶標籤，選單支援鍵盤操作。
-source-hash: b646885701c7
+source-hash: 83ceb5fca5ac
 ---
 
 <Demo name="Playground" />
@@ -194,12 +194,12 @@ var plans = new Select
 
 ### 選單寬度與長選項
 
-選單不必與欄位等寬。它的寬度取最寬選項所需的寬度；欄位寬度或 `MenuMinWidth` 較大時取較大者，再受 `MenuMaxWidth` 與視窗寬度（視窗寬度減去兩側各 16 px）限制。因此較窄的欄位也能開啟足夠寬的選單來完整顯示最長的名稱，欄位本身的尺寸不變。
+選單不必與欄位等寬。它的寬度取最寬選項所需的寬度；欄位寬度或 `MenuMinWidth` 較大時取較大者，再受 `MenuMaxWidth` 與檢視區（`ArcViewport`，如手機預覽等 `ArcViewportHost`，否則為視窗，減去兩側各 16 px）限制。因此較窄的欄位也能開啟足夠寬的選單來完整顯示最長的名稱，欄位本身的尺寸不變。
 
 - 最寬選項只在前 200 個選項中測量，包含列內距、圖示、附註文字與勾選標記的預留空間。更長清單的其餘部分不會再撐寬選單。
 - 選單開啟時、開啟期間選項變更時、字型、`MenuMinWidth` 或 `MenuMaxWidth` 改變時，以及欄位調整大小時，都會重新計算寬度。
 - `MenuMinWidth`（預設 0）是下限，`MenuMaxWidth`（預設不限）是上限。
-- `ShowTrimmedOptionToolTip`（預設 `True`）：當選項的文字因 `MenuMaxWidth` 或視窗而仍被截斷時，滑鼠停留會在工具提示中顯示完整文字。放得下的選項不顯示工具提示。設為 `False` 即可關閉。
+- `ShowTrimmedOptionToolTip`（預設 `True`）：當選項的文字因 `MenuMaxWidth` 或檢視區而仍被截斷時，滑鼠停留會在工具提示中顯示完整文字。放得下的選項不顯示工具提示。設為 `False` 即可關閉。
 
 當選單不應蓋住一直留在螢幕上的內容（例如側邊欄），或不希望某個特別長的選項把選單撐滿整個視窗時，請設定 `MenuMaxWidth`。比上限更寬的選項會以省略號截斷，完整文字保留在工具提示中。
 

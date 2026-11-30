@@ -1,6 +1,6 @@
 ---
 title: 介紹
-source-hash: 7df27f9dbb56
+source-hash: 96869f1986c1
 ---
 
 # 介紹
@@ -112,7 +112,7 @@ TKCode.Arc 將 [Arc](https://uiarc.dev) 帶到 Avalonia：相同的元件分組�
 ## 需求與平台
 
 - **.NET**：這些套件以 `net8.0`、`net10.0` 與 `net11.0` 為目標。
-- **Avalonia**：Avalonia `12.1.5`，固定為確切版本。請在你的應用程式中使用相同的版本。Arc 沒有其他 UI 框架相依項目。
+- **Avalonia**：Avalonia `12.2.0` 或更高的 12.x（`[12.2.0, 13.0.0)`）。請在應用程式中的所有 Avalonia 套件使用同一版本。Arc 沒有其他 UI 框架相依項目。
 - **平台**：Windows、macOS 與 Linux 桌面版。圖庫也可透過其 WebAssembly 主機在瀏覽器中執行。
 - **文字與程式碼的渲染**：`TKCode.Arc.Markdown` 透過 StreamMark 渲染文件和聊天訊息，`TKCode.Arc.Highlighting` 提供 TextMate 語法醒目提示。`TKCode.Arc` 主套件不相依於這兩個套件。自 `1.3.0-preview.4` 起，StreamMark 使用自己的增量剖析器，無需 Markdig。
 

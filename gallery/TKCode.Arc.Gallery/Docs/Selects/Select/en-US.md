@@ -233,12 +233,12 @@ inside the window. Avoid a height so small that only one row fits.
 
 ### Menu width and long options
 
-The menu does not have to match the field. Its width is the width the widest option needs, raised to the field's width or `MenuMinWidth` when either is larger, and then capped by `MenuMaxWidth` and by the window (the window width less 16 px on each side). A narrow field can therefore open a menu wide enough for its longest names, and the field keeps its own size.
+The menu does not have to match the field. Its width is the width the widest option needs, raised to the field's width or `MenuMinWidth` when either is larger, and then capped by `MenuMaxWidth` and by the viewport (`ArcViewport`, an `ArcViewportHost` such as a phone preview or otherwise the window, less 16 px on each side). A narrow field can therefore open a menu wide enough for its longest names, and the field keeps its own size.
 
 - The widest option is measured over the first 200 options and includes the row padding, the icon, the meta text and the space for the check mark. The rest of a longer list does not widen the menu.
 - The width is worked out again when the menu opens, when the items change while it is open, when the font, `MenuMinWidth` or `MenuMaxWidth` change, and when the field is resized.
 - `MenuMinWidth` (default 0) is a floor and `MenuMaxWidth` (default unlimited) is a ceiling.
-- `ShowTrimmedOptionToolTip` (default `True`) shows the full text of an option in a tooltip on hover when its text is still trimmed, because of `MenuMaxWidth` or the window. An option that fits shows no tooltip. Set it to `False` to turn the tooltips off.
+- `ShowTrimmedOptionToolTip` (default `True`) shows the full text of an option in a tooltip on hover when its text is still trimmed, because of `MenuMaxWidth` or the viewport. An option that fits shows no tooltip. Set it to `False` to turn the tooltips off.
 
 Set `MenuMaxWidth` when the menu must not cover something that stays on screen, such as a sidebar, or when one very long option should not stretch the menu across the window. Options wider than the ceiling are trimmed with an ellipsis and keep their full text in the tooltip.
 

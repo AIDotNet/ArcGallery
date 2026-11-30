@@ -1,7 +1,7 @@
 ---
 title: 下拉选择
 summary: 从简短固定列表中选择一个值的下拉字段，带标签，菜单支持键盘操作。
-source-hash: b646885701c7
+source-hash: 83ceb5fca5ac
 ---
 
 <Demo name="Playground" />
@@ -194,12 +194,12 @@ var plans = new Select
 
 ### 菜单宽度与长选项
 
-菜单不必与字段等宽。它的宽度取最宽选项所需的宽度；字段宽度或 `MenuMinWidth` 更大时取较大者，再受 `MenuMaxWidth` 和窗口宽度（窗口宽度减去两侧各 16 px）限制。因此较窄的字段也能打开足够宽的菜单来完整显示最长的名称，字段本身的尺寸不变。
+菜单不必与字段等宽。它的宽度取最宽选项所需的宽度；字段宽度或 `MenuMinWidth` 更大时取较大者，再受 `MenuMaxWidth` 和视口（`ArcViewport`，如手机预览等 `ArcViewportHost`，否则为窗口，减去两侧各 16 px）限制。因此较窄的字段也能打开足够宽的菜单来完整显示最长的名称，字段本身的尺寸不变。
 
 - 最宽选项只在前 200 个选项中测量，包含行内边距、图标、附注文字和勾选标记的占位。更长列表的其余部分不会再撑宽菜单。
 - 菜单展开时、展开期间选项发生变化时、字体、`MenuMinWidth` 或 `MenuMaxWidth` 改变时，以及字段调整大小时，都会重新计算宽度。
 - `MenuMinWidth`（默认 0）是下限，`MenuMaxWidth`（默认不限）是上限。
-- `ShowTrimmedOptionToolTip`（默认 `True`）：当选项的文字因 `MenuMaxWidth` 或窗口而仍被截断时，悬停会在工具提示中显示完整文字。放得下的选项不显示工具提示。设为 `False` 可关闭。
+- `ShowTrimmedOptionToolTip`（默认 `True`）：当选项的文字因 `MenuMaxWidth` 或视口而仍被截断时，悬停会在工具提示中显示完整文字。放得下的选项不显示工具提示。设为 `False` 可关闭。
 
 当菜单不应盖住始终留在屏幕上的内容（例如侧边栏），或不希望某个特别长的选项把菜单撑满整个窗口时，设置 `MenuMaxWidth`。比上限更宽的选项会以省略号截断，完整文字保留在工具提示中。
 

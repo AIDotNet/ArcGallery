@@ -4549,12 +4549,16 @@
         <target>标题;null 则省略。</target>
       </trans-unit>
       <trans-unit id="ArcWindow">
-        <source>A desktop window whose client area extends into the title bar, with an Arc `TitleBar` drawn at the top. The title bar's empty part moves the window, a double click maximizes or restores it, and on Windows the system treats it as the caption (system menu, Aero Snap) and its maximize button as the system's (Snap Layouts). The window keeps resizing and, on macOS, the traffic lights. Its template hosts the bar and the content in a visual layer manager, so popups, toasts and tooltips work in both.</source>
-        <target>工作区扩展到标题栏的桌面窗口，顶部绘制 Arc `TitleBar`。拖动标题栏的空白部分移动窗口，双击最大化或还原；在 Windows 上，系统把它当作标题栏（系统菜单、Aero 贴靠），把其中的最大化按钮当作系统按钮（贴靠布局）。窗口保留缩放功能，在 macOS 上保留红绿灯按钮。模板把标题栏和内容放在一个可视层管理器中，因此弹出层、通知和工具提示在两者中都能使用。</target>
+        <source>A desktop window whose client area extends into the title bar, with an Arc `TitleBar` drawn at the top. The title bar's empty part moves the window, a double click maximizes or restores it, and on Windows the system treats it as the caption (system menu, Aero Snap) and its maximize button as the system's (Snap Layouts). The window keeps resizing and, on macOS, the traffic lights. Its template hosts the bar and the content in a visual layer manager, so popups, toasts and tooltips work in both, while in-app modals mount in the content area by default so the title bar stays interactive (set `OverlayCoversTitleBar` to true to cover the whole window instead).</source>
+        <target>工作区扩展到标题栏的桌面窗口，顶部绘制 Arc `TitleBar`。拖动标题栏的空白部分移动窗口，双击最大化或还原；在 Windows 上，系统把它当作标题栏（系统菜单、Aero 贴靠），把其中的最大化按钮当作系统按钮（贴靠布局）。窗口保留缩放功能，在 macOS 上保留红绿灯按钮。模板把标题栏和内容放在一个可视层管理器中，因此弹出层、通知和工具提示在两者中都能使用；应用内模态默认挂载在内容区域中，使标题栏保持可交互（将 `OverlayCoversTitleBar` 设为 true 可改为覆盖整个窗口）。</target>
       </trans-unit>
       <trans-unit id="ArcWindow.IsTitleBarVisible">
         <source>Whether the title bar shows. Without it the content reaches the top of the window, which still extends into the decorations; set `ExtendClientAreaToDecorationsHint` to false as well to get the system's title bar back.</source>
         <target>是否显示标题栏。不显示时内容延伸到窗口顶部，窗口仍扩展到装饰区域；同时把 `ExtendClientAreaToDecorationsHint` 设为 false 可恢复系统标题栏。</target>
+      </trans-unit>
+      <trans-unit id="ArcWindow.OverlayCoversTitleBar">
+        <source>Whether in-app modal overlays (`Dialog`, `Drawer`, `BottomSheet`) cover the `TitleBar` as well as the content. False by default, so the title bar stays sharp, draggable and clickable (minimize, maximize, close) while a modal is open; set to true to cover the whole window (#197).</source>
+        <target>应用内模态覆盖层（`Dialog`、`Drawer`、`BottomSheet`）是否同时覆盖 `TitleBar` 与内容区域。默认为 false，因此在模态打开时标题栏保持清晰、可拖动且可点击（最小化、最大化、关闭）；设为 true 则覆盖整个窗口（#197）。</target>
       </trans-unit>
       <trans-unit id="ArcWindow.TitleBar">
         <source>The title bar at the top of the window. A new `TitleBar` by default; set your own to fill its left, center and right content, or null for none.</source>
@@ -13132,9 +13136,13 @@
         <source>Icon after the track; pushed outward when the track is pulled past its end.</source>
         <target>轨道之后的图标；当轨道被拉过末端时向外推移。</target>
       </trans-unit>
+      <trans-unit id="ElasticSlider.IsBubbleVisible">
+        <source>Shows the floating value tag above the thumb while dragging or using keys (default true).</source>
+        <target>拖动或使用键盘时在拇指上方显示浮动数值标签（默认 true）。</target>
+      </trans-unit>
       <trans-unit id="ElasticSlider.IsValueVisible">
-        <source>Shows the value beside the label. The tag still appears while dragging or using keys.</source>
-        <target>在标签旁显示数值。拖动或使用键盘时数值标签仍会出现。</target>
+        <source>Shows the value beside the label. The tag still appears while dragging or using keys unless `IsBubbleVisible` is false.</source>
+        <target>在标签旁显示数值。除非将 `IsBubbleVisible` 设为 false，否则拖动或使用键盘时数值标签仍会出现。</target>
       </trans-unit>
       <trans-unit id="ElasticSlider.Label">
         <source>Visible label; it also names the thumb.</source>
@@ -34176,6 +34184,10 @@
         <source>Binding that reads an item's enabled state (a bool); it wins over `IsEnabledMember`.</source>
         <target>读取项目启用状态的绑定（bool）；优先于 `IsEnabledMember`。</target>
       </trans-unit>
+      <trans-unit id="Sidebar.IsExpandedMember">
+        <source>The property path of a parent item's expanded state (a bool; default false, see `IsExpanded`). Resolved with reflection, so trimmed and NativeAOT apps use `IsExpandedMemberBinding` instead, which wins when both are set.</source>
+        <target>父项展开状态的属性路径（bool；默认为 false，参见 `IsExpanded`）。通过反射解析，因此裁剪和 NativeAOT 应用请改用 `IsExpandedMemberBinding`，两者都设置时以它为准。</target>
+      </trans-unit>
       <trans-unit id="Sidebar.IsFilterVisible">
         <source>Shows the filter box under the header (it becomes a search button on the rail).</source>
         <target>在头部下方显示筛选框（在窄栏上变为搜索按钮）。</target>
@@ -34189,8 +34201,8 @@
         <target>选择页面时触发（点击、Enter 或 Space 键，或在窄栏菜单中选择页面），即使该页面已是选中的页面也会触发。</target>
       </trans-unit>
       <trans-unit id="Sidebar.ItemsSource">
-        <source>The pages as data. Each item becomes a row in a header-less section placed before the sections declared in `Sections`. An item that is a `SidebarItem` (or a subclass with your own fields) is used as it is; any other object is mapped through the `*MemberBinding` bindings (or the `*Member` paths), and its object is kept in `Tag`. Collection changes are followed when the source is an `INotifyCollectionChanged`.</source>
-        <target>以数据形式提供的页面。每一项成为一个无标题分组中的一行，该分组位于 `Sections` 中声明的分组之前。属于 `SidebarItem`（或带有你自己字段的子类）的项原样使用；其他对象通过 `*MemberBinding` 绑定（或 `*Member` 路径）映射，对象本身保存在 `Tag` 中。当数据源是 `INotifyCollectionChanged` 时会跟随集合变化。</target>
+        <source>The pages as data. Each item becomes a row in a header-less section placed before any sections from `SectionsSource` and before the sections declared in `Sections`. An item that is a `SidebarItem` (or a subclass with your own fields) is used as it is; any other object is mapped through the `*MemberBinding` bindings (or the `*Member` paths), and its object is kept in `Tag`. Collection changes are followed when the source is an `INotifyCollectionChanged`.</source>
+        <target>以数据形式提供的页面。每一项成为一个无标题分组中的一行，该分组位于来自 `SectionsSource` 的分组和 `Sections` 中声明的分组之前。属于 `SidebarItem`（或带有你自己字段的子类）的项原样使用；其他对象通过 `*MemberBinding` 绑定（或 `*Member` 路径）映射，对象本身保存在 `Tag` 中。当数据源是 `INotifyCollectionChanged` 时会跟随集合变化。</target>
       </trans-unit>
       <trans-unit id="Sidebar.KeyMember">
         <source>The property path of an item's key, which `SelectedKey` matches against. Resolved with reflection, so trimmed and NativeAOT apps use `KeyMemberBinding` instead, which wins when both are set.</source>
@@ -34220,9 +34232,33 @@
         <source>How the width change between the open sidebar and the rail reaches the page next to it: `Overlay` (default) or `Push`.</source>
         <target>打开的侧边栏与收起的侧栏之间的宽度变化如何传递给相邻页面：`Overlay`（默认）或 `Push`。</target>
       </trans-unit>
+      <trans-unit id="Sidebar.SectionHeaderMember">
+        <source>The property path of a section's heading text (for items in `SectionsSource` that are not `SidebarSection`s). Resolved with reflection, so trimmed and NativeAOT apps use `SectionHeaderMemberBinding` instead, which wins when both are set.</source>
+        <target>分组标题文字的属性路径（用于 `SectionsSource` 中不是 `SidebarSection` 的项）。通过反射解析，因此裁剪和 NativeAOT 应用请改用 `SectionHeaderMemberBinding`，两者都设置时以它为准。</target>
+      </trans-unit>
       <trans-unit id="Sidebar.SectionHeaderTrailingTemplate">
         <source>Builds the content at the right end of each section heading's title row, such as an add or a sort button. The control gets the section's data as its `DataContext`: the object in `SectionsSource` the section was made from, otherwise the `SidebarSection` itself. It takes its own clicks (a click on it never opens or closes the section), fades with the title when the sidebar collapses to the icon rail, and Tab skips it there. A heading without a title (`Header`) shows no title row, so its content does not show either.</source>
-        <target>生成每个分组标题行右端的内容，例如“新增”或“排序”按钮。该控件以分组的数据作为 `DataContext`：分组来自 `SectionsSource` 时是对应的源对象，否则是 `SidebarSection` 本身。它自己接收点击（点击它不会展开或收起分组），侧边栏收起为图标窄栏时随标题淡出，并且 Tab 键会跳过它。没有标题（`Header`）的分组不显示标题行，因此其内容也不显示。</target>
+        <target>生成每个分组标题行右端的内容，例如“新增”或“排序”按钮。该控件以分组的数据作为 `DataContext`：分组来自 `SectionsSource` 时是对应的源对象，否则是 `SidebarSection` 本身。它自己接收点击（点击它不会展开或收合分组），侧边栏收起为图标窄栏时随标题淡出，并且 Tab 键会跳过它。没有标题（`Header`）的分组不显示标题行，因此其内容也不显示。</target>
+      </trans-unit>
+      <trans-unit id="Sidebar.SectionIsCollapsibleMember">
+        <source>The property path of whether a section can be collapsed (a bool; see `IsCollapsible`). Resolved with reflection, so trimmed and NativeAOT apps use `SectionIsCollapsibleMemberBinding` instead, which wins when both are set.</source>
+        <target>分组是否可折叠的属性路径（bool；参见 `IsCollapsible`）。通过反射解析，因此裁剪和 NativeAOT 应用请改用 `SectionIsCollapsibleMemberBinding`，两者都设置时以它为准。</target>
+      </trans-unit>
+      <trans-unit id="Sidebar.SectionIsExpandedMember">
+        <source>The property path of whether a collapsible section is expanded (a bool; default true, see `IsExpanded`). Resolved with reflection, so trimmed and NativeAOT apps use `SectionIsExpandedMemberBinding` instead, which wins when both are set.</source>
+        <target>可折叠分组是否展开的属性路径（bool；默认为 true，参见 `IsExpanded`）。通过反射解析，因此裁剪和 NativeAOT 应用请改用 `SectionIsExpandedMemberBinding`，两者都设置时以它为准。</target>
+      </trans-unit>
+      <trans-unit id="Sidebar.SectionIsVisibleMember">
+        <source>The property path of a section's visibility (a bool; default true, see `IsVisible`). Resolved with reflection, so trimmed and NativeAOT apps use `SectionIsVisibleMemberBinding` instead, which wins when both are set.</source>
+        <target>分组可见性的属性路径（bool；默认为 true，参见 `IsVisible`）。通过反射解析，因此裁剪和 NativeAOT 应用请改用 `SectionIsVisibleMemberBinding`，两者都设置时以它为准。</target>
+      </trans-unit>
+      <trans-unit id="Sidebar.SectionItemsMember">
+        <source>The property path of a section's items collection (for items in `SectionsSource` that are not `SidebarSection`s). Resolved with reflection, so trimmed and NativeAOT apps use `SectionItemsMemberBinding` instead, which wins when both are set.</source>
+        <target>分组项目集合的属性路径（用于 `SectionsSource` 中不是 `SidebarSection` 的项）。通过反射解析，因此裁剪和 NativeAOT 应用请改用 `SectionItemsMemberBinding`，两者都设置时以它为准。</target>
+      </trans-unit>
+      <trans-unit id="Sidebar.SectionsSource">
+        <source>The sections as data. Each element becomes a `SidebarSection` placed after the section generated for `ItemsSource` (if any) and before the sections declared in `Sections`. An element that is already a `SidebarSection` (or a subclass) is used as it is; any other object is mapped through the `Section*MemberBinding` bindings (or the `Section*Member` paths), and its items are mapped through the item `*MemberBinding` / `*Member` properties and `TrailingTemplate`. Collection changes on both the sections source and each section's items collection are followed when they implement `INotifyCollectionChanged`.</source>
+        <target>以数据形式提供的分组。每个元素成为一个 `SidebarSection`，放在由 `ItemsSource` 生成的分组（如果有）之后、`Sections` 中声明的分组之前。本身已是 `SidebarSection`（或其子类）的元素原样使用；其他对象通过 `Section*MemberBinding` 绑定（或 `Section*Member` 路径）映射，其内部项目通过项目的 `*MemberBinding` / `*Member` 属性与 `TrailingTemplate` 映射。当分组数据源或各分组的项目集合实现 `INotifyCollectionChanged` 时，会跟随它们的集合变化。</target>
       </trans-unit>
       <trans-unit id="Sidebar.SelectCommand">
         <source>Runs when a page is chosen; the parameter is the `SidebarItem`.</source>
@@ -34245,8 +34281,8 @@
         <target>行尾内容（`TrailingIcon`，或 `TrailingTemplate` 生成的控件）在行中的位置：紧跟标签文字之后（`AfterLabel`，默认）或位于行的末端（`End`）。</target>
       </trans-unit>
       <trans-unit id="Sidebar.TrailingTemplate">
-        <source>Builds the content at the end of each bound row. The control gets the item's data (the object in `ItemsSource`) as its `DataContext`, so a template can bind to your own fields, e.g. show an add button only while `CanAdd` is true. A `TrailingIcon` that is already set wins.</source>
-        <target>生成每个绑定行末尾的内容。该控件以项的数据（`ItemsSource` 中的对象）作为 `DataContext`，因此模板可以绑定到你自己的字段，例如仅当 `CanAdd` 为 true 时显示新增按钮。项上已设置的 `TrailingIcon` 优先。</target>
+        <source>Builds the content at the end of each bound row. The control gets the item's data (the object in `ItemsSource` or in a bound section's items) as its `DataContext`, so a template can bind to your own fields, e.g. show an add button only while `CanAdd` is true. A `TrailingIcon` that is already set wins.</source>
+        <target>生成每个绑定行末尾的内容。该控件以项的数据（`ItemsSource` 或绑定分组的项目集合中的对象）作为 `DataContext`，因此模板可以绑定到你自己的字段，例如仅当 `CanAdd` 为 true 时显示新增按钮。项上已设置的 `TrailingIcon` 优先。</target>
       </trans-unit>
       <trans-unit id="Sidebar.UnreadText">
         <source>Added to the accessible name of a page that has `IsUnread` ("Inbox, unread"). Unset, it is the localized "unread", which follows the Arc language.</source>
@@ -35368,13 +35404,17 @@
         <source>Content after the track, such as an icon or a button.</source>
         <target>轨道之后的内容，例如图标或按钮。</target>
       </trans-unit>
+      <trans-unit id="Slider.IsBubbleVisible">
+        <source>Shows the floating value bubble above the thumb while dragging or keyboard focused (default true).</source>
+        <target>拖动或键盘聚焦时在拇指上方显示浮动数值气泡（默认 true）。</target>
+      </trans-unit>
       <trans-unit id="Slider.IsRange">
         <source>Two thumbs: `LowerValue` and `UpperValue` instead of `Value`.</source>
         <target>两个滑块：使用 `LowerValue` 和 `UpperValue`，而不是 `Value`。</target>
       </trans-unit>
       <trans-unit id="Slider.IsValueVisible">
-        <source>Shows the value beside the label. The bubble still appears while dragging or keyboard focused.</source>
-        <target>在标签旁显示数值。拖动或键盘聚焦时，气泡仍会出现。</target>
+        <source>Shows the value beside the label. The bubble still appears while dragging or keyboard focused unless `IsBubbleVisible` is false.</source>
+        <target>在标签旁显示数值。除非将 `IsBubbleVisible` 设为 false，否则拖动或键盘聚焦时，气泡仍会出现。</target>
       </trans-unit>
       <trans-unit id="Slider.Label">
         <source>Visible label; also names the thumb (or, with " minimum" / " maximum", the range thumbs).</source>
@@ -41555,6 +41595,10 @@
       <trans-unit id="UsageMeter.Label">
         <source>What is measured, such as "Workspace storage".</source>
         <target>所测量的内容，例如“工作区存储”。</target>
+      </trans-unit>
+      <trans-unit id="UsageMeter.Labels">
+        <source>Optional overrides for the meter's built-in text (captions, badges, default legend labels and accessibility summaries). Replace the object to update text dynamically; any null member falls back to `ArcLanguage`.</source>
+        <target>可选的仪表内置文本覆盖（说明标题、徽章、默认图例标签与无障碍摘要）。替换该对象即可动态更新文本；任何为 null 的成员会回退到 `ArcLanguage`。</target>
       </trans-unit>
       <trans-unit id="UsageMeter.Limit">
         <source>The plan limit, in the same unit as the categories.</source>

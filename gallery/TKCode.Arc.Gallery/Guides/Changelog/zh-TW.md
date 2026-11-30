@@ -1,13 +1,57 @@
 ---
 title: 更新日誌
-source-hash: 45b04f2015c7
+source-hash: 58fada3e2333
 ---
 
 # 更新日誌
 
 TKCode.Arc 的所有重要變更，最新的在前。版本遵循[語意化版本](https://semver.org/)。從 1.0.0 起，破壞性 API 變更只在新的主版本中出現；更早的 `-preview` 版本在各發行版本之間可能變更 API。同一份清單也保存在儲存庫的 `CHANGELOG.md` 中。
 
-每次發行附帶的 NuGet 套件：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）。此外還有跟隨主版本發行的預覽套件：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
+每次發行附帶的 NuGet 套件：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）、`TKCode.Arc.QrCode`（1.3.2-preview.8 起）。此外還有跟隨主版本發行的預覽套件：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
+
+## 1.3.2-preview.8（2026-11-29）
+
+引入獨立 `TKCode.Arc.QrCode` 套件的修補預覽版：零相依性、NativeAOT 安全的 ISO/IEC 18004 QR Code Model 2 編碼引擎（`TKCode.Arc.Qr`），以及僅相依於 `TKCode.Arc.Core`、同時適用於桌面與行動應用程式的 Arc 風格 `QrCode` 控制項（`UseArcQrCode()`）。現有公開 API 無破壞性變更。安裝時使用 `--version 1.3.2-preview.8`（或 `--prerelease`）。
+
+### 新增
+
+- `TKCode.Arc.QrCode`（新套件，僅相依於 `TKCode.Arc.Core`；透過 `UseArcQrCode()` 註冊）：
+  - 純 .NET 編碼引擎（`TKCode.Arc.Qr`）：`QrEncoder`（ISO/IEC 18004 Model 2，版本 1–40，L/M/Q/H 錯誤更正等級，GF(256) 對數／指數表 Reed-Solomon 編碼，Numeric/Alphanumeric/UTF-8 Byte 最佳動態規劃分段，自動提升錯誤更正等級，8 種遮罩懲罰評分）、不可變 `QrMatrix`、`QrEncodeOptions`、`QrEncodeResult`、結構化 `QrPayload` 建構器（`WiFi`、`Totp`、`MailTo`、`Phone`、`Sms`、`Geo`、`VCard`）以及串流式 `QrSvgExporter`。
+  - `QrCode` 控制項與 `QrCodeToken`（`TKCode.Arc`）：支援 `Small` / `Medium` / `Large` 尺寸（相容 `Compact` 密度）、`Bordered` / `Borderless` 變體、依裝置像素對齊並快取的 `StreamGeometry` 繪製（支援 `Square` / `Rounded` / `Dots` 模組形狀及獨立的 `FinderShape` / `FinderBrush`）、`Scannable`（跨佈景主題預設深色模組配淺色靜區）與 `Adaptive` 配色方案、中心圖示安全挖空模組（`IconSource` / `CenterContent`，自動提升至 `High` 錯誤更正下限）、依需載入的在地化 `Status` 遮罩（`Active`、`Loading`、`Expired`、`Scanned`、`Error`）及鍵盤可存取的重新整理動作（`Refreshed`、`RefreshCommand`）、保護隱私的 `AccessibleLabel`（絕不直接播報 `Value` 原文）、`QrCodeLangResourceKind`（`en-US`、`zh-CN`、`zh-TW`），以及 `ToSvg()` / `RenderToBitmap()` / `CopyValueAsync()` 匯出輔助方法。
+
+## 1.3.2-preview.7（2026-11-29）
+
+針對 [#211](https://github.com/AIDotNet/TKCode.Arc/issues/211)、[#212](https://github.com/AIDotNet/TKCode.Arc/issues/212)、[#214](https://github.com/AIDotNet/TKCode.Arc/issues/214) 與 [#218](https://github.com/AIDotNet/TKCode.Arc/issues/218) 的修補預覽版：在 `Select`、`Combobox`、`MultiSelect`、`Cascader` 與 `TreeSelect` 中將 `FontWeight` 傳遞到下拉選單選項及選單寬度測量，為 `SelectableTextBlock` 加入在地化的預設「複製／全選」右鍵選單，並依 `ArcViewport` 限制選擇選單寬度上限。現有公開 API 無破壞性變更。安裝時使用 `--version 1.3.2-preview.7`（或 `--prerelease`）。
+
+### 新增
+
+- `SelectableTextBlock`（`TKCode.Arc`，含 `DecoratedTextBlock` 與 `CodeBlock`）：顯示在地化的 Arc 預設右鍵／快顯功能表鍵選單（`TextContextMenu`），提供「複製」與「全選」，並在選單開啟時保留選取內容。應用程式設定的 `ContextMenu`、`ContextFlyout` 或 `arc:ContextMenu.Menu` 會取代它，繼承屬性 `TextContextMenu.IsEnabled` 可關閉它（[#211](https://github.com/AIDotNet/TKCode.Arc/issues/211)）。
+
+### 修正
+
+- `Select`、`Combobox`、`MultiSelect`、`Cascader` 與 `TreeSelect`（`TKCode.Arc`）：在控制項上設定或從祖先元素繼承的 `FontWeight` 現在會套用到下拉選單選項（且在執行階段動態更新），並在測量選單與欄寬時計入；`MorphSelect` 維持預設的 `Medium` 選項字重（[#218](https://github.com/AIDotNet/TKCode.Arc/issues/218)）。
+- `Select`、`Combobox`、`MultiSelect` 與 `TreeSelect`（`TKCode.Arc`）：選單寬度上限現在取自檢視區（`ArcViewport`：如手機預覽等 `ArcViewportHost`，否則為視窗）減去兩側各 16 px，而非始終取視窗寬度，因此窄宿主內的選單不會再超出邊界。新增的選單寬度屬性在 API 文件中也已顯示真實說明（[#212](https://github.com/AIDotNet/TKCode.Arc/issues/212)、[#214](https://github.com/AIDotNet/TKCode.Arc/issues/214)）。
+
+## 1.3.2-preview.6（2026-11-27）
+
+針對 [#211](https://github.com/AIDotNet/TKCode.Arc/issues/211)、[#212](https://github.com/AIDotNet/TKCode.Arc/issues/212)、[#213](https://github.com/AIDotNet/TKCode.Arc/issues/213)、[#214](https://github.com/AIDotNet/TKCode.Arc/issues/214) 與 [#215](https://github.com/AIDotNet/TKCode.Arc/issues/215) 的修補預覽版，同時帶來行動端、在地化與繪製更新：為 `TKCode.Arc.Mobile` 新增 12 個觸控控制項、`TabbarItem` 徽章、Android 返回鍵協調、軟鍵盤避讓與跨平台 `Haptics`；為 `TKCode.Arc.Foundation` 在地化增加 JSON 語言檔案支援；為文字輸入控制項加入預設右鍵選單、為選擇控制項加入自適應寬度的選單與截斷選項提示、實作 `RichTextEditor` 介面在地化以及依節點設定的 `WorkflowNode.PortLayout`；並大幅降低 `TKCode.Arc.Special` 中 AI 吉祥物的每影格工作量與記憶體佔用。現有公開 API 無破壞性變更。安裝時使用 `--version 1.3.2-preview.6`（或 `--prerelease`）。
+
+### 新增
+
+- 行動端元件庫擴展與平台相容性（`TKCode.Arc.Mobile`、`TKCode.Arc.Mobile.iOS`）：
+  - 平台相容性：內建 Android 系統返回鍵協調（`TopLevel.BackRequested`，互動覆蓋層依後進先出優先於 `NavigationStack`，不可關閉的互動視窗吸收返回事件）、`Sheet`/`ActionSheet`/`ModalPage`/`Toast` 的軟鍵盤避讓，以及跨平台 `Haptics` / `IHapticsPlatform` / `HapticKind` 抽象（`ArcAppDelegate<TApp>` 自動接上 `IosHapticsPlatform`）。
+  - 新增行動端控制項：`SwipeableRow`（及 `SwipeRowAction`）、`ModalPage`（`Sheet` / `FullScreen`）、`TextArea`、`NumberStepper`、`WheelPicker`、`DateWheelPicker`（`Date` / `Time` / `DateTime`）、`TouchSlider`、`PinInput`、`InfiniteScroll`、`SideDrawer`（`Left` / `Right`）、`BannerNotification`（`Neutral` / `Info` / `Success` / `Warning` / `Danger`）與 `CarouselPager`。
+  - `TabbarItem.Badge` 與 `TabbarItem.ShowBadgeDot`：為底部標籤提供數字徽章與未讀圓點。
+- JSON 在地化檔案（`TKCode.Arc.Foundation`、`TKCode.Arc.Foundation.Generators`）：`[LanguageCatalog]` 列舉現在支援於 `Localization/<language>.xlf` 旁使用 `Localization/<language>.json`，支援單目錄扁平對應（依目錄自動解析或透過 `"$catalog"` 指定）與依列舉全名索引的多目錄對應，可選 `"$schema"` / `"$language"` / `"$sourceLanguage"` 中繼資料，以及 `[LanguageCatalog(SourceLanguage = "...")]`（預設 `en-US`），具備完整的 `ARCF020`–`ARCF027` 建置期驗證並產生完全相同的 AOT 安全程式碼。
+- `Select`、`Combobox`、`MultiSelect` 與 `TreeSelect`（`TKCode.Arc`）：新增 `MenuMinWidth`（`Select` 上原為內部屬性，現已公開）、`MenuMaxWidth` 與 `ShowTrimmedOptionToolTip`（預設 true；選項文字仍被截斷時滑鼠停留會在工具提示中顯示完整文字）（[#212](https://github.com/AIDotNet/TKCode.Arc/issues/212)、[#214](https://github.com/AIDotNet/TKCode.Arc/issues/214)）。
+- 文字輸入控制項（`TKCode.Arc`：`Input`、`Textarea`、`PasswordField`、`SearchField`、`NumberField`、`MoneyInput`、`PhoneInput`、`DatePicker`）顯示包含「復原、重做、剪下、複製、貼上、全選」的預設右鍵／快顯功能表鍵選單，內建 en-US、zh-CN 與 zh-TW 在地化；不適用的選單項目自動停用，`PasswordField` 永不複製。應用程式設定的 `ContextMenu`、`ContextFlyout` 或 `arc:ContextMenu.Menu` 會取代它；可透過 `IsDefaultContextMenuEnabled` 或視窗／表單上的可繼承屬性 `TextContextMenu.IsEnabled` 關閉（[#211](https://github.com/AIDotNet/TKCode.Arc/issues/211)）。
+- `WorkflowNode.PortLayout`（`TKCode.Arc.Workflow`；`WorkflowLayoutDirection?`，預設 null 即跟隨畫布的 `LayoutDirection`）：將節點的連接埠放在上下兩側或左右兩側；連線（混合貝茲曲線依兩端各自方向取控制柄，混合折線採用單段圓角彎折）、連線預覽、連接埠命中測試與剪貼簿 JSON 均依節點各自遵循。自動排版仍跟隨畫布方向（[#213](https://github.com/AIDotNet/TKCode.Arc/issues/213)）。
+
+### 變更
+
+- `Select`、`Combobox`、`MultiSelect` 與 `TreeSelect` 的選單不再嚴格等於欄位寬度：會加寬以容納最寬的選項（測量前 200 項，包含列內距、圖示與勾選佔位），至少與欄位和 `MenuMinWidth` 一樣寬，至多不超過 `MenuMaxWidth` 與視窗寬度減去兩側各 16 px。欄位本身尺寸不變（[#212](https://github.com/AIDotNet/TKCode.Arc/issues/212)、[#214](https://github.com/AIDotNet/TKCode.Arc/issues/214)）。
+- `RichTextEditor`（`TKCode.Arc`）：選單（斜線指令、轉換為、表格、程式碼語言）、工具列與尋找列文字、預設預留位置與區塊提示、無障礙名稱和螢幕閱讀器播報全部轉為跟隨 `ArcLanguage`（en-US、zh-CN、zh-TW）的在地化資源；斜線搜尋同時比對在地化標籤、關鍵字與英文原詞。應用程式明確設定的 `Placeholder` 或 `BlockHint` 維持原樣顯示。新增產生目錄 `RichTextEditorLangResourceKind`（[#215](https://github.com/AIDotNet/TKCode.Arc/issues/215)）。
+- AI 吉祥物（`TKCode.Arc.Special`）大幅降低每影格繪製開銷與記憶體佔用；除邊緣反鋸齒像素外外觀維持不變。`AiMascot` 將形體陰影改為固定新月路徑而非每影格裁剪橢圓（各狀態下 2x CPU 光柵化每影格耗時下降 24–40%，100 個動畫吉祥物由 5.4 ms 降至 3.5 ms／影格）。`PixelMascot` 將 24 × 24 精靈改用最近鄰縮放的單張點陣圖繪製而非約百個矩形（每個吉祥物受控記憶體由 43 KB 降至 13 KB，1x 視窗每影格更輕量；精靈切換在 2x CPU 路徑多花約 10–15 μs 光柵化）。`CubeMascot` 用變換後的單位正方形繪製各面而非每影格重建路徑（每影格減少約 2 KB 配置，每個吉祥物 21 KB 降至 16 KB）。`GhostMascot` 將思考漩渦改為單條路徑描邊而非二十段線段。`AiSpark` 的 Mark 與 Avatar 變體不再建構 Pill 的標籤部件（每個 spark 由 47 KB 降至 32 KB）；執行階段在 Pill 與其他變體間切換 `Variant` 會套用 Pill 自身範本，標記動態效果從目前狀態重新開始。無公開 API 變更。
 
 ## 1.3.2-preview.5（2026-11-26）
 

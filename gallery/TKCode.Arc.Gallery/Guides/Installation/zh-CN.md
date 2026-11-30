@@ -1,6 +1,6 @@
 ---
 title: 安装
-source-hash: 55385efe1d0f
+source-hash: cae460de2750
 ---
 
 # 安装
@@ -12,11 +12,11 @@ source-hash: 55385efe1d0f
 | 项目 | 版本 | 说明 |
 |---|---|---|
 | .NET | `net10.0` 或 `net11.0` | 这些包同时面向两个目标框架。 |
-| Avalonia | `12.1.6` 或更高的 12.x | 包的依赖为 `[12.1.6, 13.0.0)`：构建时所用的版本或任何更高的 Avalonia 12 版本。 |
+| Avalonia | `12.2.0` 或更高的 12.x | 包的依赖为 `[12.2.0, 13.0.0)`：构建时所用的版本或任何更高的 Avalonia 12 版本。 |
 | TKCode.Arc.Foundation | 与 Arc 相同 | MIT；主题、令牌、语言与包注册的运行时，随 `TKCode.Arc` 一起引入。 |
 | 字体（可选） | `Avalonia.Fonts.Inter` | Arc 的正文使用 Inter；Geist 来自 `TKCode.Arc.Fonts`。 |
 
-Arc 接受 Avalonia 12.1.6 及任何更高的 12.x 版本，因此你可以在 12 版本内升级 Avalonia，无需等待 Arc 发布新版。请让应用中的所有 Avalonia 包使用同一个版本；版本混用会导致还原警告，并在运行时出现样式缺失或类型加载错误。
+Arc 接受 Avalonia 12.2.0 及任何更高的 12.x 版本，因此你可以在 12 版本内升级 Avalonia，无需等待 Arc 发布新版。请让应用中的所有 Avalonia 包使用同一个版本；版本混用会导致还原警告，并在运行时出现样式缺失或类型加载错误。
 
 ## 从模板开始
 
@@ -35,20 +35,20 @@ dotnet run
 ## 1. 添加包
 
 ```bash
-dotnet add package TKCode.Arc --version 1.3.0
-dotnet add package TKCode.Arc.Fonts --version 1.3.0           # 可选：Geist 与 Geist Mono
-dotnet add package TKCode.Arc.Icons.Lucide --version 1.3.0    # 可选：完整的 Lucide 图标集
-dotnet add package Avalonia.Fonts.Inter --version 12.1.6                 # 可选：正文使用的 Inter
+dotnet add package TKCode.Arc --version 1.3.1
+dotnet add package TKCode.Arc.Fonts --version 1.3.1           # 可选：Geist 与 Geist Mono
+dotnet add package TKCode.Arc.Icons.Lucide --version 1.3.1    # 可选：完整的 Lucide 图标集
+dotnet add package Avalonia.Fonts.Inter --version 12.2.0                 # 可选：正文使用的 Inter
 ```
 
 `TKCode.Arc` 会引入 `TKCode.Arc.Core` 和 `TKCode.Arc.Foundation`。`Markdown` 与 `ChatThread` 在 `TKCode.Arc.Markdown` 中（`UseArcMarkdown()`），`CodeBlock`、富文本编辑器和 Markdown 的代码着色需要 `TKCode.Arc.Highlighting`（`UseArcHighlighting()`）；这两个包会引入 StreamMark。如果你的解决方案使用集中式包管理，请把版本号一次性添加到 `Directory.Packages.props` 中，并让项目文件不包含版本号：
 
 ```xml
 <ItemGroup>
-    <PackageVersion Include="TKCode.Arc" Version="1.3.0" />
-    <PackageVersion Include="TKCode.Arc.Fonts" Version="1.3.0" />
-    <PackageVersion Include="TKCode.Arc.Icons.Lucide" Version="1.3.0" />
-    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+    <PackageVersion Include="TKCode.Arc" Version="1.3.1" />
+    <PackageVersion Include="TKCode.Arc.Fonts" Version="1.3.1" />
+    <PackageVersion Include="TKCode.Arc.Icons.Lucide" Version="1.3.1" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.0" />
 </ItemGroup>
 ```
 
@@ -177,15 +177,15 @@ var save = new ArcButton { Content = "保存更改" };
 `TKCode.Arc.Blocks`（页面级区块）、`TKCode.Arc.AdvancedCharts`（`DataGrid`）和 `TKCode.Arc.Special`（AI 动画讲解）是独立的包。按需添加，并在 `UseArc(...)` 中注册：
 
 ```bash
-dotnet add package TKCode.Arc.Blocks --version 1.3.0
-dotnet add package TKCode.Arc.AdvancedCharts --version 1.3.0
-dotnet add package TKCode.Arc.Special --version 1.3.0
-dotnet add package TKCode.Arc.Workflow --version 1.3.0
-dotnet add package TKCode.Arc.Dock --version 1.3.0    # 可选：IDE 式停靠布局（UseArcDock()）
-dotnet add package TKCode.Arc.Ribbon --version 1.3.0    # 可选：Office 式功能区（UseArcRibbon()）
-dotnet add package TKCode.Arc.Themes.Pixel --version 1.3.0    # 可选：像素风主题（UseArcPixelTheme()）
-dotnet add package TKCode.Arc.Themes.Corners --version 1.3.0    # 可选：全局圆角风格（UseArcCorners()）
-dotnet add package TKCode.Arc.Mobile --version 1.3.0    # 可选：移动端控件，尚未在真机上验证（UseArcMobile()）
+dotnet add package TKCode.Arc.Blocks --version 1.3.1
+dotnet add package TKCode.Arc.AdvancedCharts --version 1.3.1
+dotnet add package TKCode.Arc.Special --version 1.3.1
+dotnet add package TKCode.Arc.Workflow --version 1.3.1
+dotnet add package TKCode.Arc.Dock --version 1.3.1    # 可选：IDE 式停靠布局（UseArcDock()）
+dotnet add package TKCode.Arc.Ribbon --version 1.3.1    # 可选：Office 式功能区（UseArcRibbon()）
+dotnet add package TKCode.Arc.Themes.Pixel --version 1.3.1    # 可选：像素风主题（UseArcPixelTheme()）
+dotnet add package TKCode.Arc.Themes.Corners --version 1.3.1    # 可选：全局圆角风格（UseArcCorners()）
+dotnet add package TKCode.Arc.Mobile --version 1.3.1    # 可选：移动端控件，尚未在真机上验证（UseArcMobile()）
 ```
 
 ```csharp
@@ -207,9 +207,9 @@ dotnet add package TKCode.Arc.Mobile --version 1.3.0    # 可选：移动端控�
 `TKCode.Arc.Pdf`（`PdfViewer`）还需要一个渲染器：桌面上是带 PDFium 的 `TKCode.Arc.Pdf.Native`，单平台应用中约 7.5 MB；WebAssembly 中是带 pdf.js 的 `TKCode.Arc.Pdf.Browser`：
 
 ```bash
-dotnet add package TKCode.Arc.Pdf --version 1.3.0
-dotnet add package TKCode.Arc.Pdf.Native --version 1.3.0     # desktop
-dotnet add package TKCode.Arc.Pdf.Browser --version 1.3.0    # browser
+dotnet add package TKCode.Arc.Pdf --version 1.3.1
+dotnet add package TKCode.Arc.Pdf.Native --version 1.3.1     # desktop
+dotnet add package TKCode.Arc.Pdf.Browser --version 1.3.1    # browser
 ```
 
 ```csharp
@@ -224,9 +224,9 @@ await ArcPdfBrowser.UseAsync();                     // browser, before the app s
 `TKCode.Arc.Video`（`VideoPlayer`、`VideoSurface`）通过平台自带的播放器播放，由后端决定：桌面上是 `TKCode.Arc.Video.Native`（Media Foundation、AVFoundation 或 GStreamer，应用不需要附带编解码器），WebAssembly 中是 `TKCode.Arc.Video.Browser`：
 
 ```bash
-dotnet add package TKCode.Arc.Video --version 1.3.0
-dotnet add package TKCode.Arc.Video.Native --version 1.3.0     # desktop
-dotnet add package TKCode.Arc.Video.Browser --version 1.3.0    # browser
+dotnet add package TKCode.Arc.Video --version 1.3.1
+dotnet add package TKCode.Arc.Video.Native --version 1.3.1     # desktop
+dotnet add package TKCode.Arc.Video.Browser --version 1.3.1    # browser
 ```
 
 ```csharp
@@ -286,7 +286,7 @@ PDF 示例需要 PDFium 和 pdf.js，它们没有提交到仓库。请运行一�
 | 标题与代码使用系统字体 | 没有注册字体 | 在 `AppBuilder` 上调用 `WithInterFont()` 和 `WithArcFonts()`。 |
 | 数字或日期格式错误，或格式化时抛出异常 | 启用了 `InvariantGlobalization` | 从项目文件中移除它。 |
 | `'Button' is an ambiguous reference` | `TKCode.Arc` 与 `Avalonia.Controls` 同时被导入 | 为其中一个设置别名，如上所示。 |
-| 关于 Avalonia 版本的还原警告 | 其他包引入了不同版本的 Avalonia，或引入了 Avalonia 13 | 在应用中显式引用同一个 Avalonia 12 版本（12.1.6 或更高）。 |
+| 关于 Avalonia 版本的还原警告 | 其他包引入了不同版本的 Avalonia，或引入了 Avalonia 13 | 在应用中显式引用同一个 Avalonia 12 版本（12.2.0 或更高）。 |
 | 找不到 Blocks、`DataGrid` 或 Special 类型 | 没有引用该包或没有注册 | 添加 `TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts` 或 `TKCode.Arc.Special`，并在 `UseArc(...)` 中调用 `UseArcBlocks()`、`UseArcAdvancedCharts()` 或 `UseArcSpecial()`。 |
 
 ## 下一步
