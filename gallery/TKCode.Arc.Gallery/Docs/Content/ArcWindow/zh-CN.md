@@ -1,7 +1,7 @@
 ---
 title: 窗口
 summary: 带 Arc 标题栏的桌面窗口：左、中、右三个区域放置你的控件，保留原生拖动、贴靠和缩放，标题栏按钮跟随主题。
-source-hash: 8d1a79d06679
+source-hash: b39ace7376c1
 ---
 
 <Demo name="Basic" />
@@ -108,6 +108,29 @@ public partial class MainWindow : ArcWindow
 ```
 
 如果窗口允许某个操作，但你不想显示对应按钮，可在 `TitleBar` 上把 `ShowMinimizeButton`、`ShowMaximizeButton` 或 `ShowCloseButton` 设为 `False`。这两种设置都只作用于标题栏绘制的按钮；macOS 红绿灯（`System`）由系统绘制，保持不变。
+
+### 标题栏按钮的形状
+
+`CaptionButtonVariant` 决定标题栏所绘制按钮的形状：
+
+| 值 | 按钮 |
+|---|---|
+| `Round`（默认） | 小圆角按钮，彼此留有间距，在标题栏中居中 |
+| `Rectangle` | Windows 风格的扁平按钮：每个与标题栏同高、宽 46 px，彼此相接并贴住窗口右边缘，直角。指针悬停时，关闭按钮变为纯红色并显示白色图标。 |
+
+<Demo name="CaptionButtonVariant" />
+
+该属性可继承，因此设在窗口上，`TitleBar` 会跟随：
+
+```xml
+<arc:ArcWindow xmlns="https://github.com/avaloniaui"
+               xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+               CaptionButtonVariant="Rectangle">
+    <!-- Windows 和 Linux 上为扁平标题栏按钮 -->
+</arc:ArcWindow>
+```
+
+它只在标题栏自己绘制按钮时生效（`CaptionButtons` 为 `Drawn`，或在 macOS 以外的 `Auto`）。macOS 的红绿灯按钮（`System`）由系统绘制，保持不变。
 
 ### 窗口置顶
 

@@ -122,6 +122,30 @@ To leave out a button the window does allow, set `ShowMinimizeButton`, `ShowMaxi
 `False` on the `TitleBar`. Both settings apply to the buttons the bar draws; the macOS traffic lights (`System`) are the
 system's and stay as they are.
 
+### Caption button shape
+
+`CaptionButtonVariant` picks the shape of the buttons the bar draws:
+
+| Value | Buttons |
+|---|---|
+| `Round` (default) | Small rounded buttons with space between them, centered in the bar |
+| `Rectangle` | Windows-style flat buttons: each as tall as the title bar and 46 px wide, touching each other and the window's right edge, with square corners. Close turns solid red with a white glyph under the pointer. |
+
+<Demo name="CaptionButtonVariant" />
+
+The property is inherited, so set it on the window and the `TitleBar` follows:
+
+```xml
+<arc:ArcWindow xmlns="https://github.com/avaloniaui"
+               xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+               CaptionButtonVariant="Rectangle">
+    <!-- flat caption buttons on Windows and Linux -->
+</arc:ArcWindow>
+```
+
+It applies only while the bar draws the buttons (`CaptionButtons` is `Drawn`, or `Auto` outside macOS). The macOS
+traffic lights (`System`) are the system's and stay as they are.
+
 ### Always on top
 
 Set `ShowTopmostButton` to `True` on the `TitleBar` and a pin toggle appears before the caption buttons. It is checked while the window's `Topmost` is true and sets `Topmost` when toggled, so changing `Topmost` from code updates the button too. It is off by default, and it shows with every `CaptionButtons` value.

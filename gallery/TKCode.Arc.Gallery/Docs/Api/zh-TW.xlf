@@ -4552,6 +4552,10 @@
         <source>A desktop window whose client area extends into the title bar, with an Arc `TitleBar` drawn at the top. The title bar's empty part moves the window, a double click maximizes or restores it, and on Windows the system treats it as the caption (system menu, Aero Snap) and its maximize button as the system's (Snap Layouts). The window keeps resizing and, on macOS, the traffic lights. Its template hosts the bar and the content in a visual layer manager, so popups, toasts and tooltips work in both, while in-app modals mount in the content area by default so the title bar stays interactive (set `OverlayCoversTitleBar` to true to cover the whole window instead).</source>
         <target>工作區延伸到標題列的桌面視窗，頂端繪製 Arc `TitleBar`。拖曳標題列的空白部分移動視窗，按兩下最大化或還原；在 Windows 上，系統把它當作標題列（系統選單、Aero 貼齊），把其中的最大化按鈕當作系統按鈕（貼齊版面配置）。視窗保留縮放功能，在 macOS 上保留紅綠燈按鈕。範本把標題列和內容放在一個視覺層管理器中，因此快顯層、通知和工具提示在兩者中都能使用；應用程式內互動視窗預設掛載於內容區域中，使標題列維持可互動（將 `OverlayCoversTitleBar` 設為 true 可改為覆蓋整個視窗）。</target>
       </trans-unit>
+      <trans-unit id="ArcWindow.CaptionButtonVariant">
+        <source>The shape of the drawn caption buttons: `Round` (the default) or `Rectangle`, flat buttons as tall as the title bar that touch the window's right edge, as on Windows (#230). Inherited by the window's `TitleBar` and any `WindowCaptionButtons` in it. The macOS traffic lights are the system's and stay as they are.</source>
+        <target>繪製的標題列按鈕的形狀：`Round`（預設）或 `Rectangle`，後者是與標題列同高、貼住視窗右邊緣的扁平按鈕，與 Windows 一致（#230）。由視窗的 `TitleBar` 以及其中的任何 `WindowCaptionButtons` 繼承。macOS 的紅綠燈按鈕由系統繪製，維持不變。</target>
+      </trans-unit>
       <trans-unit id="ArcWindow.IsTitleBarVisible">
         <source>Whether the title bar shows. Without it the content reaches the top of the window, which still extends into the decorations; set `ExtendClientAreaToDecorationsHint` to false as well to get the system's title bar back.</source>
         <target>是否顯示標題列。不顯示時內容延伸到視窗頂端，視窗仍延伸到裝飾區域；同時把 `ExtendClientAreaToDecorationsHint` 設為 false 可恢復系統標題列。</target>
@@ -8460,9 +8464,25 @@
         <source>A code editor modelled on the Monaco editor: a piece tree text buffer with undo, multiple cursors, auto-closing pairs, auto-indent, word wrap and Monaco's keybindings.</source>
         <target>仿照 Monaco 編輯器的程式碼編輯器：具復原功能的 piece tree 文字緩衝、多游標、自動閉合括號、自動縮排、自動換行與 Monaco 的快捷鍵。</target>
       </trans-unit>
+      <trans-unit id="CodeEditor.CanRedo">
+        <source>Identifies the `CanRedo` property.</source>
+        <target>標識 `CanRedo` 屬性。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.CanUndo">
+        <source>Identifies the `CanUndo` property.</source>
+        <target>標識 `CanUndo` 屬性。</target>
+      </trans-unit>
       <trans-unit id="CodeEditor.ColorDecorators">
         <source>Whether color values (CSS hex, rgb, rgba, hsl, hsla, or what a language's color provider finds) show a swatch before them that opens a color picker, as Monaco's `colorDecorators` option (default true).</source>
         <target>顏色值（CSS 的 hex、rgb、rgba、hsl、hsla，或語言的顏色提供者找到的顏色）前是否顯示一個色塊，按一下會開啟色彩選擇器，對應 Monaco 的 `colorDecorators` 選項（預設 true）。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.CursorPositionChanged">
+        <source>Raised when the cursor moved: the position of the primary cursor or of a secondary one changed (upstream's onDidChangeCursorPosition). It is raised once per change, whether the user typed, clicked or the code called `SetPosition`, and not when only the anchor of a selection moved.</source>
+        <target>游標移動時引發：主游標或某個次要游標的位置發生了變化（對應上游的 onDidChangeCursorPosition）。無論是使用者輸入、點擊，還是程式碼呼叫了 `SetPosition`，每次變化只引發一次；僅選取範圍的錨點移動時不會引發。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.CursorSelectionChanged">
+        <source>Raised when the selections changed (upstream's onDidChangeCursorSelection), including a plain cursor move: an empty selection is a cursor.</source>
+        <target>選取範圍變化時引發（對應上游的 onDidChangeCursorSelection），包括單純的游標移動：空的選取範圍就是一個游標。</target>
       </trans-unit>
       <trans-unit id="CodeEditor.Folding">
         <source>Whether regions of the text can be folded (collapsed to their first line), as Monaco's `folding` option (default true): a column of chevrons in the gutter, shown while the pointer is over the gutter and always for folded regions, Monaco's folding keybindings (Ctrl+Shift+[ and ], Ctrl+K Ctrl+0, Ctrl+K Ctrl+J, ...), and an ellipsis after the first line of a folded region that unfolds it when clicked. Regions come from the indentation and the language's region markers (`#region`), or from the language's folding range provider.</source>
@@ -8535,6 +8555,10 @@
       <trans-unit id="CodeEditor.TextChanged">
         <source>Raised when the user or the program changed the text of the document.</source>
         <target>使用者或程式修改了文件的文字時引發。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.UndoRedoStateChanged">
+        <source>Raised once the answer of `CanUndo` or `CanRedo` has changed: after an edit, an undo, a redo, or the text being replaced (which clears the history).</source>
+        <target>`CanUndo` 或 `CanRedo` 的結果發生變化後引發：在編輯、復原、重做或文字被取代（會清空歷程）之後。</target>
       </trans-unit>
       <trans-unit id="CodeEditor.WordWrap">
         <source>Whether long lines wrap at the width of the editor (default false). Wrapped parts have no line number.</source>
@@ -32892,6 +32916,22 @@
         <source>The pointer or keyboard focus reached a segment (it may not be selected yet).</source>
         <target>指標或鍵盤焦點已到達某個分段（該分段可能尚未被選取）。</target>
       </trans-unit>
+      <trans-unit id="SegmentedControl.SelectedItemBackground">
+        <source>The fill of the selection pill that glides under the selected segment. The theme sets it to the surface color; set it (or clear it to return to the theme's) when the control sits on a background where the pill is hard to tell from the track. The pill keeps its border and shadow.</source>
+        <target>在選取分段下方滑動的選取膠囊的填滿。主題將其設為表面色；當控制項所在的背景使膠囊難以與軌道區分時，可以設定它（或清除它以恢復主題的顏色）。膠囊仍保留邊框與陰影。</target>
+      </trans-unit>
+      <trans-unit id="SegmentedControl.SelectedItemForeground">
+        <source>The label and accessory color of the selected segment, or null for the theme's. It holds over hover, focus and press. Inherited, so the segments read it from their control.</source>
+        <target>選取分段的標籤與附加內容顏色，為 null 時使用主題的顏色。懸停、聚焦與按下時保持不變。可繼承，因此各分段從其控制項讀取它。</target>
+      </trans-unit>
+      <trans-unit id="SegmentedItem">
+        <source>One segment of a `SegmentedControl`: a label and an optional `Accessory`. The control creates one for each option; it is public so that a style can address it (`Selector="arc|SegmentedItem:selected"`) or retemplate it through the control's `ItemContainerTheme`. Segments never scale or change weight; only the pill moves.</source>
+        <target>`SegmentedControl` 的一個分段：標籤與選用的 `Accessory`。控制項為每個選項建立一個；它是公開類型，因此樣式可以選取它（`Selector="arc|SegmentedItem:selected"`），也可以透過控制項的 `ItemContainerTheme` 重新設定範本。分段從不縮放或改變字重，只有膠囊會移動。</target>
+      </trans-unit>
+      <trans-unit id="SegmentedItem.Accessory">
+        <source>Content shown after the label, such as a count or a badge.</source>
+        <target>顯示在標籤之後的內容，例如計數或徽章。</target>
+      </trans-unit>
       <trans-unit id="SegmentedOption">
         <source>One option of a `SegmentedControl` (Arc `Segment`): a short label and optional accessory. Its properties can be bound in XAML (for example a localized label); the control follows later changes.</source>
         <target>`SegmentedControl` 的一個選項（Arc `Segment`）：簡短的標籤和可選的附加內容。它的屬性可以在 XAML 中繫結（例如在地化的標籤）；控制項會跟隨之後的變化。</target>
@@ -39084,6 +39124,10 @@
         <source>The title bar of an `ArcWindow`: an icon and the window title, then three areas for your own controls (left, center and right) and the caption buttons. Its empty part moves the window and a double click maximizes or restores it; controls placed in the three areas take their own input. On Windows the bar is the system caption (system menu, Aero Snap) and the maximize button is the system's (Snap Layouts). The center content is centered on the whole bar while it fits between the sides. Only the window's own bar drives the window; one placed anywhere else is a preview.</source>
         <target>`ArcWindow` 的標題列：圖示和視窗標題，接著是放置你自己控制項的三個區域（左、中、右）以及標題列按鈕。拖曳空白部分移動視窗，按兩下最大化或還原；三個區域中的控制項自己處理輸入。在 Windows 上，它就是系統標題列（系統選單、Aero 貼齊），最大化按鈕就是系統按鈕（貼齊版面配置）。中間內容在兩側放得下時置中於整個標題列。只有視窗自己的標題列會控制視窗；放在其他位置的只是預覽。</target>
       </trans-unit>
+      <trans-unit id="TitleBar.CaptionButtonVariant">
+        <source>The shape of the drawn caption buttons: `Round` (the default) or `Rectangle`, flat buttons as tall as the bar that touch its right edge, as on Windows (#230). Inherited from the window, so `CaptionButtonVariant` on the `ArcWindow` reaches the bar. It applies only while the bar draws the caption buttons (`CaptionButtons`).</source>
+        <target>繪製的標題列按鈕的形狀：`Round`（預設）或 `Rectangle`，後者是與標題列同高、貼住其右邊緣的扁平按鈕，與 Windows 一致（#230）。繼承自視窗，因此在 `ArcWindow` 上設定 `CaptionButtonVariant` 即可作用於標題列。它只在標題列繪製標題列按鈕時生效（`CaptionButtons`）。</target>
+      </trans-unit>
       <trans-unit id="TitleBar.CaptionButtons">
         <source>Who draws minimize, maximize and close: the bar (`Drawn`), the system (`System`, the macOS traffic lights, with room left for them) or neither (`None`). `Auto` picks `System` on macOS and `Drawn` elsewhere.</source>
         <target>由誰繪製最小化、最大化和關閉按鈕：標題列（`Drawn`）、系統（`System`，即 macOS 紅綠燈，標題列為其留出位置）或都不繪製（`None`）。`Auto` 在 macOS 上選擇 `System`，其他系統選擇 `Drawn`。</target>
@@ -39411,6 +39455,14 @@
       <trans-unit id="ToggleGroup.Mode">
         <source>Whether one option or any number of options can be pressed.</source>
         <target>只能按下一個選項，還是可以按下任意多個選項。</target>
+      </trans-unit>
+      <trans-unit id="ToggleGroup.SelectedItemBackground">
+        <source>The fill behind the pressed options (the gliding fill in single mode, each option's fill in multiple mode), or null for the theme's tint of the accent over the surface. Set it when the group sits on a background where that tint is hard to tell from the other options.</source>
+        <target>按下選項背後的填滿（單選模式下是滑動的填滿，多選模式下是每個選項自己的填滿）；為 null 時使用主題的「強調色疊在表面色上」的色調。當群組所在的背景使這種色調難以與其他選項區分時，可以設定它。</target>
+      </trans-unit>
+      <trans-unit id="ToggleGroup.SelectedItemForeground">
+        <source>The text and icon color of the pressed options, or null for the theme's. It holds over hover, focus and press. Inherited, so the options read it from their group.</source>
+        <target>按下選項的文字與圖示顏色，為 null 時使用主題的顏色。懸停、聚焦與按下時保持不變。可繼承，因此各選項從其群組讀取它。</target>
       </trans-unit>
       <trans-unit id="ToggleGroup.SelectedValues">
         <source>The values of the pressed options, in the order they were pressed. In XAML, a comma-separated list. A value with no option yet is kept and applies when the option arrives.</source>
@@ -43795,6 +43847,10 @@
       <trans-unit id="WindowCaptionButtons">
         <source>Minimize, maximize / restore and close for a window whose content reaches the top (an `ArcWindow` with `IsTitleBarVisible="False"`), placed wherever the app draws its own header. The buttons drive the window they are in and follow it: maximize shows restore while the window is maximized and is disabled while the window cannot grow (`CanResize` or `CanMaximize` false), minimize while `CanMinimize` is false; with `UnavailableCaptionButtons` set to `Hide` they are hidden instead. On Windows they tell the system what they are, so the maximize button opens Snap Layouts, and the system's own tooltips show over them in place of the Arc ones. `TitleBar` draws its own caption buttons with this control; show one set per window.</source>
         <target>內容延伸到頂端的視窗（`IsTitleBarVisible="False"` 的 `ArcWindow`）所用的最小化、最大化 / 還原和關閉按鈕，可放在應用程式自己繪製的頁首中的任意位置。按鈕控制所在的視窗並跟隨其狀態：視窗最大化時最大化按鈕顯示為還原，視窗不能放大時（`CanResize` 或 `CanMaximize` 為 false）最大化按鈕停用，`CanMinimize` 為 false 時最小化按鈕停用；`UnavailableCaptionButtons` 設為 `Hide` 時改為隱藏。在 Windows 上，它們會告訴系統自己是什麼按鈕，因此最大化按鈕會開啟貼齊版面配置，懸停時顯示的是系統自己的提示，而不是 Arc 的提示。`TitleBar` 也用這個控制項繪製自己的標題列按鈕；每個視窗只顯示一組。</target>
+      </trans-unit>
+      <trans-unit id="WindowCaptionButtons.CaptionButtonVariant">
+        <source>The shape of the buttons: `Round` (the default) draws small rounded buttons with spacing, `Rectangle` draws flat buttons as tall as the control's bar and `RectangleButtonWidth` wide (46 by default) that touch each other, as on Windows. Inherited, so it can be set on the window (`ArcWindow`) or a `TitleBar`.</source>
+        <target>按鈕的形狀：`Round`（預設）繪製帶間距的小圓角按鈕，`Rectangle` 繪製與控制項所在列同高、寬 `RectangleButtonWidth`（預設 46）且彼此相接的扁平按鈕，與 Windows 一致。可繼承，因此可以設定在視窗（`ArcWindow`）或 `TitleBar` 上。</target>
       </trans-unit>
       <trans-unit id="WindowCaptionButtons.IsPreview">
         <source>True draws the buttons without driving the window: they minimize, maximize and close nothing and the system does not treat them as caption buttons. For previews, such as a mock-up of a window inside a page. False by default.</source>

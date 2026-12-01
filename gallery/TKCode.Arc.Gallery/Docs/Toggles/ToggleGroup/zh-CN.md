@@ -1,7 +1,7 @@
 ---
 title: 切换按钮组
 summary: 一排切换按钮，用于单选或多个相互独立的选项。
-source-hash: 70350af69d92
+source-hash: 75fa561363c2
 ---
 
 <Demo name="TextStyle" />
@@ -71,6 +71,25 @@ source-hash: 70350af69d92
 选项上的 `IsEnabled="False"` 让它不再响应键盘和指针，但仍保留在行中的位置。组上的 `IsEnabled="False"` 禁用所有选项并让组变淡。
 
 <Demo name="Disabled" />
+
+### 选中选项的颜色
+
+按下的选项背后是强调色叠在表面色上的浅色调，在某些背景上很难与其他选项区分。`SelectedItemBackground` 设置这块填充（单选模式下是滑动的填充，多选模式下是每个按下选项自己的填充），`SelectedItemForeground`
+设置按下选项的文字和图标颜色。两者都接受任意画刷，建议使用设计令牌。选项悬停、聚焦或按下时，前景色保持不变。把属性设为 `null`（清除）即可恢复主题的颜色。
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:ToggleGroup Label="文字样式"
+                 Mode="Multiple"
+                 SelectedValues="bold,italic"
+                 SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+                 SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:ToggleGroupOption Value="bold" Label="粗体" />
+    <arc:ToggleGroupOption Value="italic" Label="斜体" />
+    <arc:ToggleGroupOption Value="underline" Label="下划线" />
+</arc:ToggleGroup>
+```
 
 ### 数据绑定的项
 

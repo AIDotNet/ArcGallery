@@ -84,6 +84,28 @@ arrives.
 
 <Demo name="Disabled" />
 
+### Selected option colors
+
+The fill behind the pressed options is a light tint of the accent over the surface, which can be hard to tell from the
+other options on some backgrounds. `SelectedItemBackground` sets that fill (the gliding fill in single mode, each
+pressed option's fill in multiple mode) and `SelectedItemForeground` sets the text and icon color of the pressed
+options. Both take any brush, so use a design token. The foreground holds while an option is hovered, focused or
+pressed. Set a property to `null` (clear it) to go back to the theme's color.
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:ToggleGroup Label="Text style"
+                 Mode="Multiple"
+                 SelectedValues="bold,italic"
+                 SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+                 SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:ToggleGroupOption Value="bold" Label="Bold" />
+    <arc:ToggleGroupOption Value="italic" Label="Italic" />
+    <arc:ToggleGroupOption Value="underline" Label="Underline" />
+</arc:ToggleGroup>
+```
+
 ### Data-bound items
 
 The options do not have to be `ToggleGroupOption` objects. Bind `ItemsSource` to your own items and give the group an

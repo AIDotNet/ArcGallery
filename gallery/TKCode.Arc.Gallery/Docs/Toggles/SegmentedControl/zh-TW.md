@@ -1,7 +1,7 @@
 ---
 title: 分段控制項
 summary: 在一組相關的檢視之間切換。
-source-hash: ab6f7c5111cd
+source-hash: 9dc27feffa52
 ---
 
 <Demo name="ViewSwitcher" />
@@ -143,6 +143,51 @@ segmented.SelectionChanged += (_, _) => ShowView(segmented.SelectedValue);
 
 溢出讓控制項在窄面板中仍可使用，但會把部分選項隱藏起來。請選擇分段數量，使一排能放進頁面所支援的最寬版面配置。分段在畫面之外時，使用者可能不知道它的存在，因此較長的選項組請使用 `Select`。
 
+### 選取項目的顏色
+
+選取的分段是一個表面色的膠囊；當控制項放在自帶背景的區域上時，它很難與其他分段區分。用 `SelectedItemBackground` 修改膠囊的填滿，用
+`SelectedItemForeground` 修改選取分段的標籤與附加內容顏色。兩者都接受任意筆刷，建議使用設計權杖。膠囊仍保留邊框與陰影，前景色在分段懸停、聚焦或按下時保持不變。把屬性設為
+`null`（清除）即可恢復主題的顏色。也可以用樣式為某個範圍內的所有控制項統一設定。
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:SegmentedControl SelectedValue="week"
+                      SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+                      SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:SegmentedOption Value="day" Label="日" />
+    <arc:SegmentedOption Value="week" Label="週" />
+    <arc:SegmentedOption Value="month" Label="月" />
+</arc:SegmentedControl>
+```
+
+### 為分段設定樣式
+
+每個選項都以 `SegmentedItem` 顯示，它是公開類型，因此樣式可以直接選取它。`:selected`、`:disabled` 等虛擬類別的用法與其他 Avalonia 項目相同。把樣式放在視窗、檢視或控制項的
+`Styles` 中，與其他 Avalonia 項目的用法相同。
+
+```xml
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc">
+    <UserControl.Styles>
+        <Style Selector="arc|SegmentedItem">
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+        <Style Selector="arc|SegmentedItem:disabled">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+    </UserControl.Styles>
+    <arc:SegmentedControl SelectedValue="week">
+        <arc:SegmentedOption Value="day" Label="日" />
+        <arc:SegmentedOption Value="week" Label="週" />
+    </arc:SegmentedControl>
+</UserControl>
+```
+
+選取顏色請使用 `SelectedItemBackground` 和 `SelectedItemForeground`，而不要用 `:selected` 樣式：膠囊由控制項繪製在分段下方，分段上的樣式無法填滿它。`TKCode.Arc.Mobile`
+在 `TKCode.Arc.Mobile` 命名空間中有自己的 `SegmentedItem`；同時匯入兩個命名空間的 C# 檔案需要為其中一個取別名，例如
+`using DesktopSegmentedItem = TKCode.Arc.SegmentedItem;`。
+
 ### 範例：事件狀態篩選
 
 支付平台事件清單中的狀態篩選。三個分段都是簡短的名詞，「Open」分段帶有數量，使用者在選取之前就知道每個選項包含多少筆記錄。控制項下方的清單顯示篩選後的列，標題說明清單涵蓋的範圍。
@@ -265,6 +310,7 @@ segmented.SelectionChanged += (_, _) => ShowView(segmented.SelectedValue);
 
 <!-- api: SegmentedControl -->
 <!-- api: SegmentedOption -->
+<!-- api: SegmentedItem -->
 
 ## 無障礙
 

@@ -246,7 +246,8 @@ public sealed partial class DemoOverviewPage : DemoPageView
         control.SelectedValue = selected;
         if (compact)
         {
-            // uiarc.dev also trims the buttons to 26px with 10px sides; SegmentedItem is internal, so only the type size follows.
+            // uiarc.dev also trims the buttons to 26px with 10px sides; SegmentedItem is public now (a style on arc|SegmentedItem could set
+            // its Padding), but the 26px height is the segment's token (SegmentedItemToken.SegmentMinHeight), so only the type size follows.
             control.FontSize = 13;
         }
         return control;

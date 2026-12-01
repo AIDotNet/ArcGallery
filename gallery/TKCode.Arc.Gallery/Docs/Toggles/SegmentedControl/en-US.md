@@ -184,6 +184,55 @@ Overflow keeps the control usable on a narrow panel, but it hides options from v
 that the row fits the widest layout the page supports. When a segment is off screen, the person may not see that it
 exists, so use `Select` for a longer set.
 
+### Selected segment colors
+
+The selected segment is a pill on the surface color, which is hard to tell from the other segments when the control
+sits on a background of its own. Set `SelectedItemBackground` to change the fill of the pill and
+`SelectedItemForeground` to change the label and accessory color of the selected segment. Both take any brush, so use
+a design token. The pill keeps its border and shadow, and the foreground holds while the segment is hovered, focused
+or pressed. Set a property to `null` (clear it) to go back to the theme's color. A style can set them for every
+control in a scope.
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:SegmentedControl SelectedValue="week"
+                      SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+                      SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:SegmentedOption Value="day" Label="Day" />
+    <arc:SegmentedOption Value="week" Label="Week" />
+    <arc:SegmentedOption Value="month" Label="Month" />
+</arc:SegmentedControl>
+```
+
+### Styling the segments
+
+Each option is shown as a `SegmentedItem`, which is public so that a style can address it. Pseudo-classes such as `:selected`
+and `:disabled` match as on any Avalonia item. Put the style in the `Styles` of a window, a view or a control, as with any Avalonia item.
+
+```xml
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc">
+    <UserControl.Styles>
+        <Style Selector="arc|SegmentedItem">
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+        <Style Selector="arc|SegmentedItem:disabled">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+    </UserControl.Styles>
+    <arc:SegmentedControl SelectedValue="week">
+        <arc:SegmentedOption Value="day" Label="Day" />
+        <arc:SegmentedOption Value="week" Label="Week" />
+    </arc:SegmentedControl>
+</UserControl>
+```
+
+Use `SelectedItemBackground` and `SelectedItemForeground` for the selected colors rather than a `:selected` style, because
+the pill is drawn by the control behind the segments and a style on the segment cannot fill it. `TKCode.Arc.Mobile`
+has its own `SegmentedItem` in the `TKCode.Arc.Mobile` namespace; a C# file that imports both namespaces aliases one
+side, for example `using DesktopSegmentedItem = TKCode.Arc.SegmentedItem;`.
+
 ### Example: incident status filter
 
 A status filter in an incident list for a payments platform. The three segments are short nouns, and the Open
@@ -322,6 +371,7 @@ itself. Use `SegmentedOption` when the value must differ from the text, such as 
 
 <!-- api: SegmentedControl -->
 <!-- api: SegmentedOption -->
+<!-- api: SegmentedItem -->
 
 ## Accessibility
 
