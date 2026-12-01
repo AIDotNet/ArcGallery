@@ -1,7 +1,7 @@
 ---
 title: 多選
 summary: 從固定清單中選擇多個值的下拉欄位，已選值以標籤片形式顯示在欄位內。
-source-hash: 454ffd318c40
+source-hash: 1260eb44f923
 ---
 
 <Demo name="Chips" />
@@ -182,6 +182,19 @@ labels.UnselectAll();
 ```
 
 只有在值無法變更時才停用欄位，並在附近說明原因，例如在說明中寫明：「發佈核准後鎖定。」停用的欄位仍會顯示其標籤，因此使用者可以讀取目前的選擇。
+
+### 變體
+
+`Variant="Ghost"` 在靜止時移除邊框與填色，只顯示值與箭頭，寬度隨內容而定。懸停、按下與展開時以淡化的表面色填滿，鍵盤焦點環維持不變。標籤仍顯示為標籤，只是移除邊框與填色。它與 `Select` 的變體相同（見其「變體」一節），預設值為 `Outline`。由於沒有可見的外框，請設定 `AutomationProperties.Name` 或 `Label` 為欄位命名。若希望整體欄位更小，請使用緊湊密度（`ArcTheme.Apply(t => t.Compact())`，或在子樹上設定 `arc:ArcThemeScope.Density="Compact"`）。
+
+<Demo name="Variant" />
+
+```xml
+<arc:MultiSelect Variant="Ghost" AutomationProperties.Name="Channels">
+    <arc:SelectItem Content="Email" Value="email" />
+    <arc:SelectItem Content="Slack" Value="slack" />
+</arc:MultiSelect>
+```
 
 ### 選單寬度與長選項
 

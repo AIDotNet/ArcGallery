@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.SelectVariantDemo">
+    <StackPanel Orientation="Horizontal" Spacing="24" HorizontalAlignment="Center">
+        <arc:Select Variant="Ghost" SelectedIndex="0" AutomationProperties.Name="Sort order">
+            <arc:SelectItem Content="Newest first" Value="newest" />
+            <arc:SelectItem Content="Oldest first" Value="oldest" />
+            <arc:SelectItem Content="Name, A to Z" Value="az" />
+        </arc:Select>
+        <arc:Select Variant="Ghost" SelectedIndex="1" AutomationProperties.Name="Billing cycle">
+            <arc:SelectItem Content="Monthly" Value="monthly" />
+            <arc:SelectItem Content="Annual, billed up front" Value="annual" />
+        </arc:Select>
+    </StackPanel>
+</UserControl>

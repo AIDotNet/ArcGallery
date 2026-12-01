@@ -173,6 +173,16 @@ menu.ChildrenSelector = item => ((Folder)item).Children;
 
 Keep submenus to one or two levels. A deeper hierarchy is easier to browse in a `Cascader` or a `TreeView`.
 
+### Variant and size of the built-in trigger
+
+The built-in trigger is a button. `Variant="Ghost"` makes it a `ButtonVariant.Ghost` button (no border or fill at rest, a muted fill on hover and open), while `Outline`, the default, keeps the bordered secondary button. `Size` sets its height: Small (the default, because the trigger was always a small button), Medium or Large. Both apply to the built-in trigger only; a custom `Trigger` keeps its own look.
+
+<Demo name="Variant" />
+
+```xml
+<arc:DropdownMenu Label="Ghost" Variant="Ghost" Size="Medium" ItemsSource="{Binding FileActions}" />
+```
+
 ### Opening from code
 
 ```csharp

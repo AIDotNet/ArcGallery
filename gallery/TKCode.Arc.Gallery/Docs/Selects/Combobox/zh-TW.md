@@ -1,7 +1,7 @@
 ---
 title: 組合方塊
 summary: 無需離開欄位即可搜尋並從清單中選取。
-source-hash: 0237fe9032bf
+source-hash: f5cec59122b1
 ---
 
 <Demo name="Searchable" />
@@ -173,6 +173,19 @@ zone.FocusInput();
 | 必須選取一個值 | 儲存時，或清單關閉且沒有值時 | 欄位下方的訊息，並把焦點移到該處 |
 | 值仍然可用 | 儲存時，因為選項之後可能被停用 | 欄位下方的訊息，並指出該選項 |
 | 負責人必須屬於團隊 | 伺服器回應時 | 同一訊息列，值變動時清除 |
+
+### 變體
+
+`Variant="Ghost"` 在靜止時移除邊框與填色，只顯示值與箭頭，寬度隨內容而定。懸停、按下與展開時以淡化的表面色填滿，鍵盤焦點環維持不變。文字輸入仍可編輯，取得焦點時由焦點環標示。它與 `Select` 的變體相同（見其「變體」一節），預設值為 `Outline`。由於沒有可見的外框，請設定 `AutomationProperties.Name` 或 `Label` 為欄位命名。若希望整體欄位更小，請使用緊湊密度（`ArcTheme.Apply(t => t.Compact())`，或在子樹上設定 `arc:ArcThemeScope.Density="Compact"`）。
+
+<Demo name="Variant" />
+
+```xml
+<arc:Combobox Variant="Ghost" SelectedIndex="0" AutomationProperties.Name="Country">
+    <arc:SelectItem Content="Sweden" Value="se" />
+    <arc:SelectItem Content="Norway" Value="no" />
+</arc:Combobox>
+```
 
 ### 選單寬度與長選項
 

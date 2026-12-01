@@ -1,7 +1,7 @@
 ---
 title: 组合框
 summary: 无需离开字段即可搜索并从列表中选择。
-source-hash: 0237fe9032bf
+source-hash: f5cec59122b1
 ---
 
 <Demo name="Searchable" />
@@ -173,6 +173,19 @@ zone.FocusInput();
 | 必须选择一个值 | 保存时，或列表关闭且没有值时 | 字段下方的消息，并把焦点移到该处 |
 | 值仍然可用 | 保存时，因为选项之后可能被禁用 | 字段下方的消息，并指出该选项 |
 | 负责人必须属于团队 | 服务端返回结果时 | 同一消息行，值变化时清除 |
+
+### 变体
+
+`Variant="Ghost"` 在静止时去掉边框和填充，只显示值和箭头，宽度随内容而定。悬停、按下和展开时以弱化的表面色填充，键盘焦点环保持不变。文本输入仍可编辑，获得焦点时由焦点环标示。它与 `Select` 的变体相同（见其“变体”一节），默认值为 `Outline`。由于没有可见的外框，请设置 `AutomationProperties.Name` 或 `Label` 为字段命名。若希望整体字段更小，请使用紧凑密度（`ArcTheme.Apply(t => t.Compact())`，或在子树上设置 `arc:ArcThemeScope.Density="Compact"`）。
+
+<Demo name="Variant" />
+
+```xml
+<arc:Combobox Variant="Ghost" SelectedIndex="0" AutomationProperties.Name="Country">
+    <arc:SelectItem Content="Sweden" Value="se" />
+    <arc:SelectItem Content="Norway" Value="no" />
+</arc:Combobox>
+```
 
 ### 菜单宽度与长选项
 

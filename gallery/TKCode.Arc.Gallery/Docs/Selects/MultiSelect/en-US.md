@@ -236,6 +236,19 @@ the clear button and fades to 50% opacity with the "not allowed" cursor.
 Disable the field only while the value cannot change, and say why nearby, for example in the description: "Locked
 after the release is approved." A disabled field still shows its chips, so people can read the current set.
 
+### Variant
+
+`Variant="Ghost"` drops the border and the fill at rest, so only the value and the chevron show, and the width follows the content. Hover, press and open fill it with the muted surface color, and the keyboard focus ring stays. The chips stay as chips; the border and fill go. It is the same variant as on `Select` (see its "Variant" section), and `Outline` is the default. Set `AutomationProperties.Name` or `Label` to name the field, because no box shows. For smaller fields overall, use compact density (`ArcTheme.Apply(t => t.Compact())`, or `arc:ArcThemeScope.Density="Compact"` on a subtree).
+
+<Demo name="Variant" />
+
+```xml
+<arc:MultiSelect Variant="Ghost" AutomationProperties.Name="Channels">
+    <arc:SelectItem Content="Email" Value="email" />
+    <arc:SelectItem Content="Slack" Value="slack" />
+</arc:MultiSelect>
+```
+
 ### Menu width and long options
 
 The menu does not have to match the field. Its width is the width the widest option needs, raised to the field's width or `MenuMinWidth` when either is larger, and then capped by `MenuMaxWidth` and by the viewport (`ArcViewport`, an `ArcViewportHost` such as a phone preview or otherwise the window, less 16 px on each side). A narrow field can therefore open a menu wide enough for its longest names, and the field keeps its own size.

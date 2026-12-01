@@ -1,7 +1,7 @@
 ---
 title: 下拉選擇
 summary: 從簡短固定清單中選擇一個值的下拉欄位，帶標籤，選單支援鍵盤操作。
-source-hash: 83ceb5fca5ac
+source-hash: 0e28c0290bc7
 ---
 
 <Demo name="Playground" />
@@ -45,7 +45,7 @@ source-hash: 83ceb5fca5ac
 ### 結構
 
 1. **標籤**（`Label`）：14 px、中等字重，位於觸發器上方。它同時是欄位的無障礙名稱，字級與 `Input` 的標籤相同。
-2. **觸發器**：至少 44 px 高（`ControlSizeMD`）的方框，左右各 12 px 內距，1 px 邊框，控制項圓角（18 px）。使用表面色。懸停與展開時邊框變為強邊框色，背景變為淡化的表面色。鍵盤焦點會在觸發器外 4 px 處繪製 2 px 的焦點環。
+2. **觸發器**：預設 44 px 高（Medium；Small 為 36 px，Large 為 50 px，緊湊密度下分別為 28、34、40 px，見 `Size`）的方框，左右各 12 px 內距，1 px 邊框，控制項圓角（18 px）。使用表面色。懸停與展開時邊框變為強邊框色，背景變為淡化的表面色。鍵盤焦點會在觸發器外 4 px 處繪製 2 px 的焦點環。
 3. **值**（`SelectedText`）：所選選項的標籤，在選擇變動時以捲動動態效果顯示。未選取任何項目時，`Placeholder` 以淡化的文字顏色顯示。
 4. **箭頭**：值之後、間隔 12 px 的 16 px 下箭頭。選單開啟時旋轉 180 度。
 5. **說明**（`Description`）：觸發器下方 12 px 的淡化文字。它同時是欄位的無障礙說明文字。
@@ -191,6 +191,32 @@ var plans = new Select
 ```
 
 當欄位位於視窗底部或較窄的對話方塊中時，請降低 `MaxDropDownHeight`，讓選單保持在視窗之內。避免把高度設得太小，以致只能容納一列。
+
+### 變體
+
+`Variant="Ghost"` 移除外框：靜止時沒有邊框與填色，只顯示值與箭頭，觸發器寬度隨內容而定（不受預設外觀 180 px 最小寬度的限制）。懸停、按下與展開時以淡化的表面色填滿，鍵盤焦點環維持不變。邊框仍保留 1 px 的粗細，只是透明，因此切換變體時版面不會位移。適用於欄位嵌在其他外觀之內的情境，例如工具列、表頭或一句話中（「排序方式 最新優先」），這些地方帶邊框的方框會顯得太重。預設值為 `Outline`。
+
+<Demo name="Variant" />
+
+```xml
+<arc:Select Variant="Ghost" SelectedIndex="0" AutomationProperties.Name="Sort order">
+    <arc:SelectItem Content="Newest first" Value="newest" />
+    <arc:SelectItem Content="Oldest first" Value="oldest" />
+    <arc:SelectItem Content="Name, A to Z" Value="az" />
+</arc:Select>
+```
+
+Ghost 欄位沒有可見的外框，請設定 `AutomationProperties.Name`（或 `Label`）為輔助技術提供名稱。`Combobox`、`MultiSelect` 與 `DropdownMenu` 也有相同的 `Variant` 屬性。
+
+### 尺寸與緊湊密度
+
+`Size` 決定觸發器高度：Small 36 px、Medium 44 px（預設）、Large 50 px；在緊湊密度下分別為 28、34 與 40 px。若希望整體控制項更小，請切換到緊湊密度，而不是逐一縮小欄位：呼叫 `ArcTheme.Apply(t => t.Compact())` 作用於整個應用程式，或在某個面板上設定 `arc:ArcThemeScope.Density="Compact"`，只讓該子樹變緊湊。
+
+```xml
+<StackPanel arc:ArcThemeScope.Density="Compact" Spacing="8">
+    <arc:Select Label="Sort by" Size="Small" />
+</StackPanel>
+```
 
 ### 選單寬度與長選項
 

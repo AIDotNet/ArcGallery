@@ -9276,6 +9276,10 @@
         <source>Value of a data item (AOT-safe alternative to `SelectedValueBinding`).</source>
         <target>資料項目的值（AOT 安全的 `SelectedValueBinding` 替代方案）。</target>
       </trans-unit>
+      <trans-unit id="Combobox.Variant">
+        <source>Chrome of the box: Outline (default, bordered box) or Ghost (no border or fill at rest, width follows the content, muted fill on hover, press and open). Shared with `Select` and `MultiSelect`.</source>
+        <target>輸入框的外觀：Outline（預設，帶邊框的方框）或 Ghost（靜止時沒有邊框與填色，寬度隨內容而定，懸停、按下與展開時有淡化填色）。與 `Select` 和 `MultiSelect` 共用。</target>
+      </trans-unit>
       <trans-unit id="CommandPalette">
         <source>Arc command palette: the keyboard entry point to product-wide actions and navigation. A search field over grouped results with icons, descriptions and shortcut caps. Typing filters the commands (label, description, group and keywords); ↓ / ↑ / Home / End move one shared highlight (a 70ms slide for keys, a snappy spring for the pointer), Enter runs the highlighted command (or, after typing, the top match), Escape clears the query and then raises `CloseRequested`. Cmd/Ctrl+K anywhere in the window focuses the field. While filtering, the remaining rows glide into place and the results frame springs to the new height. Only the rows near the visible part of the list exist, so a thousand commands cost the same as ten. The control itself is inline, like Arc's: it does not open or close. For a popup that opens on Cmd+K (or from a button) over the page and closes with a key, use `CommandPaletteDialog`, which hosts a palette. Ported from Arc's free command-palette block (MIT, Copyright (c) 2026 Elia Kuratli).</source>
         <target>Arc 指令面板：面向全產品操作與導覽的鍵盤入口。搜尋欄位之下是帶圖示、描述與快速鍵鍵帽的分組結果。輸入會篩選指令（標題、描述、群組與關鍵字）；↓ / ↑ / Home / End 移動同一個共用醒目提示（按鍵使用 70ms 滑動，指標使用靈敏彈簧），Enter 執行醒目提示的指令（輸入後則執行排在最前的符合項），Escape 清除查詢，隨後引發 `CloseRequested`。視窗內任意位置按 Cmd/Ctrl+K 會聚焦搜尋欄位。篩選時，保留的列平滑滑到新位置，結果外框透過彈簧過渡到新高度。只有清單可見部分附近的列真實存在，因此一千個指令的開銷與十個相同。該控制項本身是內嵌的，與 Arc 一致：它不負責開啟或關閉。若需要按 Cmd+K（或點按按鈕）在頁面上方開啟、並可用按鍵關閉的彈出層，請使用承載面板的 `CommandPaletteDialog`。移植自 Arc 的免費 command-palette 區塊（MIT，Copyright (c) 2026 Elia Kuratli）。</target>
@@ -13148,9 +13152,17 @@
         <source>Edge of the trigger the menu opens from: Bottom (default), Top, Left or Right.</source>
         <target>選單從觸發器的哪一側展開：Bottom（預設）、Top、Left 或 Right。</target>
       </trans-unit>
+      <trans-unit id="DropdownMenu.Size">
+        <source>Size of the built-in trigger button. The default is `Small` (not Medium as for most controls), which is what the trigger always used, so the look does not change; set Medium or Large for a taller trigger. A custom `Trigger` is not affected.</source>
+        <target>內建觸發器按鈕的尺寸。預設值為 `Small`（與多數控制項預設 Medium 不同），這是該觸發器一直使用的尺寸，因此外觀不變；設為 Medium 或 Large 可得到更高的觸發器。不影響自訂的 `Trigger`。</target>
+      </trans-unit>
       <trans-unit id="DropdownMenu.Trigger">
         <source>Custom trigger content that replaces the built-in button (the menu anchors to it).</source>
         <target>取代內建按鈕的自訂觸發器內容（選單錨定於此）。</target>
+      </trans-unit>
+      <trans-unit id="DropdownMenu.Variant">
+        <source>Chrome of the built-in trigger button: Outline (default) keeps the bordered `ButtonVariant.Secondary` look, Ghost uses `ButtonVariant.Ghost` (no border or fill at rest). A custom `Trigger` is not affected.</source>
+        <target>內建觸發器按鈕的外觀：Outline（預設）保留帶邊框的 `ButtonVariant.Secondary` 外觀，Ghost 使用 `ButtonVariant.Ghost`（靜止時沒有邊框與填色）。不影響自訂的 `Trigger`。</target>
       </trans-unit>
       <trans-unit id="ElasticSlider">
         <source>Arc elastic slider: a single value slider made of something that gives. The thumb swells to 1.28× under the finger (P24), the track stretches like rubber up to 26px past either end and springs back with the release velocity (0.5s, bounce 0.42), the end icons are pushed outward with the stretch, a value tag hangs off the thumb and sways with its speed (up to 11°), and marks act as detents the thumb clicks into within 7px. Arrows, Shift+arrows, PageUp / PageDown and Home / End work as in a native range input; a key at a limit hits the wall and bounces. `SmallChange` is the step the value snaps to.</source>
@@ -25020,6 +25032,10 @@
         <source>Returns the value of an option, used to match the selection.</source>
         <target>傳回選項的值，用於比對所選項目。</target>
       </trans-unit>
+      <trans-unit id="MultiSelect.Variant">
+        <source>Chrome of the trigger: Outline (default, bordered box) or Ghost (no border or fill at rest, width follows the content, muted fill on hover, press and open). Shared with `Select` and `Combobox`.</source>
+        <target>觸發器的外觀：Outline（預設，帶邊框的方框）或 Ghost（靜止時沒有邊框與填色，寬度隨內容而定，懸停、按下與展開時有淡化填色）。與 `Select` 和 `Combobox` 共用。</target>
+      </trans-unit>
       <trans-unit id="MultiStepForm">
         <source>A guided form that asks for one thing at a time: a card with a progress list and a step count, one step of fields, and Back and Continue buttons (Continue reads `CompleteLabel` on the last step). Submitting the last step shows a success block in place of the fields and folds the buttons away. Steps slide 20 px in the direction of travel while the card springs to the new step's height (both ways); done steps draw a check and the count rolls. Every step keeps its fields alive while other steps are shown, so values survive Back and Continue. Enter in a single-line text field submits the step. A step can block its submission with `ValidateAsync`, with `StepValidating`, or by a field with a data validation error; `CompleteAsync` runs the final submission with a spinner on the button.</source>
         <target>引導式表單，一次只詢問一件事：一張卡片，包含進度清單和步驟計數、一個步驟的欄位，以及「返回」與「繼續」按鈕（最後一步時「繼續」顯示 `CompleteLabel`）。送出最後一步後，卡片會以成功提示區塊取代欄位，並收合按鈕。各步驟會以 20 px 的距離沿前進方向滑動，同時卡片以彈簧動畫過渡到新步驟的高度（前進與後退皆然）；已完成的步驟會繪製勾選標記，計數會滾動變化。每個步驟在顯示其他步驟時都會保留其欄位，因此返回與繼續時數值不會遺失。在單行文字欄位中按 Enter 會送出該步驟。步驟可透過 `ValidateAsync`、`StepValidating` 或帶有資料驗證錯誤的欄位阻止送出；`CompleteAsync` 執行最終送出，按鈕上顯示載入指示器。</target>
@@ -33027,6 +33043,10 @@
       <trans-unit id="Select.ValueSelector">
         <source>Defines the `ValueSelector` property.</source>
         <target>定義 `ValueSelector` 屬性。</target>
+      </trans-unit>
+      <trans-unit id="Select.Variant">
+        <source>Chrome of the trigger: Outline (default, bordered box) or Ghost (no border or fill at rest, width follows the content, muted fill on hover, press and open). Shared with `Combobox` and `MultiSelect`.</source>
+        <target>觸發器的外觀：Outline（預設，帶邊框的方框）或 Ghost（靜止時沒有邊框與填色，寬度隨內容而定，懸停、按下與展開時有淡化填色）。與 `Combobox` 和 `MultiSelect` 共用。</target>
       </trans-unit>
       <trans-unit id="SelectItem">
         <source>Declares one option of a `Select`, `Combobox`, `MultiSelect`, `MorphSelect` or `ChipGroup` inline in XAML: `&lt;arc:SelectItem Content="United States" Value="us" /&gt;`. The owning control draws the option itself (virtualized and filtered without containers), so this element only carries data; set `IsEnabled` to false for an option that can be seen but not picked.</source>

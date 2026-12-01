@@ -211,6 +211,19 @@ message does not appear while the person is still searching.
 | The value is still available | On save, because an option can be disabled later | A message below the field that names the option |
 | The owner must belong to the team | On the server response | The same message row, cleared when the value changes |
 
+### Variant
+
+`Variant="Ghost"` drops the border and the fill at rest, so only the value and the chevron show, and the width follows the content. Hover, press and open fill it with the muted surface color, and the keyboard focus ring stays. The text input stays editable, and the focus ring marks it while it has focus. It is the same variant as on `Select` (see its "Variant" section), and `Outline` is the default. Set `AutomationProperties.Name` or `Label` to name the field, because no box shows. For smaller fields overall, use compact density (`ArcTheme.Apply(t => t.Compact())`, or `arc:ArcThemeScope.Density="Compact"` on a subtree).
+
+<Demo name="Variant" />
+
+```xml
+<arc:Combobox Variant="Ghost" SelectedIndex="0" AutomationProperties.Name="Country">
+    <arc:SelectItem Content="Sweden" Value="se" />
+    <arc:SelectItem Content="Norway" Value="no" />
+</arc:Combobox>
+```
+
 ### Menu width and long options
 
 The menu does not have to match the field. Its width is the width the widest option needs, raised to the field's width or `MenuMinWidth` when either is larger, and then capped by `MenuMaxWidth` and by the viewport (`ArcViewport`, an `ArcViewportHost` such as a phone preview or otherwise the window, less 16 px on each side). A narrow field can therefore open a menu wide enough for its longest names, and the field keeps its own size.

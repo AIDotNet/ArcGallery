@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:generic="using:System.Collections.Generic"
+             x:Class="TKCode.Arc.Gallery.Demos.DropdownMenuVariantDemo">
+    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+        <arc:DropdownMenu Label="Outline" Size="Medium">
+            <arc:DropdownMenu.ItemsSource>
+                <generic:List x:TypeArguments="x:String">
+                    <x:String>Rename</x:String>
+                    <x:String>Duplicate</x:String>
+                    <x:String>Archive</x:String>
+                </generic:List>
+            </arc:DropdownMenu.ItemsSource>
+        </arc:DropdownMenu>
+        <arc:DropdownMenu Label="Ghost" Variant="Ghost" Size="Medium">
+            <arc:DropdownMenu.ItemsSource>
+                <generic:List x:TypeArguments="x:String">
+                    <x:String>Rename</x:String>
+                    <x:String>Duplicate</x:String>
+                    <x:String>Archive</x:String>
+                </generic:List>
+            </arc:DropdownMenu.ItemsSource>
+        </arc:DropdownMenu>
+    </StackPanel>
+</UserControl>
