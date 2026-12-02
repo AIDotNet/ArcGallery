@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.ComboboxVariantDemo">
+    <arc:Combobox Variant="Ghost"
+                  HorizontalAlignment="Center"
+                  SelectedIndex="0"
+                  AutomationProperties.Name="Country">
+        <arc:SelectItem Content="Sweden" Value="se" />
+        <arc:SelectItem Content="Norway" Value="no" />
+        <arc:SelectItem Content="Finland" Value="fi" />
+        <arc:SelectItem Content="Denmark" Value="dk" />
+    </arc:Combobox>
+</UserControl>

@@ -4552,6 +4552,10 @@
         <source>A desktop window whose client area extends into the title bar, with an Arc `TitleBar` drawn at the top. The title bar's empty part moves the window, a double click maximizes or restores it, and on Windows the system treats it as the caption (system menu, Aero Snap) and its maximize button as the system's (Snap Layouts). The window keeps resizing and, on macOS, the traffic lights. Its template hosts the bar and the content in a visual layer manager, so popups, toasts and tooltips work in both, while in-app modals mount in the content area by default so the title bar stays interactive (set `OverlayCoversTitleBar` to true to cover the whole window instead).</source>
         <target>工作区扩展到标题栏的桌面窗口，顶部绘制 Arc `TitleBar`。拖动标题栏的空白部分移动窗口，双击最大化或还原；在 Windows 上，系统把它当作标题栏（系统菜单、Aero 贴靠），把其中的最大化按钮当作系统按钮（贴靠布局）。窗口保留缩放功能，在 macOS 上保留红绿灯按钮。模板把标题栏和内容放在一个可视层管理器中，因此弹出层、通知和工具提示在两者中都能使用；应用内模态默认挂载在内容区域中，使标题栏保持可交互（将 `OverlayCoversTitleBar` 设为 true 可改为覆盖整个窗口）。</target>
       </trans-unit>
+      <trans-unit id="ArcWindow.CaptionButtonVariant">
+        <source>The shape of the drawn caption buttons: `Round` (the default) or `Rectangle`, flat buttons as tall as the title bar that touch the window's right edge, as on Windows (#230). Inherited by the window's `TitleBar` and any `WindowCaptionButtons` in it. The macOS traffic lights are the system's and stay as they are.</source>
+        <target>绘制的标题栏按钮的形状：`Round`（默认）或 `Rectangle`，后者是与标题栏同高、贴住窗口右边缘的扁平按钮，与 Windows 一致（#230）。由窗口的 `TitleBar` 以及其中的任何 `WindowCaptionButtons` 继承。macOS 的红绿灯按钮由系统绘制，保持不变。</target>
+      </trans-unit>
       <trans-unit id="ArcWindow.IsTitleBarVisible">
         <source>Whether the title bar shows. Without it the content reaches the top of the window, which still extends into the decorations; set `ExtendClientAreaToDecorationsHint` to false as well to get the system's title bar back.</source>
         <target>是否显示标题栏。不显示时内容延伸到窗口顶部，窗口仍扩展到装饰区域；同时把 `ExtendClientAreaToDecorationsHint` 设为 false 可恢复系统标题栏。</target>
@@ -8460,9 +8464,25 @@
         <source>A code editor modelled on the Monaco editor: a piece tree text buffer with undo, multiple cursors, auto-closing pairs, auto-indent, word wrap and Monaco's keybindings.</source>
         <target>仿照 Monaco 编辑器的代码编辑器：带撤销的 piece tree 文本缓冲、多光标、自动闭合括号、自动缩进、自动换行和 Monaco 的快捷键。</target>
       </trans-unit>
+      <trans-unit id="CodeEditor.CanRedo">
+        <source>Identifies the `CanRedo` property.</source>
+        <target>标识 `CanRedo` 属性。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.CanUndo">
+        <source>Identifies the `CanUndo` property.</source>
+        <target>标识 `CanUndo` 属性。</target>
+      </trans-unit>
       <trans-unit id="CodeEditor.ColorDecorators">
         <source>Whether color values (CSS hex, rgb, rgba, hsl, hsla, or what a language's color provider finds) show a swatch before them that opens a color picker, as Monaco's `colorDecorators` option (default true).</source>
         <target>颜色值（CSS 的 hex、rgb、rgba、hsl、hsla，或语言的颜色提供者找到的颜色）前是否显示一个色块，点击它会打开颜色选择器，对应 Monaco 的 `colorDecorators` 选项（默认 true）。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.CursorPositionChanged">
+        <source>Raised when the cursor moved: the position of the primary cursor or of a secondary one changed (upstream's onDidChangeCursorPosition). It is raised once per change, whether the user typed, clicked or the code called `SetPosition`, and not when only the anchor of a selection moved.</source>
+        <target>光标移动时引发：主光标或某个次要光标的位置发生了变化（对应上游的 onDidChangeCursorPosition）。无论是用户输入、点击，还是代码调用了 `SetPosition`，每次变化只引发一次；仅选区的锚点移动时不会引发。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.CursorSelectionChanged">
+        <source>Raised when the selections changed (upstream's onDidChangeCursorSelection), including a plain cursor move: an empty selection is a cursor.</source>
+        <target>选区变化时引发（对应上游的 onDidChangeCursorSelection），包括单纯的光标移动：空选区就是一个光标。</target>
       </trans-unit>
       <trans-unit id="CodeEditor.Folding">
         <source>Whether regions of the text can be folded (collapsed to their first line), as Monaco's `folding` option (default true): a column of chevrons in the gutter, shown while the pointer is over the gutter and always for folded regions, Monaco's folding keybindings (Ctrl+Shift+[ and ], Ctrl+K Ctrl+0, Ctrl+K Ctrl+J, ...), and an ellipsis after the first line of a folded region that unfolds it when clicked. Regions come from the indentation and the language's region markers (`#region`), or from the language's folding range provider.</source>
@@ -8535,6 +8555,10 @@
       <trans-unit id="CodeEditor.TextChanged">
         <source>Raised when the user or the program changed the text of the document.</source>
         <target>用户或程序修改了文档的文本时触发。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.UndoRedoStateChanged">
+        <source>Raised once the answer of `CanUndo` or `CanRedo` has changed: after an edit, an undo, a redo, or the text being replaced (which clears the history).</source>
+        <target>`CanUndo` 或 `CanRedo` 的结果发生变化后引发：在编辑、撤销、重做或文本被替换（会清空历史）之后。</target>
       </trans-unit>
       <trans-unit id="CodeEditor.WordWrap">
         <source>Whether long lines wrap at the width of the editor (default false). Wrapped parts have no line number.</source>
@@ -9251,6 +9275,10 @@
       <trans-unit id="Combobox.ValueSelector">
         <source>Value of a data item (AOT-safe alternative to `SelectedValueBinding`).</source>
         <target>数据项的值（AOT 安全的 `SelectedValueBinding` 替代方案）。</target>
+      </trans-unit>
+      <trans-unit id="Combobox.Variant">
+        <source>Chrome of the box: Outline (default, bordered box) or Ghost (no border or fill at rest, width follows the content, muted fill on hover, press and open). Shared with `Select` and `MultiSelect`.</source>
+        <target>输入框的外观：Outline（默认，带边框的方框）或 Ghost（静止时没有边框和填充，宽度随内容而定，悬停、按下和展开时有弱化填充）。与 `Select` 和 `MultiSelect` 共用。</target>
       </trans-unit>
       <trans-unit id="CommandPalette">
         <source>Arc command palette: the keyboard entry point to product-wide actions and navigation. A search field over grouped results with icons, descriptions and shortcut caps. Typing filters the commands (label, description, group and keywords); ↓ / ↑ / Home / End move one shared highlight (a 70ms slide for keys, a snappy spring for the pointer), Enter runs the highlighted command (or, after typing, the top match), Escape clears the query and then raises `CloseRequested`. Cmd/Ctrl+K anywhere in the window focuses the field. While filtering, the remaining rows glide into place and the results frame springs to the new height. Only the rows near the visible part of the list exist, so a thousand commands cost the same as ten. The control itself is inline, like Arc's: it does not open or close. For a popup that opens on Cmd+K (or from a button) over the page and closes with a key, use `CommandPaletteDialog`, which hosts a palette. Ported from Arc's free command-palette block (MIT, Copyright (c) 2026 Elia Kuratli).</source>
@@ -13124,9 +13152,17 @@
         <source>Edge of the trigger the menu opens from: Bottom (default), Top, Left or Right.</source>
         <target>菜单从触发器的哪一边展开：Bottom（默认）、Top、Left 或 Right。</target>
       </trans-unit>
+      <trans-unit id="DropdownMenu.Size">
+        <source>Size of the built-in trigger button. The default is `Small` (not Medium as for most controls), which is what the trigger always used, so the look does not change; set Medium or Large for a taller trigger. A custom `Trigger` is not affected.</source>
+        <target>内置触发器按钮的尺寸。默认值为 `Small`（与多数控件默认 Medium 不同），这是该触发器一直使用的尺寸，因此外观不变；设为 Medium 或 Large 可得到更高的触发器。不影响自定义的 `Trigger`。</target>
+      </trans-unit>
       <trans-unit id="DropdownMenu.Trigger">
         <source>Custom trigger content that replaces the built-in button (the menu anchors to it).</source>
         <target>替换内置按钮的自定义触发器内容（菜单锚定于此）。</target>
+      </trans-unit>
+      <trans-unit id="DropdownMenu.Variant">
+        <source>Chrome of the built-in trigger button: Outline (default) keeps the bordered `ButtonVariant.Secondary` look, Ghost uses `ButtonVariant.Ghost` (no border or fill at rest). A custom `Trigger` is not affected.</source>
+        <target>内置触发器按钮的外观：Outline（默认）保留带边框的 `ButtonVariant.Secondary` 外观，Ghost 使用 `ButtonVariant.Ghost`（静止时没有边框和填充）。不影响自定义的 `Trigger`。</target>
       </trans-unit>
       <trans-unit id="ElasticSlider">
         <source>Arc elastic slider: a single value slider made of something that gives. The thumb swells to 1.28× under the finger (P24), the track stretches like rubber up to 26px past either end and springs back with the release velocity (0.5s, bounce 0.42), the end icons are pushed outward with the stretch, a value tag hangs off the thumb and sways with its speed (up to 11°), and marks act as detents the thumb clicks into within 7px. Arrows, Shift+arrows, PageUp / PageDown and Home / End work as in a native range input; a key at a limit hits the wall and bounces. `SmallChange` is the step the value snaps to.</source>
@@ -24996,6 +25032,10 @@
         <source>Returns the value of an option, used to match the selection.</source>
         <target>返回选项的值，用于匹配所选项。</target>
       </trans-unit>
+      <trans-unit id="MultiSelect.Variant">
+        <source>Chrome of the trigger: Outline (default, bordered box) or Ghost (no border or fill at rest, width follows the content, muted fill on hover, press and open). Shared with `Select` and `Combobox`.</source>
+        <target>触发器的外观：Outline（默认，带边框的方框）或 Ghost（静止时没有边框和填充，宽度随内容而定，悬停、按下和展开时有弱化填充）。与 `Select` 和 `Combobox` 共用。</target>
+      </trans-unit>
       <trans-unit id="MultiStepForm">
         <source>A guided form that asks for one thing at a time: a card with a progress list and a step count, one step of fields, and Back and Continue buttons (Continue reads `CompleteLabel` on the last step). Submitting the last step shows a success block in place of the fields and folds the buttons away. Steps slide 20 px in the direction of travel while the card springs to the new step's height (both ways); done steps draw a check and the count rolls. Every step keeps its fields alive while other steps are shown, so values survive Back and Continue. Enter in a single-line text field submits the step. A step can block its submission with `ValidateAsync`, with `StepValidating`, or by a field with a data validation error; `CompleteAsync` runs the final submission with a spinner on the button.</source>
         <target>引导式表单，每次只询问一件事：一张卡片，包含进度列表和步骤计数、一个步骤的字段，以及“返回”和“继续”按钮（最后一步时“继续”显示 `CompleteLabel`）。提交最后一步后，卡片会用成功提示块替换字段，并收起按钮。各步骤会以 20 px 的距离沿前进方向滑动，同时卡片以弹簧动画过渡到新步骤的高度（前进和后退均如此）；已完成的步骤会绘制勾选标记，计数会滚动变化。每个步骤在显示其他步骤时都会保留其字段，因此返回和继续时数值不会丢失。在单行文本字段中按 Enter 会提交该步骤。步骤可通过 `ValidateAsync`、`StepValidating` 或带有数据验证错误的字段阻止提交；`CompleteAsync` 执行最终提交，按钮上显示加载指示器。</target>
@@ -32892,6 +32932,22 @@
         <source>The pointer or keyboard focus reached a segment (it may not be selected yet).</source>
         <target>指针或键盘焦点已到达某个分段（该分段可能尚未被选中）。</target>
       </trans-unit>
+      <trans-unit id="SegmentedControl.SelectedItemBackground">
+        <source>The fill of the selection pill that glides under the selected segment. The theme sets it to the surface color; set it (or clear it to return to the theme's) when the control sits on a background where the pill is hard to tell from the track. The pill keeps its border and shadow.</source>
+        <target>在选中分段下方滑动的选中胶囊的填充。主题将其设为表面色；当控件所在的背景使胶囊难以与轨道区分时，可以设置它（或清除它以恢复主题的颜色）。胶囊仍保留边框和阴影。</target>
+      </trans-unit>
+      <trans-unit id="SegmentedControl.SelectedItemForeground">
+        <source>The label and accessory color of the selected segment, or null for the theme's. It holds over hover, focus and press. Inherited, so the segments read it from their control.</source>
+        <target>选中分段的标签和附加内容颜色，为 null 时使用主题的颜色。悬停、聚焦和按下时保持不变。可继承，因此各分段从其控件读取它。</target>
+      </trans-unit>
+      <trans-unit id="SegmentedItem">
+        <source>One segment of a `SegmentedControl`: a label and an optional `Accessory`. The control creates one for each option; it is public so that a style can address it (`Selector="arc|SegmentedItem:selected"`) or retemplate it through the control's `ItemContainerTheme`. Segments never scale or change weight; only the pill moves.</source>
+        <target>`SegmentedControl` 的一个分段：标签和可选的 `Accessory`。控件为每个选项创建一个；它是公开类型，因此样式可以选中它（`Selector="arc|SegmentedItem:selected"`），也可以通过控件的 `ItemContainerTheme` 重新设置模板。分段从不缩放或改变字重，只有胶囊会移动。</target>
+      </trans-unit>
+      <trans-unit id="SegmentedItem.Accessory">
+        <source>Content shown after the label, such as a count or a badge.</source>
+        <target>显示在标签之后的内容，例如计数或徽章。</target>
+      </trans-unit>
       <trans-unit id="SegmentedOption">
         <source>One option of a `SegmentedControl` (Arc `Segment`): a short label and optional accessory. Its properties can be bound in XAML (for example a localized label); the control follows later changes.</source>
         <target>`SegmentedControl` 的一个选项（Arc `Segment`）：简短的标签和可选的附加内容。它的属性可以在 XAML 中绑定（例如本地化的标签）；控件会跟随之后的变化。</target>
@@ -32987,6 +33043,10 @@
       <trans-unit id="Select.ValueSelector">
         <source>Defines the `ValueSelector` property.</source>
         <target>定义 `ValueSelector` 属性。</target>
+      </trans-unit>
+      <trans-unit id="Select.Variant">
+        <source>Chrome of the trigger: Outline (default, bordered box) or Ghost (no border or fill at rest, width follows the content, muted fill on hover, press and open). Shared with `Combobox` and `MultiSelect`.</source>
+        <target>触发器的外观：Outline（默认，带边框的方框）或 Ghost（静止时没有边框和填充，宽度随内容而定，悬停、按下和展开时有弱化填充）。与 `Combobox` 和 `MultiSelect` 共用。</target>
       </trans-unit>
       <trans-unit id="SelectItem">
         <source>Declares one option of a `Select`, `Combobox`, `MultiSelect`, `MorphSelect` or `ChipGroup` inline in XAML: `&lt;arc:SelectItem Content="United States" Value="us" /&gt;`. The owning control draws the option itself (virtualized and filtered without containers), so this element only carries data; set `IsEnabled` to false for an option that can be seen but not picked.</source>
@@ -39084,6 +39144,10 @@
         <source>The title bar of an `ArcWindow`: an icon and the window title, then three areas for your own controls (left, center and right) and the caption buttons. Its empty part moves the window and a double click maximizes or restores it; controls placed in the three areas take their own input. On Windows the bar is the system caption (system menu, Aero Snap) and the maximize button is the system's (Snap Layouts). The center content is centered on the whole bar while it fits between the sides. Only the window's own bar drives the window; one placed anywhere else is a preview.</source>
         <target>`ArcWindow` 的标题栏：图标和窗口标题，随后是放置你自己控件的三个区域（左、中、右）以及标题栏按钮。拖动空白部分移动窗口，双击最大化或还原；三个区域中的控件自己处理输入。在 Windows 上，它就是系统标题栏（系统菜单、Aero 贴靠），最大化按钮就是系统按钮（贴靠布局）。中间内容在两侧放得下时居中于整个标题栏。只有窗口自己的标题栏会控制窗口；放在其他位置的只是预览。</target>
       </trans-unit>
+      <trans-unit id="TitleBar.CaptionButtonVariant">
+        <source>The shape of the drawn caption buttons: `Round` (the default) or `Rectangle`, flat buttons as tall as the bar that touch its right edge, as on Windows (#230). Inherited from the window, so `CaptionButtonVariant` on the `ArcWindow` reaches the bar. It applies only while the bar draws the caption buttons (`CaptionButtons`).</source>
+        <target>绘制的标题栏按钮的形状：`Round`（默认）或 `Rectangle`，后者是与标题栏同高、贴住其右边缘的扁平按钮，与 Windows 一致（#230）。继承自窗口，因此在 `ArcWindow` 上设置 `CaptionButtonVariant` 即可作用于标题栏。它只在标题栏绘制标题栏按钮时生效（`CaptionButtons`）。</target>
+      </trans-unit>
       <trans-unit id="TitleBar.CaptionButtons">
         <source>Who draws minimize, maximize and close: the bar (`Drawn`), the system (`System`, the macOS traffic lights, with room left for them) or neither (`None`). `Auto` picks `System` on macOS and `Drawn` elsewhere.</source>
         <target>由谁绘制最小化、最大化和关闭按钮：标题栏（`Drawn`）、系统（`System`，即 macOS 红绿灯，标题栏为其留出位置）或都不绘制（`None`）。`Auto` 在 macOS 上选择 `System`，其他系统选择 `Drawn`。</target>
@@ -39411,6 +39475,14 @@
       <trans-unit id="ToggleGroup.Mode">
         <source>Whether one option or any number of options can be pressed.</source>
         <target>只能按下一个选项，还是可以按下任意多个选项。</target>
+      </trans-unit>
+      <trans-unit id="ToggleGroup.SelectedItemBackground">
+        <source>The fill behind the pressed options (the gliding fill in single mode, each option's fill in multiple mode), or null for the theme's tint of the accent over the surface. Set it when the group sits on a background where that tint is hard to tell from the other options.</source>
+        <target>按下选项背后的填充（单选模式下是滑动的填充，多选模式下是每个选项自己的填充）；为 null 时使用主题的“强调色叠在表面色上”的色调。当组所在的背景使这种色调难以与其他选项区分时，可以设置它。</target>
+      </trans-unit>
+      <trans-unit id="ToggleGroup.SelectedItemForeground">
+        <source>The text and icon color of the pressed options, or null for the theme's. It holds over hover, focus and press. Inherited, so the options read it from their group.</source>
+        <target>按下选项的文字和图标颜色，为 null 时使用主题的颜色。悬停、聚焦和按下时保持不变。可继承，因此各选项从其组读取它。</target>
       </trans-unit>
       <trans-unit id="ToggleGroup.SelectedValues">
         <source>The values of the pressed options, in the order they were pressed. In XAML, a comma-separated list. A value with no option yet is kept and applies when the option arrives.</source>
@@ -43795,6 +43867,10 @@
       <trans-unit id="WindowCaptionButtons">
         <source>Minimize, maximize / restore and close for a window whose content reaches the top (an `ArcWindow` with `IsTitleBarVisible="False"`), placed wherever the app draws its own header. The buttons drive the window they are in and follow it: maximize shows restore while the window is maximized and is disabled while the window cannot grow (`CanResize` or `CanMaximize` false), minimize while `CanMinimize` is false; with `UnavailableCaptionButtons` set to `Hide` they are hidden instead. On Windows they tell the system what they are, so the maximize button opens Snap Layouts, and the system's own tooltips show over them in place of the Arc ones. `TitleBar` draws its own caption buttons with this control; show one set per window.</source>
         <target>内容延伸到顶部的窗口（`IsTitleBarVisible="False"` 的 `ArcWindow`）所用的最小化、最大化 / 还原和关闭按钮，可放在应用自己绘制的页头中的任意位置。按钮控制所在的窗口并跟随其状态：窗口最大化时最大化按钮显示为还原，窗口不能放大时（`CanResize` 或 `CanMaximize` 为 false）最大化按钮禁用，`CanMinimize` 为 false 时最小化按钮禁用；`UnavailableCaptionButtons` 设为 `Hide` 时改为隐藏。在 Windows 上，它们会告诉系统自己是什么按钮，因此最大化按钮会打开贴靠布局，悬停时显示的是系统自己的提示，而不是 Arc 的提示。`TitleBar` 也用这个控件绘制自己的标题栏按钮；每个窗口只显示一组。</target>
+      </trans-unit>
+      <trans-unit id="WindowCaptionButtons.CaptionButtonVariant">
+        <source>The shape of the buttons: `Round` (the default) draws small rounded buttons with spacing, `Rectangle` draws flat buttons as tall as the control's bar and `RectangleButtonWidth` wide (46 by default) that touch each other, as on Windows. Inherited, so it can be set on the window (`ArcWindow`) or a `TitleBar`.</source>
+        <target>按钮的形状：`Round`（默认）绘制带间距的小圆角按钮，`Rectangle` 绘制与控件所在栏同高、宽 `RectangleButtonWidth`（默认 46）且彼此相接的扁平按钮，与 Windows 一致。可继承，因此可以设置在窗口（`ArcWindow`）或 `TitleBar` 上。</target>
       </trans-unit>
       <trans-unit id="WindowCaptionButtons.IsPreview">
         <source>True draws the buttons without driving the window: they minimize, maximize and close nothing and the system does not treat them as caption buttons. For previews, such as a mock-up of a window inside a page. False by default.</source>

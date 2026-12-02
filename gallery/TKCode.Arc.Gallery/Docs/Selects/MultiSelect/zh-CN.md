@@ -1,7 +1,7 @@
 ---
 title: 多选
 summary: 从固定列表中选择多个值的下拉字段，已选值以纸片形式显示在字段内。
-source-hash: 454ffd318c40
+source-hash: 1260eb44f923
 ---
 
 <Demo name="Chips" />
@@ -182,6 +182,19 @@ labels.UnselectAll();
 ```
 
 只有在值无法更改时才禁用字段，并在附近说明原因，例如在说明中写明：“发布获批后锁定。”被禁用的字段仍会显示其标签，因此人可以读取当前的选择。
+
+### 变体
+
+`Variant="Ghost"` 在静止时去掉边框和填充，只显示值和箭头，宽度随内容而定。悬停、按下和展开时以弱化的表面色填充，键盘焦点环保持不变。标签仍显示为标签，只是去掉边框和填充。它与 `Select` 的变体相同（见其“变体”一节），默认值为 `Outline`。由于没有可见的外框，请设置 `AutomationProperties.Name` 或 `Label` 为字段命名。若希望整体字段更小，请使用紧凑密度（`ArcTheme.Apply(t => t.Compact())`，或在子树上设置 `arc:ArcThemeScope.Density="Compact"`）。
+
+<Demo name="Variant" />
+
+```xml
+<arc:MultiSelect Variant="Ghost" AutomationProperties.Name="Channels">
+    <arc:SelectItem Content="Email" Value="email" />
+    <arc:SelectItem Content="Slack" Value="slack" />
+</arc:MultiSelect>
+```
 
 ### 菜单宽度与长选项
 

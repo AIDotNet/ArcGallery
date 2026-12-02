@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.ArcWindowCaptionButtonVariantDemo">
+    <StackPanel HorizontalAlignment="Center" Width="560" Spacing="16">
+        <StackPanel Spacing="6">
+            <TextBlock Text="Round (default): small rounded buttons with spacing" FontSize="12" Opacity="0.7" />
+            <Border BorderBrush="{arc:ArcDesignTokenResource Border}" BorderThickness="1"
+                    CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+                <Border CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}" ClipToBounds="True">
+                    <arc:TitleBar Title="Round" CaptionButtons="Drawn" CaptionButtonVariant="Round" />
+                </Border>
+            </Border>
+        </StackPanel>
+        <StackPanel Spacing="6">
+            <TextBlock Text="Rectangle: flat buttons as tall as the bar; hover close" FontSize="12" Opacity="0.7" />
+            <Border BorderBrush="{arc:ArcDesignTokenResource Border}" BorderThickness="1"
+                    CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+                <Border CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}" ClipToBounds="True">
+                    <arc:TitleBar Title="Rectangle" CaptionButtons="Drawn" CaptionButtonVariant="Rectangle" />
+                </Border>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

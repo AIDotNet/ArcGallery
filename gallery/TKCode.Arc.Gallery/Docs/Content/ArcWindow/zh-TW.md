@@ -1,7 +1,7 @@
 ---
 title: 視窗
 summary: 帶 Arc 標題列的桌面視窗：左、中、右三個區域放置你的控制項，保留原生拖曳、貼齊和縮放，標題列按鈕跟隨主題。
-source-hash: 8d1a79d06679
+source-hash: b39ace7376c1
 ---
 
 <Demo name="Basic" />
@@ -108,6 +108,29 @@ public partial class MainWindow : ArcWindow
 ```
 
 如果視窗允許某個操作，但你不想顯示對應按鈕，可在 `TitleBar` 上將 `ShowMinimizeButton`、`ShowMaximizeButton` 或 `ShowCloseButton` 設為 `False`。這兩種設定都只作用於標題列繪製的按鈕；macOS 紅綠燈（`System`）由系統繪製，保持不變。
+
+### 標題列按鈕的形狀
+
+`CaptionButtonVariant` 決定標題列所繪製按鈕的形狀：
+
+| 值 | 按鈕 |
+|---|---|
+| `Round`（預設） | 小圓角按鈕，彼此留有間距，在標題列中置中 |
+| `Rectangle` | Windows 風格的扁平按鈕：每個與標題列同高、寬 46 px，彼此相接並貼住視窗右邊緣，直角。指標懸停時，關閉按鈕變為純紅色並顯示白色圖示。 |
+
+<Demo name="CaptionButtonVariant" />
+
+此屬性可繼承，因此設在視窗上，`TitleBar` 會跟隨：
+
+```xml
+<arc:ArcWindow xmlns="https://github.com/avaloniaui"
+               xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+               CaptionButtonVariant="Rectangle">
+    <!-- Windows 和 Linux 上為扁平標題列按鈕 -->
+</arc:ArcWindow>
+```
+
+它只在標題列自己繪製按鈕時生效（`CaptionButtons` 為 `Drawn`，或在 macOS 以外的 `Auto`）。macOS 的紅綠燈按鈕（`System`）由系統繪製，維持不變。
 
 ### 視窗置頂
 

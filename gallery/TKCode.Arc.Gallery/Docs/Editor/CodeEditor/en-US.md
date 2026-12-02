@@ -96,6 +96,44 @@ Editor.InsertSnippet("for (var ${1:i} = 0; $1 < ${2:count}; $1++)\n{\n\t$0\n}");
 - `TabFocusMode` makes Tab and Shift+Tab move the focus out of the editor instead of indenting; Ctrl+M toggles it (off).
 - `IsReadOnly` keeps the text from changing; the cursor still moves and text can still be selected and copied.
 
+### Driving the editor from code
+
+Everything the keyboard and the mouse do to the cursor, the selection, the undo history and the find widget can also
+be done from code. Positions and selections are `TextPosition`, `TextSelection` and `TextRange` from the
+`TKCode.Arc.Editor` namespace, with a 1-based line and column in UTF-16 code units, as in Monaco.
+
+- **Cursor and selection**: `GetPosition()`, `GetSelection()` and `GetSelections()` read them (the primary one first; they return null or an empty list before the editor has been shown), and `SetPosition(...)`, `SetSelection(...)` and `SetSelections(...)` change them. A position is clamped into the document, and `SetSelection(s)` removes the other cursors. The optional `source` argument (`"api"` by default) tells listeners where the change came from.
+- **Scrolling**: `RevealLine`, `RevealPosition` and `RevealRange` scroll with the least movement and leave the cursor where it is. Each also has an `...InCenter` and an `...InCenterIfOutsideViewport` form, and ranges have `RevealRangeAtTop`.
+- **Cursor events**: `CursorPositionChanged` is raised once per change of a cursor position, and `CursorSelectionChanged` whenever the selections change, a plain cursor move included. Their arguments carry the new position or selection, the secondary cursors, the old selections, a `Source` such as `keyboard`, `mouse` or `api`, and a `CodeEditorCursorChangeReason`.
+- **Undo and redo**: `CanUndo` and `CanRedo` are read-only properties you can bind to, `Undo()` and `Redo()` return whether a step ran (they do nothing in a read-only editor), and `UndoRedoStateChanged` is raised when either answer changes, after an edit, an undo, a redo or a replaced text. `PushUndoStop()` ends the current undo step, so that the edits made by the code after it undo separately from the ones before.
+- **Find**: `ShowFind()` and `ShowFindReplace()` open the find widget and the find-and-replace widget, as Ctrl+F and Ctrl+H do, and return false when the editor cannot show it yet (it is not attached to a window, or, for replace, it is read-only). `CloseFind()` hides the widget and gives the focus back to the text.
+
+```csharp
+using TKCode.Arc.Editor;
+
+// Lines and columns are 1-based, in UTF-16 code units.
+Editor.SetPosition(new TextPosition(12, 5));
+Editor.SetSelection(new TextSelection(3, 1, 3, 20));   // anchor 3:1, cursor 3:20
+Editor.RevealLineInCenterIfOutsideViewport(120);
+
+Editor.CursorPositionChanged += (_, e) =>
+    StatusText.Text = $"Ln {e.Position.LineNumber}, Col {e.Position.Column}";
+Editor.CursorSelectionChanged += (_, e) =>
+    SelectionText.Text = e.Selection.IsEmpty ? "" : $"{e.Selection.Range}";
+
+Editor.UndoRedoStateChanged += (_, _) =>
+{
+    UndoButton.IsEnabled = Editor.CanUndo;
+    RedoButton.IsEnabled = Editor.CanRedo;
+};
+UndoButton.Click += (_, _) => Editor.Undo();
+RedoButton.Click += (_, _) => Editor.Redo();
+
+Editor.PushUndoStop();    // what the code changes next undoes as a separate step
+Editor.ShowFind();        // the find widget, as Ctrl+F; ShowFindReplace() adds the replace row
+Editor.CloseFind();
+```
+
 ### Keyboard
 
 The editor uses Monaco's keybindings; Ctrl stands for ⌘ on macOS.

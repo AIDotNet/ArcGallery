@@ -1,7 +1,7 @@
 ---
 title: 下拉选择
 summary: 从简短固定列表中选择一个值的下拉字段，带标签，菜单支持键盘操作。
-source-hash: 83ceb5fca5ac
+source-hash: 0e28c0290bc7
 ---
 
 <Demo name="Playground" />
@@ -45,7 +45,7 @@ source-hash: 83ceb5fca5ac
 ### 结构
 
 1. **标签**（`Label`）：14 px、中等字重，位于触发器上方。它同时是字段的无障碍名称，字号与 `Input` 的标签相同。
-2. **触发器**：至少 44 px 高（`ControlSizeMD`）的方框，左右各 12 px 内边距，1 px 边框，控件圆角（18 px）。使用表面色。悬停与展开时边框变为强边框色，背景变为弱化的表面色。键盘焦点会在触发器外 4 px 处绘制 2 px 的焦点环。
+2. **触发器**：默认 44 px 高（Medium；Small 为 36 px，Large 为 50 px，紧凑密度下分别为 28、34、40 px，见 `Size`）的方框，左右各 12 px 内边距，1 px 边框，控件圆角（18 px）。使用表面色。悬停与展开时边框变为强边框色，背景变为弱化的表面色。键盘焦点会在触发器外 4 px 处绘制 2 px 的焦点环。
 3. **值**（`SelectedText`）：所选选项的标签，在选择变化时以滚动动效显示。未选择任何项时，`Placeholder` 以弱化文字颜色显示。
 4. **箭头**：值之后、间隔 12 px 的 16 px 下箭头。菜单打开时旋转 180 度。
 5. **说明**（`Description`）：触发器下方 12 px 的弱化文字。它同时是字段的无障碍帮助文本。
@@ -191,6 +191,32 @@ var plans = new Select
 ```
 
 当字段位于窗口底部或较窄的对话框中时，降低 `MaxDropDownHeight`，使菜单保持在窗口之内。避免把高度设得过小，以至于只能容纳一行。
+
+### 变体
+
+`Variant="Ghost"` 去掉外框：静止时没有边框和填充，只显示值和箭头，触发器宽度随内容而定（不受默认外观 180 px 最小宽度的限制）。悬停、按下和展开时以弱化的表面色填充，键盘焦点环保持不变。边框仍保留 1 px 的厚度，只是透明，因此切换变体时布局不会移动。适用于字段嵌在其他外观之内的场景，例如工具栏、表头或一句话中（“排序方式 最新优先”），这些地方带边框的方框会显得太重。默认值为 `Outline`。
+
+<Demo name="Variant" />
+
+```xml
+<arc:Select Variant="Ghost" SelectedIndex="0" AutomationProperties.Name="Sort order">
+    <arc:SelectItem Content="Newest first" Value="newest" />
+    <arc:SelectItem Content="Oldest first" Value="oldest" />
+    <arc:SelectItem Content="Name, A to Z" Value="az" />
+</arc:Select>
+```
+
+Ghost 字段没有可见的外框，请设置 `AutomationProperties.Name`（或 `Label`）为辅助技术提供名称。`Combobox`、`MultiSelect` 和 `DropdownMenu` 也有同样的 `Variant` 属性。
+
+### 尺寸与紧凑密度
+
+`Size` 决定触发器高度：Small 36 px、Medium 44 px（默认）、Large 50 px；在紧凑密度下分别为 28、34 和 40 px。若希望整体控件更小，请切换到紧凑密度，而不是逐个缩小字段：调用 `ArcTheme.Apply(t => t.Compact())` 作用于整个应用，或在某个面板上设置 `arc:ArcThemeScope.Density="Compact"`，只让该子树变紧凑。
+
+```xml
+<StackPanel arc:ArcThemeScope.Density="Compact" Spacing="8">
+    <arc:Select Label="Sort by" Size="Small" />
+</StackPanel>
+```
 
 ### 菜单宽度与长选项
 

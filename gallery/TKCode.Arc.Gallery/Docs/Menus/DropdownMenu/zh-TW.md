@@ -1,7 +1,7 @@
 ---
 title: 下拉選單
 summary: 藏在帶標籤的觸發按鈕後面的命令選單：選擇一項即執行操作並關閉選單。
-source-hash: 404553db9fcc
+source-hash: d474383b7af9
 ---
 
 <Demo name="Actions" />
@@ -133,6 +133,16 @@ menu.ChildrenSelector = item => ((Folder)item).Children;
 ```
 
 子選單最好控制在一到兩層。更深的階層用 `Cascader` 或 `TreeView` 瀏覽更方便。
+
+### 內建觸發器的變體與尺寸
+
+內建觸發器是一個按鈕。`Variant="Ghost"` 會讓它成為 `ButtonVariant.Ghost` 按鈕（靜止時沒有邊框與填色，懸停與展開時有淡化填色）；預設的 `Outline` 保留帶邊框的次要按鈕。`Size` 決定它的高度：Small（預設，因為該觸發器一直是小按鈕）、Medium 或 Large。兩者只作用於內建觸發器；自訂的 `Trigger` 維持自己的外觀。
+
+<Demo name="Variant" />
+
+```xml
+<arc:DropdownMenu Label="Ghost" Variant="Ghost" Size="Medium" ItemsSource="{Binding FileActions}" />
+```
 
 ### 以程式碼開啟
 

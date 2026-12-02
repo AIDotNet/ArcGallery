@@ -61,7 +61,7 @@ mark. `SelectItem` children and `SelectOption` records both work, and a `SelectI
 
 1. **Label** (`Label`): 14 px, medium weight, above the trigger. It is also the field's accessible name, and it uses
    the same type size as the `Input` label.
-2. **Trigger**: a box at least 44 px high (`ControlSizeMD`) with 12 px of padding on each side, a 1 px border and the
+2. **Trigger**: a box 44 px high by default (Medium; Small is 36 px and Large 50 px, or 28, 34 and 40 px in compact density, see `Size`) with 12 px of padding on each side, a 1 px border and the
    control radius (18 px). It uses the surface color. Hover and open change the border to the strong border color and
    the background to the muted surface color. Keyboard focus draws a 2 px focus ring 4 px outside the trigger.
 3. **Value** (`SelectedText`): the label of the selected option, shown with a roll when the choice changes. While
@@ -230,6 +230,32 @@ of thousands of items stays responsive. A disabled `Select` ignores input and do
 
 Lower `MaxDropDownHeight` when the field sits near the bottom of a window or in a narrow dialog, so the menu stays
 inside the window. Avoid a height so small that only one row fits.
+
+### Variant
+
+`Variant="Ghost"` removes the box: no border or fill at rest, so only the value and the chevron show, and the trigger is as wide as its content needs (it ignores the 180 px minimum of the default look). Hover, press and open fill it with the muted surface color, and the keyboard focus ring stays. The border keeps its 1 px thickness, drawn transparent, so nothing moves when the variant changes. Use it where a field sits inside other chrome, such as a toolbar, a table header or a sentence ("Sort by Newest first"), where a bordered box would be too heavy. `Outline` is the default.
+
+<Demo name="Variant" />
+
+```xml
+<arc:Select Variant="Ghost" SelectedIndex="0" AutomationProperties.Name="Sort order">
+    <arc:SelectItem Content="Newest first" Value="newest" />
+    <arc:SelectItem Content="Oldest first" Value="oldest" />
+    <arc:SelectItem Content="Name, A to Z" Value="az" />
+</arc:Select>
+```
+
+A ghost field has no visible label box, so set `AutomationProperties.Name` (or `Label`) to name it for assistive technology. The same `Variant` property exists on `Combobox`, `MultiSelect` and `DropdownMenu`.
+
+### Size and compact density
+
+`Size` sets the trigger height: Small 36 px, Medium 44 px (the default) and Large 50 px, or 28, 34 and 40 px in compact density. For smaller controls overall, switch to compact density instead of shrinking each field: call `ArcTheme.Apply(t => t.Compact())` for the whole app, or set `arc:ArcThemeScope.Density="Compact"` on a panel to make only that subtree compact.
+
+```xml
+<StackPanel arc:ArcThemeScope.Density="Compact" Spacing="8">
+    <arc:Select Label="Sort by" Size="Small" />
+</StackPanel>
+```
 
 ### Menu width and long options
 

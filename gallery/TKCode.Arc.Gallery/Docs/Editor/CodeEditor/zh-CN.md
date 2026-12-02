@@ -1,7 +1,7 @@
 ---
 title: 代码编辑器
 summary: "像在 Monaco 中一样编辑源代码：89 种语言的语法高亮、查找替换、代码折叠、多光标、minimap、来自语言服务器的补全与悬停提示、Monaco 的快捷键、撤销与重做。"
-source-hash: 3879e8cd8bb3
+source-hash: 65454b939ff4
 ---
 
 <Demo name="Preview" />
@@ -96,6 +96,42 @@ Editor.InsertSnippet("for (var ${1:i} = 0; $1 < ${2:count}; $1++)\n{\n\t$0\n}");
 - `FormatOnType` 和 `FormatOnPaste` 在输入或粘贴时格式化代码，前提是语言有格式化器（默认关闭）。`LinkedEditing` 让关联的范围一起改变，例如 HTML 标签的开始和结束名称（默认关闭）。
 - `TabFocusMode` 让 Tab 和 Shift+Tab 把焦点移出编辑器，而不是缩进；Ctrl+M 切换它（默认关闭）。
 - `IsReadOnly` 让文本不能修改；光标仍可移动，文本仍可选择和复制。
+
+### 通过代码驱动编辑器
+
+键盘和鼠标对光标、选区、撤销历史和查找面板所做的一切，也都可以通过代码完成。位置和选区使用 `TKCode.Arc.Editor` 命名空间中的 `TextPosition`、`TextSelection` 和 `TextRange`，行号和列号从 1 开始，以 UTF-16 代码单元计，与 Monaco 一致。
+
+- **光标与选区**：`GetPosition()`、`GetSelection()` 和 `GetSelections()` 读取它们（主光标在前；编辑器尚未显示时返回 null 或空列表），`SetPosition(...)`、`SetSelection(...)` 和 `SetSelections(...)` 修改它们。位置会被限制在文档范围内，`SetSelection(s)` 会移除其他光标。可选的 `source` 参数（默认 `"api"`）告诉监听者变化来自哪里。
+- **滚动**：`RevealLine`、`RevealPosition` 和 `RevealRange` 以最小的滚动量把目标滚入视图，光标不动。每个方法还有 `...InCenter` 和 `...InCenterIfOutsideViewport` 形式，范围另有 `RevealRangeAtTop`。
+- **光标事件**：光标位置每变化一次就引发一次 `CursorPositionChanged`；选区变化（包括单纯的光标移动）时引发 `CursorSelectionChanged`。事件参数包含新的位置或选区、次要光标、旧选区、`Source`（如 `keyboard`、`mouse` 或 `api`）以及 `CodeEditorCursorChangeReason`。
+- **撤销与重做**：`CanUndo` 和 `CanRedo` 是可绑定的只读属性；`Undo()` 和 `Redo()` 返回是否执行了一步（只读编辑器中什么也不做）；任一结果变化时（编辑、撤销、重做或文本被替换后）引发 `UndoRedoStateChanged`。`PushUndoStop()` 结束当前的撤销步骤，使代码随后做出的编辑与之前的编辑分开撤销。
+- **查找**：`ShowFind()` 和 `ShowFindReplace()` 打开查找面板和查找替换面板，与 Ctrl+F 和 Ctrl+H 相同；编辑器尚无法显示面板时（未附加到窗口，或替换时处于只读）返回 false。`CloseFind()` 隐藏面板并把焦点还给文本。
+
+```csharp
+using TKCode.Arc.Editor;
+
+// 行号和列号从 1 开始，以 UTF-16 代码单元计。
+Editor.SetPosition(new TextPosition(12, 5));
+Editor.SetSelection(new TextSelection(3, 1, 3, 20));   // 锚点 3:1，光标 3:20
+Editor.RevealLineInCenterIfOutsideViewport(120);
+
+Editor.CursorPositionChanged += (_, e) =>
+    StatusText.Text = $"行 {e.Position.LineNumber}, 列 {e.Position.Column}";
+Editor.CursorSelectionChanged += (_, e) =>
+    SelectionText.Text = e.Selection.IsEmpty ? "" : $"{e.Selection.Range}";
+
+Editor.UndoRedoStateChanged += (_, _) =>
+{
+    UndoButton.IsEnabled = Editor.CanUndo;
+    RedoButton.IsEnabled = Editor.CanRedo;
+};
+UndoButton.Click += (_, _) => Editor.Undo();
+RedoButton.Click += (_, _) => Editor.Redo();
+
+Editor.PushUndoStop();    // 之后由代码做出的修改会作为单独一步撤销
+Editor.ShowFind();        // 查找面板，同 Ctrl+F；ShowFindReplace() 另带替换行
+Editor.CloseFind();
+```
 
 ### 键盘
 
