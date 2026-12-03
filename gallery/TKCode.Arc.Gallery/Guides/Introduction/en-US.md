@@ -109,7 +109,7 @@ as small, fast-starting single files.
 |---|---|---|
 | `TKCode.Arc` | The components (`UseArcControls()`), including `CodeBlock`. Brings in `TKCode.Arc.Core`. | NuGet |
 | `TKCode.Arc.Markdown` | The streaming `Markdown` control, `ChatThread` and `ChatComposer` (`UseArcMarkdown()`). Brings in StreamMark. | NuGet |
-| `TKCode.Arc.Highlighting` | TextMate syntax highlighting for `CodeBlock`, the rich text editor and Markdown (`UseArcHighlighting()`); without it code is plain. | NuGet |
+| `TKCode.Arc.Highlighting` | Syntax highlighting (the code editor's Monarch tokenizers) for `CodeBlock`, the rich text editor and Markdown (`UseArcHighlighting()`); without it code is plain. | NuGet |
 | `TKCode.Arc.StreamMark` | Standalone Avalonia Markdown renderer and incremental parser, published with Arc since `1.3.0-preview.3`. | NuGet |
 | `TKCode.Arc.Core` | ArcDesign tokens and palette, the spring motion engine, shared primitives, 187 built-in Lucide glyphs. Brings in `TKCode.Arc.Foundation`. | NuGet |
 | `TKCode.Arc.Foundation` | The theme, token, language and package runtime (`UseArc(...)`, `ArcTheme`, `ArcLanguage`) and its source generator. | NuGet (0.4 and later) |
@@ -129,7 +129,7 @@ as small, fast-starting single files.
 - **Platforms**: desktop on Windows, macOS and Linux. The gallery also runs in the browser through its WebAssembly
   host.
 - **Rendering of text and code**: `TKCode.Arc.Markdown` renders documents and chat messages with StreamMark, and
-  `TKCode.Arc.Highlighting` adds TextMate syntax colors. `TKCode.Arc` itself does not depend on either package.
+  `TKCode.Arc.Highlighting` adds syntax colors. `TKCode.Arc` itself does not depend on either package.
   Starting with `1.3.0-preview.4`, StreamMark parses Markdown incrementally without Markdig.
 
 ## Using this gallery

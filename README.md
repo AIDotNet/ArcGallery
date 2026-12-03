@@ -19,7 +19,7 @@ engine that renders the docs and streamed replies.
 | `gallery/TKCode.Arc.Gallery.Generators` | Source generators: demos, API tables from the library's XML docs, translation checks. |
 | `gallery/TKCode.Arc.Gallery.Llms` | Writes the site's files for AI assistants (`llms.txt`, every page as Markdown, the agent skill). |
 | `tests/TKCode.Arc.Gallery.Tests` | Headless Avalonia tests of the gallery, and of the blocks and special components through their demos. |
-| `tools/` | `docshots` (checks docs pages, captures screenshots), fonts, branding, macOS signing, `onigwrap` for the browser host, demo media. |
+| `tools/` | `docshots` (checks docs pages, captures screenshots), fonts, branding, macOS signing, demo media. |
 | `Dockerfile`, `docker/` | The WebAssembly host in an nginx image. |
 
 ## Building
@@ -57,5 +57,5 @@ downloads are unchanged until rebuilt.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The third-party assets the gallery ships (fonts, the Onigwrap build for WebAssembly, StreamMark, icons and
+MIT, see [LICENSE](LICENSE). The third-party assets the gallery ships (fonts, StreamMark, icons and
 data) are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

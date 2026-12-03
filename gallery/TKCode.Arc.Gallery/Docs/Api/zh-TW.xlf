@@ -8405,8 +8405,8 @@
         <target>`ChoroplethMetric` 的值如何書寫。</target>
       </trans-unit>
       <trans-unit id="CodeBlock">
-        <source>A source viewer with a file-name header, syntax highlighting, a copy action and optional collapsing. Highlighting comes from the TKCode.Arc.Highlighting package: reference it and call `UseArcHighlighting()` to paint TextMate grammars in Arc's role palette; without it the code shows as plain text. Long sources collapse to `MaxLines` lines with a toggle that expands the rest in place on a smooth height spring; new code fades in with a short rise. Long lines scroll horizontally inside the block.</source>
-        <target>原始碼檢視器，帶檔名標題列、語法醒目提示、複製動作，以及可選的摺疊功能。醒目提示來自 TKCode.Arc.Highlighting 套件：引用它並呼叫 `UseArcHighlighting()`，即以 TextMate 語法依 Arc 角色調色盤上色；未引用時程式碼顯示為純文字。較長的原始碼會摺疊到 `MaxLines` 行，按一下切換按鈕可在原地以平滑的高度彈簧展開其餘部分；新程式碼以短暫的上升動畫淡入。過長的行會在區塊內水平捲動。</target>
+        <source>A source viewer with a file-name header, syntax highlighting, a copy action and optional collapsing. Highlighting comes from the TKCode.Arc.Highlighting package: reference it and call `UseArcHighlighting()` to paint the code editor's Monarch grammars in Arc's role palette; without it the code shows as plain text. Long sources collapse to `MaxLines` lines with a toggle that expands the rest in place on a smooth height spring; new code fades in with a short rise. Long lines scroll horizontally inside the block.</source>
+        <target>原始碼檢視器，帶檔名標題列、語法醒目提示、複製動作，以及可選的摺疊功能。醒目提示來自 TKCode.Arc.Highlighting 套件：引用它並呼叫 `UseArcHighlighting()`，即以程式碼編輯器的 Monarch 語法依 Arc 角色調色盤上色；未引用時程式碼顯示為純文字。較長的原始碼會摺疊到 `MaxLines` 行，按一下切換按鈕可在原地以平滑的高度彈簧展開其餘部分；新程式碼以短暫的上升動畫淡入。過長的行會在區塊內水平捲動。</target>
       </trans-unit>
       <trans-unit id="CodeBlock.Code">
         <source>Source shown in the block and copied by the action.</source>
@@ -8433,8 +8433,8 @@
         <target>可摺疊的原始碼是否顯示全部行。</target>
       </trans-unit>
       <trans-unit id="CodeBlock.Language">
-        <source>Header label and highlighting language (Arc default "tsx"): a fence-style name or alias such as `cs`, `ts`, `json`, `xml`/`axaml`, `py`, `sh`. `diff` (or `patch`) colors added lines in the success color and removed lines in the danger color. Languages without a TextMate grammar, such as `text` or `plaintext`, show plain text, as does every language when `UseArcHighlighting()` (TKCode.Arc.Highlighting) is not enabled.</source>
-        <target>標題標籤與語法醒目提示所用的語言（Arc 預設 “tsx”）：圍欄式的名稱或別名，如 `cs`、`ts`、`json`、`xml`/`axaml`、`py`、`sh`。`diff`（或 `patch`）將新增行顯示為成功色、刪除行顯示為危險色。沒有 TextMate 語法的語言（例如 `text` 或 `plaintext`）顯示為純文字；未啟用 `UseArcHighlighting()`（TKCode.Arc.Highlighting）時，所有語言都顯示為純文字。</target>
+        <source>Header label and highlighting language (Arc default "tsx"): a fence-style name or alias such as `cs`, `ts`, `json`, `xml`/`axaml`, `py`, `sh`. `diff` (or `patch`) colors added lines in the success color and removed lines in the danger color. Languages without a grammar, such as `text` or `plaintext`, show plain text, as does every language when `UseArcHighlighting()` (TKCode.Arc.Highlighting) is not enabled.</source>
+        <target>標題標籤與語法醒目提示所用的語言（Arc 預設 “tsx”）：圍欄式的名稱或別名，如 `cs`、`ts`、`json`、`xml`/`axaml`、`py`、`sh`。`diff`（或 `patch`）將新增行顯示為成功色、刪除行顯示為危險色。沒有語法的語言（例如 `text` 或 `plaintext`）顯示為純文字；未啟用 `UseArcHighlighting()`（TKCode.Arc.Highlighting）時，所有語言都顯示為純文字。</target>
       </trans-unit>
       <trans-unit id="CodeBlock.LineCount">
         <source>Number of lines in `Code`.</source>
@@ -10628,6 +10628,10 @@
         <source>Counts down to a fixed moment, or through a duration, with rolling digit wheels (Arc Countdown), and morphs into a live label at zero. The clock ticks just after each whole second, only while the countdown is on screen; a separate `PausableTimer` makes `Completed` land on time even while ticking is paused. A `Duration` countdown can be paused and resumed (`IsPaused`, `Pause`, `Resume`); a `Target` countdown counts to a fixed instant, so pausing only freezes the display. Wheels turn the short way round; the shell springs to the size of whatever it holds.</source>
         <target>倒數至一個固定時刻，或在一段時長內倒數，以滾動數字輪顯示（Arc Countdown），歸零時變形為即時標籤。時鐘僅在倒數計時顯示於畫面上時，於每個整秒之後稍後滴答；獨立的 `PausableTimer` 使 `Completed` 即使在暫停滴答時也能準時觸發。`Duration` 倒數計時可暫停與恢復（`IsPaused`、`Pause`、`Resume`）；`Target` 倒數計時則倒數至一個固定時刻，因此暫停只會凍結顯示。數字輪沿最短路徑轉動；外殼會彈簧式地調整為所容納內容的尺寸。</target>
       </trans-unit>
+      <trans-unit id="Countdown.AreUnitLabelsVisible">
+        <source>Shows the unit names beneath the digits (or short suffixes in `Compact`). Defaults to true.</source>
+        <target>在數字下方顯示單位名稱（`Compact` 中為簡短後綴）。預設為 true。</target>
+      </trans-unit>
       <trans-unit id="Countdown.CompleteContent">
         <source>Shown once the countdown reaches zero, beside a pulsing live dot (Arc `completeLabel`, "Live now").</source>
         <target>倒數計時歸零後顯示，位於脈動的即時圓點旁（Arc `completeLabel`，「Live now」）。</target>
@@ -10663,6 +10667,10 @@
       <trans-unit id="Countdown.TimeProvider">
         <source>Clock source; pass a server-synced provider when device time cannot be trusted.</source>
         <target>時鐘來源；當裝置時間不可信時，傳入與伺服器同步的提供程式。</target>
+      </trans-unit>
+      <trans-unit id="Countdown.UnitLabelFormatter">
+        <source>Formats the label shown for each unit group (for example to localize "Days" / "Hours" / "Minutes" / "Seconds"). Null uses the built-in labels; returning null or empty omits that group's label.</source>
+        <target>格式化每個單位組顯示的標籤（例如本地化 “Days” / “Hours” / “Minutes” / “Seconds”）。為 null 時使用內建標籤；傳回 null 或空字串時省略該組的標籤。</target>
       </trans-unit>
       <trans-unit id="Countdown.Units">
         <source>Units to show, largest first; the largest absorbs the rest. Defaults to days through seconds.</source>
@@ -12245,8 +12253,8 @@
         <target>卡片顯示或朗讀的每一個詞。</target>
       </trans-unit>
       <trans-unit id="DesignToCode.Language">
-        <source>The language the code is highlighted as (a TextMate grammar name or alias such as tsx, jsx, html or vue).</source>
-        <target>程式碼醒目標示所用的語言（TextMate 語法名稱或別名，例如 tsx、jsx、html 或 vue）。</target>
+        <source>The language the code is highlighted as (a fence-style language name or alias such as tsx, jsx, html or vue).</source>
+        <target>程式碼醒目標示所用的語言（圍欄風格的語言名稱或別名，例如 tsx、jsx、html 或 vue）。</target>
       </trans-unit>
       <trans-unit id="DesignToCode.MaxFileSize">
         <source>The largest file accepted, in bytes (10 MB by default).</source>
@@ -16053,8 +16061,8 @@
         <target>`GhostTextSimulation` 中的一行：它輸入的字詞，以及接續這些字詞的建議。</target>
       </trans-unit>
       <trans-unit id="GlassBackdrop">
-        <source>Tells glass surfaces (`GlassCard`, `GlassMenu`, `GlassSegmented`, `GlassTabBar`) what lies behind them. Set `arc:GlassBackdrop.Source` once on a container and every glass surface inside it shows a blurred, tinted copy of that visual, lined up with the part it covers.</source>
-        <target>告訴玻璃表面（`GlassCard`、`GlassMenu`、`GlassSegmented`、`GlassTabBar`）身後是什麼。在容器上設定一次 `arc:GlassBackdrop.Source`，容器內的每個玻璃表面都會顯示該元素經過模糊和著色、並與其覆蓋部分對齊的副本。</target>
+        <source>Controls how glass surfaces (`GlassCard`, `GlassMenu`, `GlassSegmented`, `GlassTabBar`) blur what lies behind them.</source>
+        <target>控制玻璃表面（`GlassCard`、`GlassMenu`、`GlassSegmented`、`GlassTabBar`）如何模糊身後的內容。</target>
       </trans-unit>
       <trans-unit id="GlassBackdrop.Cache">
         <source>The backdrop cache of the native mode (inherited; null by default). `RetainedBackdropEffectCache` keeps a snapshot of what is behind the glass and refreshes only its changed parts, so the pointer sheen or a sliding lens do not read the backdrop again; `VolatileBackdropEffectCache` reads the backdrop again on every draw and keeps no texture. Null: volatile when `IsLiveProperty` is set, otherwise the compositor's choice (retained for a blur). Ignored by the brush mode.</source>
@@ -16065,12 +16073,12 @@
         <target>玻璃在畫面上時是否每一格都重畫 `SourceProperty` 的副本（可繼承；預設 false）。來源自己會變化時開啟；靜止的來源只需在玻璃移動時重畫副本。在 `Native` 模式下玻璃不重畫任何內容（合成器會察覺變化）；此時未設定 `CacheProperty` 時，它會選擇 volatile 背景快取。</target>
       </trans-unit>
       <trans-unit id="GlassBackdrop.Mode">
-        <source>How the glass surfaces inside this element blur what is behind them (inherited): `Brush` (the default) paints a blurred copy of `SourceProperty`; `Native` lets the compositor blur what is drawn behind the glass, with or without a source.</source>
-        <target>此元素內的玻璃表面如何模糊身後的內容（可繼承）：`Brush`（預設）繪製 `SourceProperty` 的模糊副本；`Native` 讓合成器模糊玻璃身後已繪製的內容，有無來源皆可。</target>
+        <source>How the glass surfaces inside this element blur what is behind them (inherited): `Native` (the default) lets the compositor blur what is drawn behind the glass, with or without a source; `Brush` paints a blurred copy of `SourceProperty`.</source>
+        <target>此元素內的玻璃表面如何模糊身後的內容（可繼承）：`Native`（預設）讓合成器模糊玻璃身後已繪製的內容，有無來源皆可；`Brush` 繪製 `SourceProperty` 的模糊副本。</target>
       </trans-unit>
       <trans-unit id="GlassBackdrop.Source">
-        <source>The visual seen blurred through the glass surfaces inside this element (inherited). Null: the glass is a tinted translucent surface without blur.</source>
-        <target>透過此元素內的玻璃表面看到的、經過模糊的元素（可繼承）。為 null 時，玻璃是沒有模糊的半透明著色表面。</target>
+        <source>The visual seen blurred through the glass surfaces inside this element in `Brush` mode (inherited). Null: in brush mode the glass is a tinted translucent surface without blur. Ignored in `Native` mode.</source>
+        <target>在 `Brush` 模式下，透過此元素內的玻璃表面看到的、經過模糊的元素（可繼承）。為 null 時，在 Brush 模式下玻璃是沒有模糊的半透明著色表面。在 `Native` 模式下忽略。</target>
       </trans-unit>
       <trans-unit id="GlassCard">
         <source>A card of frosted glass: the content sits on a blurred, tinted copy of what lies behind the card (see `GlassBackdrop`), framed by a 1px edge light that is bright along the top left and fades to a faint shade at the bottom right. A soft sheen follows the pointer across the card and brightens the edge near it; with `MaxTilt` the card also leans toward the pointer in perspective. `Tilt` drives the same light (and lean) from another source, such as a device's orientation, while the pointer is elsewhere.</source>
@@ -16761,8 +16769,8 @@
         <target>刻度的文字("Mar")。</target>
       </trans-unit>
       <trans-unit id="HoverCard">
-        <source>A read-only preview of a person or link that opens after a short hover or keyboard focus: mentions, avatars, author names, link previews — where a click must stay free for navigation. It waits 500ms; moving to another trigger while a card is open (or within 300ms of one closing) opens the next after 80ms with a fade only. The pointer can travel into the card during a 140ms grace and it stays open while the pointer is over it. Tab focus opens at once, Enter skips the wait, Escape closes (and it stays closed while the pointer rests on the trigger); on touch a tap toggles it. One card is open at a time. The card grows from the trigger edge: scale 0.96 and 4px toward the trigger on the smooth spring, with its own fade; leaving mid-exit and coming back turns it around. Focus never enters the card, so keep its content read-only.</source>
-        <target>在短暫懸停或鍵盤焦點之後開啟的人員或連結唯讀預覽：提及、頭像、作者名稱、連結預覽，也就是必須保留點擊以供導覽的情境。它等待 500ms；卡片開啟時（或關閉後 300ms 內）移到另一個觸發器，會在 80ms 後僅以淡入淡出開啟下一張。指標可在 140ms 的寬限期內移入卡片，只要指標停留在卡片上，卡片就保持開啟。Tab 焦點立即開啟，Enter 跳過等待，Escape 關閉（指標停留在觸發器上時保持關閉）；觸控時點按會切換。同一時間只開啟一張卡片。卡片從觸發器邊緣延展：以平滑彈簧縮放至 0.96，並朝觸發器方向移動 4px，同時帶有自身的淡入淡出；在退場途中離開再返回時會反向。焦點不會進入卡片，因此其內容應保持唯讀。</target>
+        <source>A read-only preview of a person or link that opens after a short hover or keyboard focus: mentions, avatars, author names, link previews — where a click must stay free for navigation. It waits 500ms of settled hovering (the wait starts once the pointer moves inside the trigger, so a trigger appearing under a resting pointer stays closed, and travelling through re-arms it); moving to another trigger while a card is open (or within 300ms of one closing) opens the next after 80ms with a fade only. The pointer can travel into the card during a 140ms grace and it stays open while the pointer is over it. Tab focus opens at once, Enter skips the wait, Escape closes (and it stays closed while the pointer rests on the trigger); on touch a tap toggles it. One card is open at a time. The card grows from the trigger edge: scale 0.96 and 4px toward the trigger on the smooth spring, with its own fade; leaving mid-exit and coming back turns it around. Focus never enters the card, so keep its content read-only.</source>
+        <target>在短暫懸停或鍵盤焦點之後開啟的人員或連結唯讀預覽：提及、頭像、作者名稱、連結預覽，也就是必須保留點擊以供導覽的情境。它等待 500ms 的穩定懸停（指標在觸發器內移動後才開始計時，因此出現在靜止指標下方的觸發器保持關閉，指標穿過時會重新計時）；卡片開啟時（或關閉後 300ms 內）移到另一個觸發器，會在 80ms 後僅以淡入淡出開啟下一張。指標可在 140ms 的寬限期內移入卡片，只要指標停留在卡片上，卡片就保持開啟。Tab 焦點立即開啟，Enter 跳過等待，Escape 關閉（指標停留在觸發器上時保持關閉）；觸控時點按會切換。同一時間只開啟一張卡片。卡片從觸發器邊緣延展：以平滑彈簧縮放至 0.96，並朝觸發器方向移動 4px，同時帶有自身的淡入淡出；在退場途中離開再返回時會反向。焦點不會進入卡片，因此其內容應保持唯讀。</target>
       </trans-unit>
       <trans-unit id="HoverCard.Alignment">
         <source>Alignment along the trigger edge (default Start).</source>
@@ -25599,6 +25607,14 @@
       <trans-unit id="NumberField.MinimumFractionDigits">
         <source>Fewest fraction digits shown (default: the precision of `Step` and `Minimum`).</source>
         <target>顯示的最少小數位數（預設：由 `Step` 與 `Minimum` 的精度決定）。</target>
+      </trans-unit>
+      <trans-unit id="NumberField.NullableValue">
+        <source>Nullable value (two-way) for binding optional numeric properties (`decimal?`, `int?`, `long?`). When set to `null`, the field enters its empty state and displays `Placeholder`.</source>
+        <target>可空值（雙向），用於繫結選用的數值屬性（`decimal?`、`int?`、`long?`）。設為 `null` 時，欄位進入空白狀態並顯示 `Placeholder`。</target>
+      </trans-unit>
+      <trans-unit id="NumberField.NullableValueChanged">
+        <source>Raised after every real change of `NullableValue` (never during template application).</source>
+        <target>在 `NullableValue` 每次真正變化後觸發（套用範本期間從不觸發）。</target>
       </trans-unit>
       <trans-unit id="NumberField.PrefixFormatter">
         <source>Computes the prefix from the value (Arc's function prefix); wins over `Prefix`.</source>

@@ -205,7 +205,7 @@ not survive. Use the `DocumentReady` event rather than a timer when the host res
 
 ### Code highlighting
 
-`MarkdownHighlightPlugin` highlights fenced code with the TextMate grammars that `CodeBlock` also uses, and paints each
+`MarkdownHighlightPlugin` highlights fenced code with the Monarch grammars that `CodeBlock` also uses, and paints each
 role in Arc's syntax palette for light or dark mode. Comments are italic. A language without a grammar stays plain text,
 so an unknown tag never fails the document. The plugin is part of the default services. Pass language names to its
 constructor to load those grammars in the background before the first block asks for them. The grammars come from

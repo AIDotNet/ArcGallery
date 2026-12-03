@@ -38,8 +38,8 @@ and know which file it belongs to, without giving them an editor.
 ## Usage
 
 `CodeBlock` is in `TKCode.Arc`. The colors come from the `TKCode.Arc.Highlighting` package: add it and register it
-in `UseArc`, or the code shows as plain text. In a trimmed app, `ArcHighlightLanguages` keeps only the grammars you
-list (for example `<ArcHighlightLanguages>csharp;json;xml</ArcHighlightLanguages>` in the project file):
+in `UseArc`, or the code shows as plain text. It is pure .NET (the code editor's tokenizers, no native libraries), so
+it works the same in trimmed, NativeAOT and browser apps:
 
 ```csharp
 AppBuilder.Configure<App>()
@@ -57,8 +57,8 @@ AppBuilder.Configure<App>()
 
 `CodeBlock` derives from Avalonia's `TemplatedControl`, so it takes the usual layout, styling and automation
 behavior of a control. It is not a `TextBox`: `Code` is the only text it accepts, the text is read-only, and the frame
-has a header and an optional expand row around the code area. Highlighting uses the TextMate grammars of the StreamMark
-engine (through `TKCode.Arc.Highlighting`), painted with Arc's syntax role colors.
+has a header and an optional expand row around the code area. Highlighting uses the Monarch tokenizers of Arc's code
+editor (through `TKCode.Arc.Highlighting`), painted with Arc's syntax role colors.
 
 ### Anatomy
 
@@ -121,7 +121,7 @@ plain.
 <arc:CodeBlock FileName="notes.txt" Language="text" Code="Plain text." />
 ```
 
-The highlighter maps the TextMate token colors to nine roles: comment, string, number, keyword, type, function,
+The highlighter maps the tokenizer's token types to nine roles: comment, string, number, keyword, type, function,
 property, tag and punctuation. Comments are italic and use the muted text color, punctuation uses the secondary text
 color, and the other roles have their own color per appearance. The role colors do not follow the accent, so a
 product can change its accent without changing how code reads. The mapping is an approximation of the grammar's

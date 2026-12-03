@@ -7,10 +7,6 @@
         <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
         <!-- Skia's WebAssembly code is linked only with WasmBuildNative (needs the wasm-tools workload). -->
         <WasmBuildNative>true</WasmBuildNative>
-        <!-- .NET 11 links with Emscripten 6, and the Onigwrap package (TextMateSharp's Oniguruma) has WebAssembly archives only up
-             to Emscripten 3.1.56. Its targets take native/onigwrap/<Emscripten version>/st/libonigwrap.a from here instead, built
-             from the same sources by tools/onigwrap/build-wasm.sh (run it again when a .NET update brings another Emscripten). -->
-        <OnigwrapWasmLibraryPath>$(MSBuildThisFileDirectory)native/onigwrap</OnigwrapWasmLibraryPath>
         <!-- Publishing trims the app with ILLink; builds and dotnet run do not. -p:PublishTrimmed=false publishes untrimmed; the
              boot-list pruning below then applies instead. -->
         <PublishTrimmed Condition="'$(PublishTrimmed)' == '' And '$(_IsPublishing)' == 'true'">true</PublishTrimmed>
@@ -94,7 +90,7 @@
     <!-- Assemblies a session may never touch (the Lucide glyphs). They stay out of the boot list
          and are published as wwwroot/_lazy/<Name>.dll; the first time the runtime asks for one, LazyAssemblies fetches it
          (main.js, arc-lazy module), so a visitor who never reaches them never downloads them. An assembly with P/Invokes into
-         the statically linked native libraries (SkiaSharp, HarfBuzzSharp, Onigwrap) must not be listed here: the P/Invoke
+         the statically linked native libraries (SkiaSharp, HarfBuzzSharp) must not be listed here: the P/Invoke
          table is built from the boot list. -->
     <ItemGroup>
         <ArcWasmLazyAssembly Include="TKCode.Arc.Icons.Lucide" />

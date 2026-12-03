@@ -1,7 +1,7 @@
 ---
 title: 代码块
 summary: 只读的代码查看器，带文件名标题、语法着色与复制按钮。
-source-hash: a0bdd4261bc3
+source-hash: 71dd33117c38
 ---
 
 <Demo name="Default" />
@@ -26,7 +26,7 @@ source-hash: a0bdd4261bc3
 
 ## 用法
 
-`CodeBlock` 在 `TKCode.Arc` 中。着色来自 `TKCode.Arc.Highlighting` 包：添加它并在 `UseArc` 中注册，否则代码显示为纯文本。裁剪发布的应用可以用 `ArcHighlightLanguages` 只保留列出的语法（例如在项目文件中写 `<ArcHighlightLanguages>csharp;json;xml</ArcHighlightLanguages>`）：
+`CodeBlock` 在 `TKCode.Arc` 中。着色来自 `TKCode.Arc.Highlighting` 包：添加它并在 `UseArc` 中注册，否则代码显示为纯文本。它是纯 .NET 实现（代码编辑器的分词器，不含原生库），在裁剪、NativeAOT 和浏览器应用中的表现完全一致：
 
 ```csharp
 AppBuilder.Configure<App>()
@@ -42,7 +42,7 @@ AppBuilder.Configure<App>()
 </UserControl>
 ```
 
-`CodeBlock` 派生自 Avalonia 的 `TemplatedControl`，因此拥有控件常见的布局、样式与自动化行为。它不是 `TextBox`：`Code` 是它唯一接受的文本，文本为只读，框体在代码区域之外还有标题与可选的展开行。语法高亮使用 StreamMark 引擎的 TextMate 语法（通过 `TKCode.Arc.Highlighting`），并以 Arc 的语法角色颜色绘制。
+`CodeBlock` 派生自 Avalonia 的 `TemplatedControl`，因此拥有控件常见的布局、样式与自动化行为。它不是 `TextBox`：`Code` 是它唯一接受的文本，文本为只读，框体在代码区域之外还有标题与可选的展开行。语法高亮使用 Arc 代码编辑器的 Monarch 分词器（通过 `TKCode.Arc.Highlighting`），并以 Arc 的语法角色颜色绘制。
 
 ### 结构
 
@@ -86,7 +86,7 @@ block.IsExpanded = false;
 <arc:CodeBlock FileName="notes.txt" Language="text" Code="纯文本。" />
 ```
 
-高亮器将 TextMate 的词法颜色映射到九种角色：注释、字符串、数字、关键字、类型、函数、属性、标签与标点。注释为斜体，使用弱化的文字颜色；标点使用次要文字颜色；其他角色在每种外观下各有自己的颜色。角色颜色不跟随强调色，因此产品更换强调色时，代码的可读性不会改变。该映射只是对语法类别的近似。少数词元（例如 JavaScript 对象字面量的键）可能显示为纯文本，某些语言中的内置类型名也会被着色为类型。
+高亮器将分词器的词元类型映射到九种角色：注释、字符串、数字、关键字、类型、函数、属性、标签与标点。注释为斜体，使用弱化的文字颜色；标点使用次要文字颜色；其他角色在每种外观下各有自己的颜色。角色颜色不跟随强调色，因此产品更换强调色时，代码的可读性不会改变。该映射只是对语法类别的近似。少数词元（例如 JavaScript 对象字面量的键）可能显示为纯文本，某些语言中的内置类型名也会被着色为类型。
 
 ### 复制与行号
 

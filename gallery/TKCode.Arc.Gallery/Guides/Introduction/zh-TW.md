@@ -1,6 +1,6 @@
 ---
 title: 介紹
-source-hash: 96869f1986c1
+source-hash: eb2474019c7b
 ---
 
 # 介紹
@@ -97,7 +97,7 @@ TKCode.Arc 將 [Arc](https://uiarc.dev) 帶到 Avalonia：相同的元件分組�
 |---|---|---|
 | `TKCode.Arc` | 元件（`UseArcControls()`），包括 `CodeBlock`。引入 `TKCode.Arc.Core`。 | NuGet |
 | `TKCode.Arc.Markdown` | 串流式 `Markdown` 控制項、`ChatThread` 與 `ChatComposer`（`UseArcMarkdown()`）。引入 StreamMark。 | NuGet |
-| `TKCode.Arc.Highlighting` | TextMate 語法醒目提示，用於 `CodeBlock`、富文字編輯器與 Markdown（`UseArcHighlighting()`）；未引用時程式碼為純文字。 | NuGet |
+| `TKCode.Arc.Highlighting` | 語法醒目提示（程式碼編輯器的 Monarch 分詞器），用於 `CodeBlock`、富文字編輯器與 Markdown（`UseArcHighlighting()`）；未引用時程式碼為純文字。 | NuGet |
 | `TKCode.Arc.StreamMark` | 獨立的 Avalonia Markdown 渲染器與增量剖析器，自 `1.3.0-preview.3` 起隨 Arc 發行。 | NuGet |
 | `TKCode.Arc.Core` | ArcDesign 設計權杖與調色盤、彈簧動態效果引擎、共用基礎元件、187 個內建 Lucide 字形。引入 `TKCode.Arc.Foundation`。 | NuGet |
 | `TKCode.Arc.Foundation` | 主題、權杖、語言與套件註冊的執行階段（`UseArc(...)`、`ArcTheme`、`ArcLanguage`）及其原始碼產生器。 | NuGet（0.4 起） |
@@ -114,7 +114,7 @@ TKCode.Arc 將 [Arc](https://uiarc.dev) 帶到 Avalonia：相同的元件分組�
 - **.NET**：這些套件以 `net8.0`、`net10.0` 與 `net11.0` 為目標。
 - **Avalonia**：Avalonia `12.2.0` 或更高的 12.x（`[12.2.0, 13.0.0)`）。請在應用程式中的所有 Avalonia 套件使用同一版本。Arc 沒有其他 UI 框架相依項目。
 - **平台**：Windows、macOS 與 Linux 桌面版。圖庫也可透過其 WebAssembly 主機在瀏覽器中執行。
-- **文字與程式碼的渲染**：`TKCode.Arc.Markdown` 透過 StreamMark 渲染文件和聊天訊息，`TKCode.Arc.Highlighting` 提供 TextMate 語法醒目提示。`TKCode.Arc` 主套件不相依於這兩個套件。自 `1.3.0-preview.4` 起，StreamMark 使用自己的增量剖析器，無需 Markdig。
+- **文字與程式碼的渲染**：`TKCode.Arc.Markdown` 透過 StreamMark 渲染文件和聊天訊息，`TKCode.Arc.Highlighting` 提供語法醒目提示。`TKCode.Arc` 主套件不相依於這兩個套件。自 `1.3.0-preview.4` 起，StreamMark 使用自己的增量剖析器，無需 Markdig。
 
 ## 使用本圖庫
 

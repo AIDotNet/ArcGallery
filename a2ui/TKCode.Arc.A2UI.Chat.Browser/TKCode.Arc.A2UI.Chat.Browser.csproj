@@ -16,10 +16,6 @@
         <WasmStripILAfterAOT Condition="'$(RunAOTCompilation)' == 'true' And '$(WasmStripILAfterAOT)' == ''">false</WasmStripILAfterAOT>
         <!-- Browser storage uses JSImport. -->
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-        <!-- TKCode.Arc's code highlighting (TextMate) links Oniguruma statically. The Onigwrap package only has WebAssembly archives for
-             older Emscripten versions; use the gallery's build of it (gallery/TKCode.Arc.Gallery.Browser/native/onigwrap, made by
-             tools/onigwrap/build-wasm.sh), as the gallery's WebAssembly host does. -->
-        <OnigwrapWasmLibraryPath>$(MSBuildThisFileDirectory)../../gallery/TKCode.Arc.Gallery.Browser/native/onigwrap</OnigwrapWasmLibraryPath>
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="Avalonia.Browser" />

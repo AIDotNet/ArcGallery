@@ -1,7 +1,7 @@
 ---
 title: 程式碼區塊
 summary: 唯讀的程式碼檢視器，帶檔名標題、語法著色與複製按鈕。
-source-hash: a0bdd4261bc3
+source-hash: 71dd33117c38
 ---
 
 <Demo name="Default" />
@@ -26,7 +26,7 @@ source-hash: a0bdd4261bc3
 
 ## 用法
 
-`CodeBlock` 在 `TKCode.Arc` 中。上色來自 `TKCode.Arc.Highlighting` 套件：加入它並在 `UseArc` 中註冊，否則程式碼顯示為純文字。經過裁剪發佈的應用程式可以用 `ArcHighlightLanguages` 只保留列出的語法（例如在專案檔中寫 `<ArcHighlightLanguages>csharp;json;xml</ArcHighlightLanguages>`）：
+`CodeBlock` 在 `TKCode.Arc` 中。上色來自 `TKCode.Arc.Highlighting` 套件：加入它並在 `UseArc` 中註冊，否則程式碼顯示為純文字。它是純 .NET 實作（程式碼編輯器的分詞器，不含原生程式庫），在裁剪、NativeAOT 與瀏覽器應用程式中的表現完全一致：
 
 ```csharp
 AppBuilder.Configure<App>()
@@ -42,7 +42,7 @@ AppBuilder.Configure<App>()
 </UserControl>
 ```
 
-`CodeBlock` 衍生自 Avalonia 的 `TemplatedControl`，因此擁有控制項常見的版面配置、樣式與自動化行為。它不是 `TextBox`：`Code` 是它唯一接受的文字，文字為唯讀，框體在程式碼區域之外還有標題列與可選的展開列。語法醒目提示使用 StreamMark 引擎的 TextMate 語法（透過 `TKCode.Arc.Highlighting`），並以 Arc 的語法角色顏色繪製。
+`CodeBlock` 衍生自 Avalonia 的 `TemplatedControl`，因此擁有控制項常見的版面配置、樣式與自動化行為。它不是 `TextBox`：`Code` 是它唯一接受的文字，文字為唯讀，框體在程式碼區域之外還有標題列與可選的展開列。語法醒目提示使用 Arc 程式碼編輯器的 Monarch 分詞器（透過 `TKCode.Arc.Highlighting`），並以 Arc 的語法角色顏色繪製。
 
 ### 結構
 
@@ -86,7 +86,7 @@ block.IsExpanded = false;
 <arc:CodeBlock FileName="notes.txt" Language="text" Code="純文字。" />
 ```
 
-醒目提示器將 TextMate 的詞法顏色對應到九種角色：註解、字串、數字、關鍵字、型別、函式、屬性、標籤與標點。註解為斜體，使用弱化的文字顏色；標點使用次要文字顏色；其他角色在每種外觀下各有自己的顏色。角色顏色不跟隨強調色，因此產品更換強調色時，程式碼的可讀性不會改變。此對應只是對語法類別的近似。少數詞元（例如 JavaScript 物件常值的鍵）可能顯示為純文字，某些語言中的內建型別名稱也會被著色為型別。
+醒目提示器將分詞器的詞元類型對應到九種角色：註解、字串、數字、關鍵字、型別、函式、屬性、標籤與標點。註解為斜體，使用弱化的文字顏色；標點使用次要文字顏色；其他角色在每種外觀下各有自己的顏色。角色顏色不跟隨強調色，因此產品更換強調色時，程式碼的可讀性不會改變。此對應只是對語法類別的近似。少數詞元（例如 JavaScript 物件常值的鍵）可能顯示為純文字，某些語言中的內建型別名稱也會被著色為型別。
 
 ### 複製與行號
 

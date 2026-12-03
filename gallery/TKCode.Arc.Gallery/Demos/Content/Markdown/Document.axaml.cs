@@ -12,7 +12,7 @@ public partial class MarkdownDocumentDemo : UserControl
             # Release notes
 
             Arc's `Markdown` control uses *StreamMark*. Its incremental parser reuses completed sections as text arrives.
-            TextMate highlights fenced code in Arc's syntax palette, just like a [CodeBlock](https://uiarc.dev/components/code-block).
+            Fenced code is highlighted in Arc's syntax palette, just like a [CodeBlock](https://uiarc.dev/components/code-block).
 
             ## What changed
 

@@ -2,7 +2,7 @@
 
 This repository is the gallery of [TKCode.Arc](https://github.com/AIDotNet/TKCode.Arc), which ports the design and behavior of the free
 components of Arc. The notices below are TKCode.Arc's (a copy of its `THIRD-PARTY-NOTICES.md`); the gallery itself ships the Noto Sans SC
-subset, the Onigwrap build for WebAssembly, StreamMark and its dependencies, the Lucide icons and the Natural Earth and emoji data its
+subset, StreamMark and its dependencies, the Lucide icons and the Natural Earth and emoji data its
 demos use. Paths such as `src/` and `build/` refer to TKCode.Arc; `gallery/` and `tools/` to this repository.
 
 ## Arc (uiarc.dev) — free components and blocks
@@ -99,7 +99,8 @@ the public domain. Made with Natural Earth. Free vector and raster map data at h
 ## StreamMark — Markdown rendering and code highlighting
 
 The gallery builds StreamMark from the TKCode.Arc checkout. `TKCode.Arc.StreamMark` renders `Markdown` and the
-message bodies in `ChatThread`; `TKCode.Arc.StreamMark.TextMate` supplies the tokenizer used by `TKCode.Arc.Highlighting`.
+message bodies in `ChatThread`. The gallery does not use `TKCode.Arc.StreamMark.TextMate`: `TKCode.Arc.Highlighting`
+tokenizes with the code editor's Monarch tokenizers.
 StreamMark contains a C# port of remend from vercel/streamdown (Apache License 2.0, Copyright 2023 Vercel, Inc.);
 see TKCode.Arc's third-party notices.
 
@@ -158,16 +159,14 @@ SOFTWARE.
 TextMateSharp.Grammars embeds TextMate grammars, language configurations and color themes, most of them taken
 from Visual Studio Code (MIT License, Copyright (c) Microsoft Corporation) and the grammar repositories it
 bundles (MIT, TextMate bundle license, Apache-2.0, BSD and GitHub licenses). The `cgmanifest.json` files embedded
-in the package record the source and license of each grammar. TKCode.Arc tokenizes with VS Code's Light+ theme
-and paints the result in its own palette.
+in the package record the source and license of each grammar. `TKCode.Arc.StreamMark.TextMate` tokenizes
+with the themes a host passes it.
 
 ### Onigwrap and Oniguruma
 
 TextMateSharp runs its regular expressions on the native Oniguruma library through Onigwrap (native libraries per
 runtime identifier). Onigwrap: MIT License, Copyright (c) 2024 Aikawa Yataro, derived from fluentCODE/onigwrap
-(MIT License, Copyright (c) 2015 Fluent Solutions). The Gallery's WebAssembly host links
-`gallery/TKCode.Arc.Gallery.Browser/native/onigwrap/<version>/st/libonigwrap.a`, compiled from Onigwrap 1.0.11 and
-Oniguruma 6.9.10 by `tools/onigwrap/build-wasm.sh` (the package has no build for the Emscripten of .NET 11). Oniguruma:
+(MIT License, Copyright (c) 2015 Fluent Solutions). Oniguruma:
 
 ```
 Copyright (c) 2002-2021  K.Kosako  <kkosako0@gmail.com>
