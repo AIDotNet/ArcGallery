@@ -58,7 +58,7 @@ public sealed class ShotTests
 
         var frame = window.CaptureRenderedFrame();
 #pragma warning disable CS0618
-        frame?.Save(Path.Combine(folder, name + ".png"));
+        frame?.Save(Path.Combine(folder, name + ".png"), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
 #pragma warning restore CS0618
         window.Close();
     }
@@ -117,7 +117,7 @@ public sealed class ShotTests
 
         var frame = window.CaptureRenderedFrame();
 #pragma warning disable CS0618 // Avalonia's own Save(path) overload; the encoder options do not matter for a review picture.
-        frame?.Save(Path.Combine(folder, name + ".png"));
+        frame?.Save(Path.Combine(folder, name + ".png"), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
 #pragma warning restore CS0618
         window.Close();
     }

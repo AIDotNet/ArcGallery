@@ -124,7 +124,7 @@ as small, fast-starting single files.
 ## Requirements and platforms
 
 - **.NET**: the packages target `net8.0`, `net10.0` and `net11.0`.
-- **Avalonia**: Avalonia `12.2.0` or later 12.x (`[12.2.0, 13.0.0)`). Use one Avalonia version across your application. Arc has no
+- **Avalonia**: Avalonia `12.2.1` or later 12.x (`[12.2.1, 13.0.0)`). Use one Avalonia version across your application. Arc has no
   other UI framework dependency.
 - **Platforms**: desktop on Windows, macOS and Linux. The gallery also runs in the browser through its WebAssembly
   host.
