@@ -1,210 +1,261 @@
+using System.Diagnostics;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Avalonia.Threading;
-using TKCode.Arc.Graphics3D;
-using TKCode.Arc.Graphics3D.Rhi;
 using TKCode.Arc.Gallery.Localization;
 using TKCode.Arc.Gallery.Shell;
+using TKCode.Arc.Graphics3D;
+using TKCode.Arc.Graphics3D.Rhi;
 using TKCode.Arc.Motion;
 
 namespace TKCode.Arc.Gallery.Contributors;
 
-/// <summary>3D layout modes of the metallic contributor card deck.</summary>
+/// <summary>3D layout modes for the interactive contributors deck (aligned with <c>octoterm.si</c>).</summary>
 public enum DeckLayoutMode
 {
-    /// <summary>Tight fanned metallic card-holder (default).</summary>
+    /// <summary>Rolodex card-holder stack viewed from 3/4 oblique perspective (default).</summary>
     Wheel,
 
-    /// <summary>Layered flip-through stack.</summary>
+    /// <summary>Opposing flat stacks that flip 180° in a parabolic arch ("book / 翻阅").</summary>
     Stack,
 
-    /// <summary>Wide symmetric arc fan.</summary>
+    /// <summary>Velvet-table horizontal ribbon spread with focused card lifting toward the camera ("spread / 铺开").</summary>
     Fan,
 
-    /// <summary>Orbiting 3D spiral galaxy.</summary>
+    /// <summary>Golden-angle Fibonacci spiral galaxy ("sky / 星河").</summary>
     Constellation,
 }
 
 /// <summary>
-/// Interactive 3D PBR metallic contributor card stage powered by <see cref="Viewport3D"/> (<see cref="TKCode.Arc.Graphics3D"/>).
-/// Supports both the full multi-card deck (<see cref="DeckLayoutMode"/>, aerodynamic 240Hz dealing physics, shockwave rings,
-/// additive particle burst, BVH raycast picking) and single-card hero inspection (free 360° orbit, lifted 180° flip, deal replay).
-/// Falls back seamlessly to a crisp 2D metallic card view when OpenGL/WebGL is unavailable (e.g. headless tests).
+/// Full 3D PBR metallic card deck and single-card hero stage powered by <see cref="Viewport3D"/> and
+/// <see cref="TKCode.Arc.Graphics3D"/>. Features exact <c>octoterm.si</c> 4-mode choreography, 3-state interaction
+/// (browse → hold → 240Hz aerodynamic deal with chasing camera, shockwave rings, sweeping light, air motes and 360° orbit),
+/// idle-zero on-demand rendering, adaptive Retina WASM scaling, and lazy two-tier texture streaming.
 /// </summary>
-public sealed class ContributorsDeckStage : Panel, IDisposable
+public sealed class ContributorsDeckStage : Grid
 {
-    private const int MaxDeckSlots = 15;
-    private const int ParticleCount = 640;
-    private const float FixedStep = 1f / 240f;
+    private const float CardWidth = 1.0f;
+    private const float CardHeight = 0.631f;
+    private const float CardThickness = 0.010f;
+    private const float FixedDt = 1f / 240f;
+
+    // 240Hz aerodynamic deal physics constants (matching octoterm.si deck-engine.ts)
+    private const float DealGain = 5.0f;
+    private const float DealFast = 46f;
+    private const float DealGrav = 1.5f;
+    private const float DealK1 = 0.11f;
+    private const float DealK2 = 0.025f;
+    private const float DealCurl = 0.02f;
+    private const float DealMinUp = 3.2f;
+    private const float DealGrip = 0.7f;
+    private const float DealGripK = 1.4f;
+    private const float DealStop = 0.06f;
+    private const float DealW0 = 12f;
+    private const float DealW1 = 16f;
+    private const float DealKs = 0.7f;
+    private const float DealLag = 0.1f;
+    private const float DealLagD = 0.5f;
+    private const float DealRound = 0.9f;
+    private const float DealSide = 0.3f;
+    private const float DealLean = 0.1f;
+    private const float DealTurn = 0.28f;
+    private const float DealSwing = 0.5f;
+    private const float DealLow = 0.12f;
+    private const float DealTip = 0.07f;
+    private const float DealSw = 0.9f;
+    private const float DealWait = 0.3f;
+    private const float DealOrbit = 4.6f;
+    private const float DealHold = 1.2f;
+
+    private static readonly Vector3 Up = Vector3.UnitY;
+    private static readonly Vector3 AxisX = Vector3.UnitX;
+    private static readonly Vector3 AxisZ = Vector3.UnitZ;
+
+    // Shared static procedural studio softbox environment (built once across all navigations).
+    private static readonly Lazy<CubeTexture> s_sharedStudioEnv = new(() => StudioEnvironment.Create(GalleryHost.IsWeb ? 32 : 64));
 
     private readonly bool _singleCardMode;
+    private readonly int _maxDeckSlots;
+    private readonly int _moteCount;
     private readonly Viewport3D _viewport;
-    private readonly Border _fallbackHost;
     private readonly Image _fallbackImage;
+    private readonly Border _fallbackHost;
     private readonly Scene _scene;
+    private readonly Fog? _fog;
     private readonly PerspectiveCamera _camera;
-    private readonly Raycaster _raycaster = new() { FirstHitOnly = true };
+    private readonly Object3D _deckGroup = new() { Name = "deckGroup" };
     private readonly RoundedCardGeometry _cardGeometry;
-    private readonly CubeTexture _studioEnv;
-    private readonly PointLight _accentLight;
-    private readonly DirectionalLight _keyLight;
     private readonly List<CardSlot> _slots = [];
-    private readonly Group _deckGroup = new();
+    private readonly Raycaster _raycaster = new() { FirstHitOnly = true };
 
-    // Shockwave rings + particle field
+    private readonly PointLight _sweepLight;
     private readonly Mesh _ringA;
     private readonly Mesh _ringB;
     private readonly BasicMaterial _ringMatA;
     private readonly BasicMaterial _ringMatB;
-    private readonly BufferGeometry _particleGeo;
-    private readonly VertexAttribute _particlePosAttr;
-    private readonly VertexAttribute _particleColorAttr;
-    private readonly float[] _particlePos;
-    private readonly float[] _particleCol;
-    private readonly ParticleState[] _particles;
-    private readonly PointsMaterial _particleMat;
+    private readonly BufferGeometry _moteGeo;
+    private readonly VertexAttribute _motePosAttr;
+    private readonly float[] _motePos;
+    private readonly PointsMaterial _moteMat;
+    private readonly TKCode.Arc.Graphics3D.Points _motes;
 
     private IReadOnlyList<ContributorCard> _cards = [];
     private string _languageTag = "en-US";
     private DeckLayoutMode _mode = DeckLayoutMode.Wheel;
     private int _activeIndex;
-    private float _scrollPos;
-    private float _scrollVel;
-    private bool _isDealt;
-    private bool _isFlipped;
-    private float _flipAngle;
-    private float _flipTarget;
-    private float _dealTime;
-    private bool _dealImpactFired;
-    private float _shakeIntensity;
-    private float _ringProgress = 2f;
+    private int _heldIndex = -1;
+    private bool _heldFlipped;
+    private float _focal;
+    private float _focalTarget;
     private float _clock;
-    private float _physicsRemainder;
-    private float _orbitYaw;
-    private float _orbitPitch;
-    private float _orbitYawVel;
-    private float _orbitPitchVel;
-    private Vector2 _pointerNorm;
+    private float _handTiltX;
+    private float _handTiltY;
+    private float _handSpinOffset;
+    private float _singleFlipAngle;
+
+    // Smooth camera state
+    private Vector3 _camPos = new(1.22f, 0.72f, 2.48f);
+    private Vector3 _camAt = new(0.05f, 0.18f, 0f);
+    private float _camFov = 34f;
+
+    // Post-deal smooth return camera state
+    private bool _backReturnActive;
+    private float _backReturnT0;
+    private Vector3 _backReturnPos;
+    private Vector3 _backReturnAt;
+    private float _backReturnFov = 36f;
+
+    // 240Hz pre-integrated deal trajectory state
+    private readonly DealState _deal = new();
+
+    // Pointer / drag / flick tracking
     private bool _isDragging;
     private bool _dragMoved;
     private Point _dragStart;
     private Point _dragLast;
-    private int _hoveredSlot = -1;
-    private float _constellationAngle;
-    private bool _disposed;
+    private long _lastMoveTicks;
+    private float _velX;
+    private float _velY;
+
+    // Adaptive WASM Retina settle tracking
+    private bool _webInteractiveScale;
+    private bool _needsSettleHiResFrame;
+    private int _lastFocusedRounded = -1;
     private RenderTargetBitmap? _fallbackBitmap;
 
     public ContributorsDeckStage(bool singleCardMode = false)
     {
         _singleCardMode = singleCardMode;
+        _maxDeckSlots = GalleryHost.IsWeb ? 14 : 24;
+        _moteCount = GalleryHost.IsWeb ? 360 : 900;
         ClipToBounds = true;
         Focusable = true;
-        Background = new SolidColorBrush(Color.Parse("#07080c"));
+        Background = singleCardMode ? Brushes.Transparent : new SolidColorBrush(Color.Parse("#09090b"));
 
-        _cardGeometry = new RoundedCardGeometry(width: 3.4f, height: 2.14f, thickness: 0.052f, cornerRadius: 0.16f, cornerSegments: 10, bevelSize: 0.02f, bevelSegments: 3);
-        _studioEnv = StudioEnvironment.Create(64);
+        _cardGeometry = new RoundedCardGeometry(
+            width: CardWidth,
+            height: CardHeight,
+            thickness: CardThickness,
+            cornerRadius: 0.038f,
+            cornerSegments: GalleryHost.IsWeb ? 6 : 10,
+            bevelSize: 0.0024f,
+            bevelSegments: GalleryHost.IsWeb ? 1 : 2);
 
         _scene = new Scene
         {
-            Background = ColorF.FromHex(0x07080c),
-            Environment = _studioEnv,
-            EnvironmentIntensity = 1.65f,
+            Background = singleCardMode ? null : ColorF.FromHex(0x09090b),
+            Environment = s_sharedStudioEnv.Value,
+            EnvironmentIntensity = 1.0f,
         };
+        if (!singleCardMode)
+        {
+            _fog = new Fog(ColorF.FromHex(0x09090b), 2.4f, 5.5f);
+            _scene.Fog = _fog;
+        }
 
-        _keyLight = new DirectionalLight(ColorF.FromHex(0xfff1dc), 2.5f) { Position = new Vector3(2.8f, 4.2f, 5.2f) };
-        var rimLight = new DirectionalLight(ColorF.FromHex(0x9bc4ff), 1.45f) { Position = new Vector3(-4.2f, 2.0f, -3.0f) };
-        var warmBack = new DirectionalLight(ColorF.FromHex(0xffc985), 1.15f) { Position = new Vector3(3.0f, -1.6f, -3.6f) };
-        _accentLight = new PointLight(ColorF.FromHex(0xf3c677), 1.9f, distance: 16f, decay: 1.5f) { Position = new Vector3(1.6f, 1.8f, 4.4f) };
+        // Exact octoterm.si 3-point studio lighting + sweeping specular deal key light
+        var hemi = new HemisphereLight(ColorF.FromHex(0xfff5e8), ColorF.FromHex(0x1b1b24), 1.15f);
+        var keyLight = new DirectionalLight(ColorF.FromHex(0xfff2e4), 2.6f) { Position = new Vector3(2.4f, 3.8f, 3.2f) };
+        var fillLight = new DirectionalLight(ColorF.FromHex(0xcfd8ff), 0.85f) { Position = new Vector3(-2.8f, 1.4f, 2.4f) };
+        var rimLight = new DirectionalLight(ColorF.FromHex(0xff9b4a), 1.25f) { Position = new Vector3(-2.6f, 1.8f, -2.4f) };
+        _sweepLight = new PointLight(ColorF.FromHex(0xffd2a6), 0f, distance: 6f, decay: 1.5f);
 
-        _scene.Add(
-            _deckGroup,
-            _keyLight,
-            rimLight,
-            warmBack,
-            _accentLight,
-            new AmbientLight(ColorF.FromHex(0xd8deeb), 0.35f),
-            new HemisphereLight(ColorF.FromHex(0xd6e2ff), ColorF.FromHex(0x1f1914), 0.55f));
+        _scene.Add(_deckGroup, hemi, keyLight, fillLight, rimLight, _sweepLight);
 
-        // Dual additive shockwave rings for aerodynamic deal impact
-        var ringGeo = new TorusGeometry(radius: 1.0f, tube: 0.022f, radialSegments: 10, tubularSegments: 64);
+        // Dual additive shockwave rings emitted behind the locked card on deal stop
+        var ringGeo = new TorusGeometry(radius: 0.98f, tube: 0.018f, radialSegments: 8, tubularSegments: 64);
         _ringMatA = new BasicMaterial
         {
-            Color = ColorF.FromHex(0xf6cf88),
+            Color = ColorF.FromHex(0xff8c3a),
             Transparent = true,
             Opacity = 0f,
             Blending = BlendMode.Additive,
             DepthWrite = false,
             ToneMapped = false,
+            Fog = false,
         };
         _ringMatB = new BasicMaterial
         {
-            Color = ColorF.FromHex(0x92c5ff),
+            Color = ColorF.White,
             Transparent = true,
             Opacity = 0f,
             Blending = BlendMode.Additive,
             DepthWrite = false,
             ToneMapped = false,
+            Fog = false,
         };
         _ringA = new Mesh(ringGeo, _ringMatA) { Visible = false };
         _ringB = new Mesh(ringGeo, _ringMatB) { Visible = false };
         _scene.Add(_ringA, _ringB);
 
-        // Ambient starfield + aerodynamic dealing particle burst
-        _particlePos = new float[ParticleCount * 3];
-        _particleCol = new float[ParticleCount * 3];
-        _particles = new ParticleState[ParticleCount];
-        InitParticles();
-        _particlePosAttr = VertexAttribute.Float(_particlePos, 3);
-        _particlePosAttr.Dynamic = true;
-        _particleColorAttr = VertexAttribute.Float(_particleCol, 3);
-        _particleColorAttr.Dynamic = true;
-        _particleGeo = new BufferGeometry { Name = "deckParticles" };
-        _particleGeo.SetAttribute(BufferGeometry.Position, _particlePosAttr);
-        _particleGeo.SetAttribute(BufferGeometry.Color, _particleColorAttr);
-        _particleMat = new PointsMaterial
+        // Floating air motes — strictly hidden when browsing; revealed ONLY during aerodynamic deal & 360° orbit
+        _motePos = new float[_moteCount * 3];
+        _motePosAttr = VertexAttribute.Float(_motePos, 3);
+        _motePosAttr.Dynamic = true;
+        _moteGeo = new BufferGeometry { Name = "dealMotes" };
+        _moteGeo.SetAttribute(BufferGeometry.Position, _motePosAttr);
+        _moteMat = new PointsMaterial
         {
-            Color = ColorF.White,
-            Size = 0.030f,
+            Color = ColorF.FromHex(0xffdfc2),
+            Size = 0.042f,
             SizeAttenuation = true,
             Round = true,
-            VertexColors = true,
             Transparent = true,
-            Opacity = 0.58f,
+            Opacity = 0f,
             Blending = BlendMode.Additive,
             DepthWrite = false,
             ToneMapped = false,
+            Fog = false,
         };
-        var points = new TKCode.Arc.Graphics3D.Points(_particleGeo, _particleMat) { FrustumCulled = false };
-        _scene.Add(points);
+        _motes = new TKCode.Arc.Graphics3D.Points(_moteGeo, _moteMat) { Visible = false, FrustumCulled = false };
+        _scene.Add(_motes);
 
-        _camera = new PerspectiveCamera(38f, 16f / 9f, 0.1f, 80f) { Position = new Vector3(0f, 0.15f, singleCardMode ? 4.55f : 5.75f) };
-        _camera.LookAt(Vector3.Zero);
+        _camera = new PerspectiveCamera(singleCardMode ? 32f : 34f, 16f / 9f, 0.05f, 80f)
+        {
+            Position = singleCardMode ? new Vector3(0f, 0f, 1.56f) : new Vector3(1.22f, 0.72f, 2.48f),
+        };
+        _camera.LookAt(singleCardMode ? Vector3.Zero : new Vector3(0.05f, 0.18f, 0f));
 
         _viewport = new Viewport3D
         {
             Scene = _scene,
             Camera = _camera,
+            StageBrush = singleCardMode ? Brushes.Transparent : new SolidColorBrush(Color.Parse("#09090b")),
             ToneMapping = ToneMapping.AcesFilmic,
-            Exposure = 1.08,
+            Exposure = 1.15,
             Shadows = false,
             Samples = GalleryHost.IsWeb ? 2 : 4,
-            MaxRenderScale = GalleryHost.IsWeb ? 1.25 : 2.0,
+            MaxRenderScale = 2.0, // Full native Retina at rest; drops temporarily during WASM motion
             RenderMode = Viewport3DRenderMode.OnDemand,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch,
         };
-        if (!GalleryHost.IsWeb)
-        {
-            _viewport.PostProcessing.Bloom.Enabled = true;
-            _viewport.PostProcessing.Bloom.Threshold = 0.94f;
-            _viewport.PostProcessing.Bloom.Strength = 0.24f;
-            _viewport.PostProcessing.Bloom.Radius = 0.55f;
-        }
+        RenderOptions.SetBitmapInterpolationMode(_viewport, BitmapInterpolationMode.HighQuality);
 
         _fallbackImage = new Image
         {
@@ -254,7 +305,7 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
                 _languageTag = lang;
                 InvalidateAllSlotTextures();
                 RefreshFallbackBitmap();
-                _viewport.RequestRender();
+                WakeRender();
             }
         });
 
@@ -271,20 +322,30 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
                 return;
             }
 
-            _mode = value;
-            if (_isDealt && !_singleCardMode)
+            if (_deal.Active)
             {
-                ReturnToDeck();
+                EndDeal();
+            }
+
+            _mode = value;
+            if (_heldIndex >= 0 && !_singleCardMode)
+            {
+                _heldIndex = -1;
+                _heldFlipped = false;
+                HoldStateChanged?.Invoke(false);
+                FlipStateChanged?.Invoke(false);
             }
 
             LayoutModeChanged?.Invoke(value);
-            _viewport.RequestRender();
+            WakeRender(interactive: true);
         }
     }
 
-    public bool IsDealt => _isDealt;
+    public bool IsHeld => _singleCardMode || _heldIndex >= 0;
 
-    public bool IsFlipped => _isFlipped;
+    public bool IsDealt => _deal.Active;
+
+    public bool IsFlipped => _heldFlipped;
 
     public int ActiveIndex => _activeIndex;
 
@@ -293,36 +354,40 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
     public Viewport3D Viewport => _viewport;
 
     public event Action<ContributorCard>? ActiveCardChanged;
+    public event Action<bool>? HoldStateChanged;
     public event Action<bool>? DealStateChanged;
     public event Action<bool>? FlipStateChanged;
     public event Action<DeckLayoutMode>? LayoutModeChanged;
 
-    /// <summary>Loads cards into the 3D stage and prepares slot meshes.</summary>
+    /// <summary>Loads cards into the 3D stage and immediately places them into their initial layout pose.</summary>
     public void SetCards(IReadOnlyList<ContributorCard> cards, int initialIndex = 0)
     {
         _cards = cards;
         _activeIndex = cards.Count == 0 ? 0 : Math.Clamp(initialIndex, 0, cards.Count - 1);
-        _scrollPos = _activeIndex;
-        _scrollVel = 0f;
-        _isDealt = _singleCardMode;
-        _isFlipped = false;
-        _flipAngle = 0f;
-        _flipTarget = 0f;
-        _orbitYaw = _singleCardMode ? 0.16f : 0f;
-        _orbitPitch = _singleCardMode ? -0.06f : 0f;
+        _focal = _activeIndex;
+        _focalTarget = _activeIndex;
+        _heldIndex = _singleCardMode && cards.Count > 0 ? _activeIndex : -1;
+        _heldFlipped = false;
+        _singleFlipAngle = 0f;
+        _handTiltX = 0f;
+        _handTiltY = 0f;
+        _handSpinOffset = 0f;
+        _deal.Active = false;
+        _backReturnActive = false;
+        _lastFocusedRounded = -1;
 
         RebuildSlots();
-        UpdateAccentLight();
+        SnapInitialCameraAndSlots();
         RefreshFallbackBitmap();
         if (ActiveCard is { } current)
         {
             ActiveCardChanged?.Invoke(current);
         }
 
-        _viewport.RequestRender();
+        WakeRender();
     }
 
-    /// <summary>Selects a specific contributor card by index.</summary>
+    /// <summary>Focuses a specific contributor card by index.</summary>
     public void SelectIndex(int index)
     {
         if (_cards.Count == 0)
@@ -330,33 +395,29 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
             return;
         }
 
-        var clamped = Math.Clamp(index, 0, _cards.Count - 1);
-        if (clamped == _activeIndex)
+        if (_deal.Active)
         {
-            return;
+            EndDeal();
         }
 
+        var clamped = Math.Clamp(index, 0, _cards.Count - 1);
+        _focalTarget = clamped;
         _activeIndex = clamped;
-        if (_isDealt && !_singleCardMode)
+        if (_heldIndex >= 0 && !_singleCardMode)
         {
-            _isFlipped = false;
-            _flipTarget = 0f;
-            _orbitYaw = 0f;
-            _orbitPitch = 0f;
+            _heldIndex = -1;
+            _heldFlipped = false;
+            HoldStateChanged?.Invoke(false);
+            FlipStateChanged?.Invoke(false);
         }
 
         SyncSlotAssignments();
-        UpdateAccentLight();
         RefreshFallbackBitmap();
-        if (ActiveCard is { } current)
-        {
-            ActiveCardChanged?.Invoke(current);
-        }
-
-        _viewport.RequestRender();
+        ActiveCardChanged?.Invoke(_cards[clamped]);
+        WakeRender(interactive: true);
     }
 
-    /// <summary>Moves selection forward or backward by <paramref name="delta"/> cards.</summary>
+    /// <summary>Steps forward or backward through the deck.</summary>
     public void Step(int delta)
     {
         if (_cards.Count == 0)
@@ -364,80 +425,82 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
             return;
         }
 
-        var next = (_activeIndex + delta) % _cards.Count;
-        if (next < 0)
-        {
-            next += _cards.Count;
-        }
-
-        SelectIndex(next);
+        SelectIndex((_activeIndex + delta + _cards.Count) % _cards.Count);
     }
 
-    /// <summary>Launches the aerodynamic card-dealing animation (<c>发牌</c>).</summary>
-    public void DealOut()
+    /// <summary>Brings the currently focused card smoothly into the held inspection pose in front of the camera.</summary>
+    public void HoldFocused()
+    {
+        if (_cards.Count == 0 || _singleCardMode)
+        {
+            return;
+        }
+
+        if (_deal.Active)
+        {
+            EndDeal();
+        }
+
+        var idx = Math.Clamp((int)MathF.Round(_focalTarget), 0, _cards.Count - 1);
+        _activeIndex = idx;
+        _focalTarget = idx;
+        _heldIndex = idx;
+        _heldFlipped = false;
+        SyncSlotAssignments();
+        HoldStateChanged?.Invoke(true);
+        FlipStateChanged?.Invoke(false);
+        ActiveCardChanged?.Invoke(_cards[idx]);
+        WakeRender(interactive: true);
+    }
+
+    /// <summary>Triggers the full 240Hz aerodynamic deal-out flight, chasing camera, shockwave rings, sweeping light, and 360° orbit.</summary>
+    public void DealOut() => StartDeal(vx: 0.34f, vy: -1.40f);
+
+    /// <summary>Ends an active deal or returns a held card smoothly back into the deck.</summary>
+    public void ReturnToDeck()
+    {
+        if (_deal.Active)
+        {
+            EndDeal();
+        }
+
+        if (!_singleCardMode && _heldIndex >= 0)
+        {
+            _heldIndex = -1;
+            _heldFlipped = false;
+            _handTiltX = 0f;
+            _handTiltY = 0f;
+            _handSpinOffset = 0f;
+            HoldStateChanged?.Invoke(false);
+            FlipStateChanged?.Invoke(false);
+        }
+
+        RefreshFallbackBitmap();
+        WakeRender(interactive: true);
+    }
+
+    /// <summary>Flips the held/hero card 180° to reveal its official highlights, Author's Note, and QR code.</summary>
+    public void ToggleFlip()
     {
         if (_cards.Count == 0)
         {
             return;
         }
 
-        _isDealt = true;
-        _isFlipped = false;
-        _flipTarget = 0f;
-        _flipAngle = 0f;
-        _dealTime = 0f;
-        _dealImpactFired = false;
-        _orbitYaw = 0f;
-        _orbitPitch = 0f;
-        _orbitYawVel = 0f;
-        _orbitPitchVel = 0f;
-        _ringProgress = 2f;
-
-        var activeSlot = FindSlotForCard(_activeIndex);
-        if (activeSlot is not null)
+        if (_deal.Active)
         {
-            activeSlot.DealStartPos = _singleCardMode ? new Vector3(-2.6f, -1.5f, -3.4f) : activeSlot.CurrentPos;
-            activeSlot.DealStartRot = _singleCardMode ? new Vector3(0.45f, -1.2f, 0.35f) : activeSlot.CurrentRot;
+            EndDeal();
         }
 
-        DealStateChanged?.Invoke(true);
-        FlipStateChanged?.Invoke(false);
-        RefreshFallbackBitmap();
-        _viewport.RequestRender();
-    }
-
-    /// <summary>Returns a dealt card back into the deck.</summary>
-    public void ReturnToDeck()
-    {
-        if (_singleCardMode || !_isDealt)
+        if (!_singleCardMode && _heldIndex < 0)
         {
-            return;
+            HoldFocused();
         }
 
-        _isDealt = false;
-        _isFlipped = false;
-        _flipTarget = 0f;
-        _orbitYaw = 0f;
-        _orbitPitch = 0f;
-        DealStateChanged?.Invoke(false);
-        FlipStateChanged?.Invoke(false);
+        _heldFlipped = !_heldFlipped;
+        FlipStateChanged?.Invoke(_heldFlipped);
         RefreshFallbackBitmap();
-        _viewport.RequestRender();
-    }
-
-    /// <summary>Toggles between front and back faces with a lifted 180° 3D flip.</summary>
-    public void ToggleFlip()
-    {
-        if (!_isDealt && !_singleCardMode)
-        {
-            DealOut();
-        }
-
-        _isFlipped = !_isFlipped;
-        _flipTarget = _isFlipped ? MathF.PI : 0f;
-        FlipStateChanged?.Invoke(_isFlipped);
-        RefreshFallbackBitmap();
-        _viewport.RequestRender();
+        WakeRender(interactive: true);
     }
 
     private async void OnAttached(object? sender, VisualTreeAttachmentEventArgs e)
@@ -454,72 +517,145 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         }
         else
         {
-            _viewport.RequestRender();
+            WakeRender();
         }
     }
 
-    // ---- Pointer & Keyboard Interaction ----
+    private void WakeRender(bool interactive = false)
+    {
+        if (GalleryHost.IsWeb)
+        {
+            if (interactive)
+            {
+                SetWebScale(interactive: true);
+            }
+            else if (!_webInteractiveScale)
+            {
+                _viewport.MaxRenderScale = 2.0;
+                _viewport.Samples = 2;
+            }
+        }
+
+        _viewport.RequestRender();
+    }
+
+    private void SetWebScale(bool interactive)
+    {
+        if (!GalleryHost.IsWeb)
+        {
+            return;
+        }
+
+        if (interactive)
+        {
+            _needsSettleHiResFrame = true;
+            if (!_webInteractiveScale)
+            {
+                _webInteractiveScale = true;
+                _viewport.MaxRenderScale = 0.85;
+                _viewport.Samples = 1;
+            }
+        }
+        else if (_webInteractiveScale)
+        {
+            _webInteractiveScale = false;
+            _viewport.MaxRenderScale = 2.0;
+            _viewport.Samples = 2;
+        }
+    }
+
+    // ---- Pointer & Keyboard Interaction (Zero PointerMoved Raycasting!) ----
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
         Focus(NavigationMethod.Pointer);
+
+        if (_deal.Active)
+        {
+            EndDeal();
+            e.Handled = true;
+            return;
+        }
+
         var pt = e.GetPosition(this);
         _isDragging = true;
         _dragMoved = false;
         _dragStart = pt;
         _dragLast = pt;
+        _lastMoveTicks = Stopwatch.GetTimestamp();
+        _velX = 0f;
+        _velY = 0f;
         e.Pointer.Capture(this);
         e.Handled = true;
-        _viewport.RequestRender();
     }
 
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
         var pt = e.GetPosition(this);
-        if (Bounds.Width > 1 && Bounds.Height > 1)
+        var now = Stopwatch.GetTimestamp();
+        var dtMs = MathF.Max(1f, (float)Stopwatch.GetElapsedTime(_lastMoveTicks, now).TotalMilliseconds);
+
+        if (!_isDragging)
         {
-            _pointerNorm = new Vector2(
-                (float)(((pt.X / Bounds.Width) * 2.0) - 1.0),
-                (float)(1.0 - ((pt.Y / Bounds.Height) * 2.0)));
+            // Gentle tilt ONLY when holding a card or in single-card hero mode (NO raycasting on hover!)
+            if ((_heldIndex >= 0 || _singleCardMode) && !_deal.Active && Bounds.Width > 1 && Bounds.Height > 1)
+            {
+                var px = (float)(((pt.X / Bounds.Width) * 2.0) - 1.0);
+                var py = (float)(((pt.Y / Bounds.Height) * 2.0) - 1.0);
+                var nextY = px * (_singleCardMode ? 0.24f : 0.20f);
+                var nextX = py * (_singleCardMode ? 0.16f : 0.14f);
+                if (MathF.Abs(nextY - _handTiltY) > 0.004f || MathF.Abs(nextX - _handTiltX) > 0.004f)
+                {
+                    _handTiltY = nextY;
+                    _handTiltX = nextX;
+                    WakeRender(interactive: true);
+                }
+            }
+
+            return;
         }
 
-        if (_isDragging)
+        var dx = (float)(pt.X - _dragLast.X);
+        var dy = (float)(pt.Y - _dragLast.Y);
+        var totalDx = pt.X - _dragStart.X;
+        var totalDy = pt.Y - _dragStart.Y;
+        if ((totalDx * totalDx) + (totalDy * totalDy) > 36.0)
         {
-            var dx = (float)(pt.X - _dragLast.X);
-            var dy = (float)(pt.Y - _dragLast.Y);
-            _dragLast = pt;
-            if (Math.Abs(pt.X - _dragStart.X) > 6 || Math.Abs(pt.Y - _dragStart.Y) > 6)
-            {
-                _dragMoved = true;
-            }
-
-            if (_isDealt || _singleCardMode)
-            {
-                _orbitYawVel += dx * 0.011f;
-                _orbitPitchVel += dy * 0.008f;
-            }
-            else if (_mode == DeckLayoutMode.Constellation)
-            {
-                _constellationAngle += dx * 0.007f;
-            }
-            else
-            {
-                _scrollVel -= dx * 0.0045f;
-            }
-
-            _viewport.RequestRender();
+            _dragMoved = true;
         }
-        else if (!_isDealt && !_singleCardMode && Bounds.Width > 1 && Bounds.Height > 1)
+
+        _velX = Lerp(_velX, dx / dtMs, 0.45f);
+        _velY = Lerp(_velY, dy / dtMs, 0.45f);
+        _dragLast = pt;
+        _lastMoveTicks = now;
+
+        if (_heldIndex >= 0 || _singleCardMode)
         {
-            var hit = PickCardSlot((float)pt.X, (float)pt.Y);
-            if (hit != _hoveredSlot)
-            {
-                _hoveredSlot = hit;
-                Cursor = hit >= 0 ? new Cursor(StandardCursorType.Hand) : Cursor.Default;
-                _viewport.RequestRender();
-            }
+            _handSpinOffset = Math.Clamp(_handSpinOffset + (dx * 0.007f), -0.85f, 0.85f);
+            _handTiltX = Math.Clamp(_handTiltX + (dy * 0.0045f), -0.45f, 0.45f);
+        }
+        else if (_cards.Count > 1)
+        {
+            var narrow = Bounds.Width > 1 && Bounds.Width < 680;
+            var stride = _mode == DeckLayoutMode.Constellation ? 0.008f : 0.0055f;
+            var move = narrow && _mode == DeckLayoutMode.Stack ? -dy : -dx;
+            _focalTarget = Math.Clamp(_focalTarget + (move * stride), 0f, _cards.Count - 1);
+            SyncActiveFromFocal();
+        }
+
+        WakeRender(interactive: true);
+    }
+
+    protected override void OnPointerExited(PointerEventArgs e)
+    {
+        base.OnPointerExited(e);
+        if (!_isDragging && (_heldIndex >= 0 || _singleCardMode) && (MathF.Abs(_handTiltX) > 0.001f || MathF.Abs(_handTiltY) > 0.001f))
+        {
+            _handTiltX = 0f;
+            _handTiltY = 0f;
+            WakeRender(interactive: true);
         }
     }
 
@@ -534,34 +670,59 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         _isDragging = false;
         e.Pointer.Capture(null);
         var pt = e.GetPosition(this);
+        var totalDy = (float)(pt.Y - _dragStart.Y);
+
+        // Flick upward while holding a card -> launch 240Hz aerodynamic deal!
+        if ((_heldIndex >= 0 || _singleCardMode) && _dragMoved && _velY < -0.42f && totalDy < -32f)
+        {
+            _handSpinOffset = 0f;
+            _handTiltX = 0f;
+            _handTiltY = 0f;
+            StartDeal(_velX, _velY);
+            return;
+        }
 
         if (!_dragMoved)
         {
             HandleTap((float)pt.X, (float)pt.Y);
         }
-
-        _viewport.RequestRender();
+        else
+        {
+            WakeRender(interactive: true);
+        }
     }
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
         base.OnPointerWheelChanged(e);
-        if (_singleCardMode || _cards.Count <= 1)
+        if (_deal.Active || _cards.Count <= 1)
         {
             return;
         }
 
-        if (_isDealt)
+        if (_singleCardMode)
         {
             return;
         }
 
-        var delta = (float)(Math.Abs(e.Delta.Y) >= Math.Abs(e.Delta.X) ? -e.Delta.Y : -e.Delta.X);
-        if (MathF.Abs(delta) > 0.01f)
+        if (_heldIndex >= 0)
         {
-            _scrollVel += delta * 0.42f;
+            if (Math.Abs(e.Delta.Y) > 0.25)
+            {
+                ReturnToDeck();
+                e.Handled = true;
+            }
+
+            return;
+        }
+
+        var raw = Math.Abs(e.Delta.X) > Math.Abs(e.Delta.Y) ? -e.Delta.X : -e.Delta.Y;
+        if (Math.Abs(raw) > 0.01)
+        {
+            _focalTarget = Math.Clamp(_focalTarget + ((float)raw * 0.36f), 0f, _cards.Count - 1);
+            SyncActiveFromFocal();
             e.Handled = true;
-            _viewport.RequestRender();
+            WakeRender(interactive: true);
         }
     }
 
@@ -575,32 +736,36 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
 
         switch (e.Key)
         {
-            case Key.Left or Key.Up when !_singleCardMode:
-                Step(-1);
+            case Key.Up when !_deal.Active:
+                DealOut();
                 e.Handled = true;
                 break;
-            case Key.Right or Key.Down when !_singleCardMode:
-                Step(1);
+            case Key.Space when _deal.Active:
+                EndDeal();
                 e.Handled = true;
                 break;
-            case Key.Space or Key.Enter:
-                if (_isDealt)
+            case Key.Escape:
+                if (_deal.Active)
                 {
-                    ToggleFlip();
+                    EndDeal();
                 }
-                else
+                else if (_heldIndex >= 0 && !_singleCardMode)
                 {
-                    DealOut();
+                    ReturnToDeck();
                 }
 
                 e.Handled = true;
                 break;
-            case Key.F:
-                ToggleFlip();
+            case Key.Right or Key.Down when !_singleCardMode && !_deal.Active:
+                Step(1);
                 e.Handled = true;
                 break;
-            case Key.Escape when _isDealt && !_singleCardMode:
-                ReturnToDeck();
+            case Key.Left when !_singleCardMode && !_deal.Active:
+                Step(-1);
+                e.Handled = true;
+                break;
+            case Key.F when (_heldIndex >= 0 || _singleCardMode) && !_deal.Active:
+                ToggleFlip();
                 e.Handled = true;
                 break;
         }
@@ -615,13 +780,15 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         }
 
         var hitSlot = PickCardSlot(x, y);
-        if (_isDealt)
+        var hitCardIndex = hitSlot >= 0 ? _slots[hitSlot].CardIndex : -1;
+
+        if (_heldIndex >= 0)
         {
-            if (hitSlot >= 0 && _slots[hitSlot].CardIndex == _activeIndex)
+            if (hitCardIndex == _heldIndex)
             {
                 ToggleFlip();
             }
-            else if (hitSlot < 0)
+            else
             {
                 ReturnToDeck();
             }
@@ -629,17 +796,17 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
             return;
         }
 
-        if (hitSlot >= 0)
+        if (hitCardIndex >= 0)
         {
-            var cardIndex = _slots[hitSlot].CardIndex;
-            if (cardIndex == _activeIndex)
-            {
-                DealOut();
-            }
-            else
-            {
-                SelectIndex(cardIndex);
-            }
+            _focalTarget = hitCardIndex;
+            _activeIndex = hitCardIndex;
+            _heldIndex = hitCardIndex;
+            _heldFlipped = false;
+            SyncSlotAssignments();
+            HoldStateChanged?.Invoke(true);
+            FlipStateChanged?.Invoke(false);
+            ActiveCardChanged?.Invoke(_cards[hitCardIndex]);
+            WakeRender(interactive: true);
         }
     }
 
@@ -659,7 +826,23 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         return hit.Object.Tag is int slotIndex ? slotIndex : -1;
     }
 
-    // ---- 3D Physics & Frame Update ----
+    private void SyncActiveFromFocal()
+    {
+        if (_cards.Count == 0)
+        {
+            return;
+        }
+
+        var rounded = Math.Clamp((int)MathF.Round(_focalTarget), 0, _cards.Count - 1);
+        if (rounded != _activeIndex)
+        {
+            _activeIndex = rounded;
+            SyncSlotAssignments();
+            ActiveCardChanged?.Invoke(_cards[rounded]);
+        }
+    }
+
+    // ---- Main On-Demand Frame Loop (Idle = 0 FPS, 0% CPU!) ----
 
     private void OnFrameRendering(object? sender, Viewport3DFrameEventArgs e)
     {
@@ -675,435 +858,768 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         }
 
         _clock += dt;
-
-        // Progressively upload up to 2 high-res card textures per frame so first paint is instant
-        var uploadedMore = UploadPendingTextures(maxPerFrame: 2);
-
-        // Fixed 240Hz aerodynamic sub-stepped simulation
         var reducedMotion = ArcMotion.GetLevel(this) != ArcMotionLevel.Full;
-        _physicsRemainder += dt;
-        var steps = 0;
-        while (_physicsRemainder >= FixedStep && steps < 8)
+        var narrow = Bounds.Width > 1 && Bounds.Width < 680;
+        var animating = false;
+
+        // 1. Progressive texture upload: 1 slot per frame on WASM (active card first at crisp hi-res, others at 0.5x)
+        var uploadedMore = UploadPendingTextures(maxPerFrame: GalleryHost.IsWeb ? 1 : 2);
+        if (uploadedMore)
         {
-            StepPhysics(FixedStep, reducedMotion);
-            _physicsRemainder -= FixedStep;
-            steps++;
+            animating = true;
         }
 
-        // Update card transforms, particles, shockwave rings and dynamic studio lighting
-        var stillMoving = ApplyTransforms(dt, reducedMotion);
-        UpdateParticlesAndRings(dt, reducedMotion);
-        UpdateCameraAndLights(dt, reducedMotion);
-
-        if (uploadedMore || stillMoving || _isDealt || _mode == DeckLayoutMode.Constellation || _ringProgress < 1.3f || _isDragging || !reducedMotion)
+        // 2. Smooth focal index spring
+        var focalPrev = _focal;
+        _focal = Lerp(_focal, _focalTarget, 1f - MathF.Exp(-(reducedMotion ? 26f : 10f) * dt));
+        if (MathF.Abs(_focal - _focalTarget) > 0.0015f)
         {
+            animating = true;
+        }
+        else
+        {
+            _focal = _focalTarget;
+        }
+
+        var roundedF = Math.Clamp((int)MathF.Round(_focal), 0, _cards.Count - 1);
+        if (roundedF != _lastFocusedRounded)
+        {
+            _lastFocusedRounded = roundedF;
+            SyncSlotAssignments();
+            if (MathF.Abs(focalPrev - _focal) > 0.001f && roundedF != _activeIndex)
+            {
+                _activeIndex = roundedF;
+                ActiveCardChanged?.Invoke(_cards[roundedF]);
+            }
+        }
+
+        // 3. Gentle hand spin decay & single-card flip spring
+        if (!_isDragging && MathF.Abs(_handSpinOffset) > 0.001f)
+        {
+            _handSpinOffset *= MathF.Exp(-8f * dt);
+            animating = true;
+        }
+        else if (!_isDragging)
+        {
+            _handSpinOffset = 0f;
+        }
+
+        var targetFlip = _heldFlipped ? MathF.PI : 0f;
+        var flipDiff = targetFlip - _singleFlipAngle;
+        if (MathF.Abs(flipDiff) > 0.002f)
+        {
+            _singleFlipAngle += flipDiff * (1f - MathF.Exp(-(reducedMotion ? 28f : 11f) * dt));
+            animating = true;
+        }
+        else
+        {
+            _singleFlipAngle = targetFlip;
+        }
+
+        // 4. Camera choreography (Deal Chase/Orbit vs BackReturn vs Mode Layout)
+        if (_deal.Active)
+        {
+            var dtDeal = _clock - _deal.T0;
+            if (dtDeal >= _deal.End)
+            {
+                EndDeal();
+                animating = true;
+            }
+            else
+            {
+                UpdateDealCamera(dtDeal);
+                animating = true;
+            }
+        }
+        else if (_backReturnActive)
+        {
+            var u = Math.Clamp((_clock - _backReturnT0) / 0.65f, 0f, 1f);
+            var ease = EaseInOutQuart(u);
+            var targetCamPos = _singleCardMode ? new Vector3(0f, 0f, 1.56f) : _camPos;
+            var targetCamAt = _singleCardMode ? Vector3.Zero : _camAt;
+            var targetCamFov = _singleCardMode ? 32f : _camFov;
+
+            _camera.Position = Vector3.Lerp(_backReturnPos, targetCamPos, ease);
+            _camera.LookAt(Vector3.Lerp(_backReturnAt, targetCamAt, ease));
+            _camera.Fov = Lerp(_backReturnFov, targetCamFov, ease);
+            if (u >= 1f)
+            {
+                _backReturnActive = false;
+            }
+            else
+            {
+                animating = true;
+            }
+        }
+        else if (_singleCardMode)
+        {
+            _camera.Position = new Vector3(0f, 0f, 1.56f);
+            _camera.LookAt(Vector3.Zero);
+            _camera.Fov = 32f;
+        }
+        else
+        {
+            ComputeLayoutCamera(_mode, narrow, out var targetCp, out var targetCa, out var targetFov, out var fogNear, out var fogFar);
+            var kCam = 1f - MathF.Exp(-(reducedMotion ? 24f : 6.5f) * dt);
+            var camDist = Vector3.DistanceSquared(_camPos, targetCp) + Vector3.DistanceSquared(_camAt, targetCa) + MathF.Abs(_camFov - targetFov);
+            if (camDist > 1e-4f)
+            {
+                _camPos = Vector3.Lerp(_camPos, targetCp, kCam);
+                _camAt = Vector3.Lerp(_camAt, targetCa, kCam);
+                _camFov = Lerp(_camFov, targetFov, kCam);
+                animating = true;
+            }
+            else
+            {
+                _camPos = targetCp;
+                _camAt = targetCa;
+                _camFov = targetFov;
+            }
+
+            _camera.Position = _camPos;
+            _camera.LookAt(_camAt);
+            _camera.Fov = _camFov;
+            if (_fog is not null)
+            {
+                _fog.Near = Lerp(_fog.Near, fogNear, kCam);
+                _fog.Far = Lerp(_fog.Far, fogFar, kCam);
+            }
+        }
+
+        // 5. Card poses (span iteration avoids List<T> enumerator & bounds overhead in hot frame loop)
+        var kCard = 1f - MathF.Exp(-(reducedMotion ? 26f : 11f) * dt);
+        var kHeld = 1f - MathF.Exp(-(reducedMotion ? 26f : 13f) * dt);
+        var skyRotation = _mode == DeckLayoutMode.Constellation && !_deal.Active && !_singleCardMode && !reducedMotion;
+
+        foreach (var slot in CollectionsMarshal.AsSpan(_slots))
+        {
+            Vector3 targetPos;
+            Quaternion targetRot;
+            float targetScale;
+
+            if (_deal.Active && slot.CardIndex == _heldIndex)
+            {
+                EvaluateDealCardPose(_clock - _deal.T0, out slot.CurrentPos, out slot.CurrentRot);
+                slot.CurrentScale = _deal.Scale;
+            }
+            else if (_singleCardMode)
+            {
+                var lift = MathF.Sin(_singleFlipAngle) * 0.14f;
+                targetPos = new Vector3(0f, 0f, lift);
+                targetRot = EulerXyz(_handTiltX, _singleFlipAngle + _handTiltY + _handSpinOffset, 0f);
+                targetScale = ComputeSingleCardScale();
+                if (MoveTowardsPose(slot, targetPos, targetRot, targetScale, kHeld))
+                {
+                    animating = true;
+                }
+            }
+            else if (slot.CardIndex == _heldIndex)
+            {
+                ComputeHeldPose(out targetPos, out targetRot, out targetScale);
+                if (MoveTowardsPose(slot, targetPos, targetRot, targetScale, kHeld))
+                {
+                    animating = true;
+                }
+            }
+            else
+            {
+                ComputeDeckPose(slot, narrow, out targetPos, out targetRot, out targetScale);
+                if (MoveTowardsPose(slot, targetPos, targetRot, targetScale, kCard))
+                {
+                    animating = true;
+                }
+            }
+
+            slot.Mesh.Visible = slot.CurrentScale > 0.002f;
+            if (slot.Mesh.Visible)
+            {
+                slot.Mesh.Position = slot.CurrentPos;
+                slot.Mesh.Rotation = slot.CurrentRot;
+                slot.Mesh.Scale = new Vector3(slot.CurrentScale);
+            }
+        }
+
+        // Keep Constellation slowly drifting on Desktop; on WASM keep it calm once settled so CPU stays at 0%
+        if (skyRotation && !GalleryHost.IsWeb)
+        {
+            animating = true;
+        }
+
+        // 6. Adaptive Retina settle in Browser WASM: fast 0.85x while moving -> crisp 2.0x Retina when stopped -> 0 FPS idle!
+        if (animating || _isDragging)
+        {
+            e.RequestNextFrame = true;
+        }
+        else if (GalleryHost.IsWeb && _needsSettleHiResFrame)
+        {
+            _needsSettleHiResFrame = false;
+            SetWebScale(interactive: false);
             e.RequestNextFrame = true;
         }
     }
 
-    private void StepPhysics(float h, bool reducedMotion)
+    private static bool MoveTowardsPose(CardSlot slot, Vector3 targetPos, Quaternion targetRot, float targetScale, float k)
     {
-        if (!_singleCardMode && !_isDealt && _cards.Count > 1)
+        var posSq = Vector3.DistanceSquared(slot.CurrentPos, targetPos);
+        var rotDot = MathF.Abs(Quaternion.Dot(slot.CurrentRot, targetRot));
+        var scaleDiff = MathF.Abs(slot.CurrentScale - targetScale);
+
+        if (posSq > 1e-6f || rotDot < 0.99995f || scaleDiff > 5e-4f)
         {
-            // Scroll spring toward active index when idle, or coast with velocity when flicked
-            if (MathF.Abs(_scrollVel) > 0.002f)
-            {
-                _scrollPos += _scrollVel * h * 60f * 0.14f;
-                _scrollVel *= MathF.Exp(-6.8f * h);
-
-                var max = _cards.Count - 1;
-                if (_scrollPos < 0f)
-                {
-                    _scrollPos = 0f;
-                    _scrollVel = 0f;
-                }
-                else if (_scrollPos > max)
-                {
-                    _scrollPos = max;
-                    _scrollVel = 0f;
-                }
-
-                var nearest = Math.Clamp((int)MathF.Round(_scrollPos), 0, max);
-                if (nearest != _activeIndex)
-                {
-                    _activeIndex = nearest;
-                    SyncSlotAssignments();
-                    UpdateAccentLight();
-                    if (ActiveCard is { } current)
-                    {
-                        ActiveCardChanged?.Invoke(current);
-                    }
-                }
-            }
-            else
-            {
-                var diff = _activeIndex - _scrollPos;
-                _scrollPos += diff * MathF.Min(1f, h * 14f);
-            }
+            slot.CurrentPos = Vector3.Lerp(slot.CurrentPos, targetPos, k);
+            slot.CurrentRot = Quaternion.Slerp(slot.CurrentRot, targetRot, k);
+            slot.CurrentScale = Lerp(slot.CurrentScale, targetScale, k);
+            return true;
         }
 
-        if (_mode == DeckLayoutMode.Constellation && !_isDealt && !_isDragging && !reducedMotion)
-        {
-            _constellationAngle += h * 0.14f;
-        }
-
-        // Hero orbit inertia
-        if (_isDealt || _singleCardMode)
-        {
-            _orbitYaw += _orbitYawVel * h * 60f;
-            _orbitPitch = Math.Clamp(_orbitPitch + (_orbitPitchVel * h * 60f), -0.82f, 0.82f);
-            _orbitYawVel *= MathF.Exp(-7.5f * h);
-            _orbitPitchVel *= MathF.Exp(-8.5f * h);
-        }
-
-        // Lifted 180° flip spring
-        var flipDiff = _flipTarget - _flipAngle;
-        _flipAngle += flipDiff * MathF.Min(1f, h * (reducedMotion ? 26f : 11.5f));
-
-        // Aerodynamic deal timeline
-        if (_isDealt)
-        {
-            _dealTime += h;
-            if (!_dealImpactFired && _dealTime >= (reducedMotion ? 0.08f : 0.44f))
-            {
-                _dealImpactFired = true;
-                if (!reducedMotion)
-                {
-                    _shakeIntensity = 0.065f;
-                    _ringProgress = 0f;
-                    TriggerParticleBurst();
-                }
-            }
-        }
-
-        if (_shakeIntensity > 0.0005f)
-        {
-            _shakeIntensity *= MathF.Exp(-11f * h);
-        }
-        else
-        {
-            _shakeIntensity = 0f;
-        }
+        slot.CurrentPos = targetPos;
+        slot.CurrentRot = targetRot;
+        slot.CurrentScale = targetScale;
+        return false;
     }
 
-    private bool ApplyTransforms(float dt, bool reducedMotion)
+    // ---- Exact 4 Layouts & Cameras (1:1 Port of octoterm.si deck-engine.ts) ----
+
+    private static void ComputeLayoutCamera(
+        DeckLayoutMode mode,
+        bool narrow,
+        out Vector3 pos,
+        out Vector3 lookAt,
+        out float fov,
+        out float fogNear,
+        out float fogFar)
     {
-        var moving = false;
-        var lerpK = 1f - MathF.Exp(-(reducedMotion ? 24f : 10.5f) * dt);
-
-        foreach (var slot in _slots)
+        switch (mode)
         {
-            var isHero = (_isDealt || _singleCardMode) && slot.CardIndex == _activeIndex;
-            Vector3 targetPos;
-            Vector3 targetRot;
-            float targetScale;
-
-            if (isHero)
-            {
-                var dealDuration = reducedMotion ? 0.18f : 0.72f;
-                var u = Math.Clamp(_dealTime / dealDuration, 0f, 1f);
-                var hoverLift = MathF.Sin(_flipAngle) * 0.55f;
-                var floatY = reducedMotion ? 0f : MathF.Sin(_clock * 1.8f) * 0.045f;
-                var tiltY = _isDragging ? 0f : _pointerNorm.X * 0.14f;
-                var tiltX = _isDragging ? 0f : -_pointerNorm.Y * 0.10f;
-
-                var endPos = new Vector3(0f, floatY + (MathF.Abs(MathF.Sin(_flipAngle)) * 0.08f), (_singleCardMode ? 0.2f : 1.05f) + hoverLift);
-                var endRot = new Vector3(_orbitPitch + tiltX, _orbitYaw + _flipAngle + tiltY, 0f);
-
-                if (u < 1f)
+            case DeckLayoutMode.Stack:
+                if (narrow)
                 {
-                    // Aerodynamic cubic Bézier swoop with 360° celebratory twist & bank
-                    var e = EaseOutQuint(u);
-                    var p0 = slot.DealStartPos;
-                    var p1 = new Vector3(p0.X - 0.8f, p0.Y + 1.55f, p0.Z + 1.35f);
-                    var p2 = new Vector3(0.42f, 0.45f, endPos.Z + 0.95f);
-                    targetPos = CubicBezier(p0, p1, p2, endPos, e);
-                    var spinY = (1f - e) * MathF.PI * 2f;
-                    var bankZ = MathF.Sin(u * MathF.PI) * -0.28f;
-                    var pitchX = MathF.Sin(u * MathF.PI) * 0.24f;
-                    targetRot = Vector3.Lerp(slot.DealStartRot, endRot, e) + new Vector3(pitchX, spinY, bankZ);
-                    targetScale = 0.96f + (0.12f * e);
-                    slot.CurrentPos = targetPos;
-                    slot.CurrentRot = targetRot;
-                    slot.CurrentScale = targetScale;
-                    moving = true;
+                    pos = new Vector3(0f, 2.35f, 1.25f);
+                    lookAt = new Vector3(0f, 0f, 0.08f);
+                    fov = 40f;
+                    fogNear = 2.6f;
+                    fogFar = 6.5f;
                 }
                 else
                 {
-                    targetPos = endPos;
-                    targetRot = endRot;
-                    targetScale = _singleCardMode ? 1.04f : 1.08f;
-                    slot.CurrentPos = Vector3.Lerp(slot.CurrentPos, targetPos, lerpK);
-                    slot.CurrentRot = Vector3.Lerp(slot.CurrentRot, targetRot, lerpK);
-                    slot.CurrentScale = float.Lerp(slot.CurrentScale, targetScale, lerpK);
+                    pos = new Vector3(0f, 1.62f, 0.92f);
+                    lookAt = new Vector3(0f, 0f, 0.04f);
+                    fov = 38f;
+                    fogNear = 2.4f;
+                    fogFar = 5.5f;
                 }
-            }
-            else
-            {
-                ComputeDeckPose(slot, out targetPos, out targetRot, out targetScale);
-                if (_isDealt && !_singleCardMode)
+
+                break;
+
+            case DeckLayoutMode.Wheel:
+                if (narrow)
                 {
-                    // Softly push non-dealt cards back into the shadow of the studio
-                    targetPos += new Vector3(0f, -0.35f, -2.2f);
-                    targetScale *= 0.88f;
+                    pos = new Vector3(0.48f, 0.88f, 3.25f);
+                    lookAt = new Vector3(0f, 0.18f, 0f);
+                    fov = 36f;
+                    fogNear = 2.8f;
+                    fogFar = 6.5f;
                 }
-
-                if (Vector3.DistanceSquared(slot.CurrentPos, targetPos) > 1e-5f || Vector3.DistanceSquared(slot.CurrentRot, targetRot) > 1e-5f)
+                else
                 {
-                    moving = true;
+                    pos = new Vector3(1.22f, 0.72f, 2.48f);
+                    lookAt = new Vector3(0.05f, 0.18f, 0f);
+                    fov = 34f;
+                    fogNear = 2.4f;
+                    fogFar = 5.5f;
                 }
 
-                slot.CurrentPos = Vector3.Lerp(slot.CurrentPos, targetPos, lerpK);
-                slot.CurrentRot = Vector3.Lerp(slot.CurrentRot, targetRot, lerpK);
-                slot.CurrentScale = float.Lerp(slot.CurrentScale, targetScale, lerpK);
-            }
+                break;
 
-            slot.Mesh.Position = slot.CurrentPos;
-            slot.Mesh.EulerAngles = slot.CurrentRot;
-            slot.Mesh.Scale = new Vector3(slot.CurrentScale);
+            case DeckLayoutMode.Fan:
+                if (narrow)
+                {
+                    pos = new Vector3(0f, 2.25f, 2.65f);
+                    lookAt = new Vector3(0f, 0f, 0.14f);
+                    fov = 40f;
+                    fogNear = 2.8f;
+                    fogFar = 7.0f;
+                }
+                else
+                {
+                    pos = new Vector3(0f, 1.55f, 2.20f);
+                    lookAt = new Vector3(0f, 0f, 0.12f);
+                    fov = 34f;
+                    fogNear = 2.4f;
+                    fogFar = 6.5f;
+                }
+
+                break;
+
+            default: // Constellation (sky)
+                if (narrow)
+                {
+                    pos = new Vector3(0f, 6.8f, 6.0f);
+                    lookAt = new Vector3(0f, 0f, 0.2f);
+                    fov = 44f;
+                    fogNear = 6.0f;
+                    fogFar = 16.0f;
+                }
+                else
+                {
+                    pos = new Vector3(0f, 4.0f, 3.8f);
+                    lookAt = new Vector3(0f, -0.15f, 0.25f);
+                    fov = 40f;
+                    fogNear = 4.5f;
+                    fogFar = 12.0f;
+                }
+
+                break;
         }
-
-        return moving;
     }
 
-    private void ComputeDeckPose(CardSlot slot, out Vector3 pos, out Vector3 rot, out float scale)
+    private void ComputeDeckPose(CardSlot slot, bool narrow, out Vector3 pos, out Quaternion rot, out float scale)
     {
-        var rel = slot.CardIndex - _scrollPos;
-        var hovered = !_isDealt && slot.SlotIndex == _hoveredSlot;
-        var hoverLift = hovered ? 0.16f : 0f;
-        var breath = MathF.Sin((_clock * 1.4f) + (slot.CardIndex * 0.45f)) * 0.015f;
+        var i = slot.CardIndex;
+        var jit = slot.Jitter;
 
         switch (_mode)
         {
-            case DeckLayoutMode.Wheel:
+            case DeckLayoutMode.Stack: // Book (翻阅)
             {
-                // Sleek tight card-holder ("卡夹"): active card sits prominently up front, behind cards cascade along a tight metallic fan
-                var depth = MathF.Max(0f, rel);
-                var past = MathF.Min(0f, rel);
-                if (rel < -0.5f)
+                var g = narrow ? 0.36f : 0.56f;
+                const float kMax = 32f;
+                const float lay = 0.005f;
+                var u = Math.Clamp(_focal - i, 0f, 1f);
+                var dd = u >= 1f ? _focal - 1f - i : i - _focal;
+                var top = 1f - Math.Clamp(dd, 0f, 1f);
+                var y = ((kMax - Math.Clamp(dd, 0f, kMax)) * lay) + (((CardThickness - lay) * 0.5f) * top);
+                var a = u * MathF.PI;
+                var sway = (1f - MathF.Sin(a)) * Math.Clamp(dd - 3f, 0f, 9f) / 9f;
+                var flat = EulerXyz(-MathF.PI * 0.5f, 0f, jit.Z * 0.035f * sway);
+                var up = MathF.Min(1f, MathF.Min(u * 8f, (1f - u) * 8f));
+                var lift = MathF.Max(y, kMax * lay * up) + (g * MathF.Sin(a));
+
+                if (narrow)
                 {
-                    // Cards already flipped past slide softly to the left-back
-                    pos = new Vector3(-2.6f + (past * 0.45f), 0.05f + (past * 0.08f), -1.6f + (past * 0.35f));
-                    rot = new Vector3(0.05f, 0.58f, 0.08f);
-                    scale = 0.84f;
+                    var ext = (0.5f * MathF.Abs(MathF.Sin(a))) + ((CardHeight * 0.5f) * MathF.Abs(MathF.Cos(a)));
+                    var r = g + ext - (CardHeight * 0.5f);
+                    pos = new Vector3(jit.X * 0.008f * sway, lift + ((r - g) * MathF.Sin(a)), r * MathF.Cos(a));
+                    rot = Quaternion.CreateFromAxisAngle(AxisX, -a) * flat;
+                    if (u > 0f)
+                    {
+                        rot *= Quaternion.CreateFromAxisAngle(AxisZ, u * MathF.PI);
+                    }
                 }
                 else
                 {
-                    var x = (depth * 0.13f) + (_pointerNorm.X * 0.04f);
-                    var y = (-depth * 0.032f) + breath + hoverLift;
-                    var z = (-depth * 0.13f) + (hovered ? 0.12f : 0f);
-                    var yaw = -0.22f - (depth * 0.048f) + (_pointerNorm.X * 0.08f);
-                    var pitch = 0.05f - (_pointerNorm.Y * 0.05f);
-                    var roll = -depth * 0.032f;
-                    pos = new Vector3(x, y, z);
-                    rot = new Vector3(pitch, yaw, roll);
-                    scale = MathF.Max(0.84f, 1.0f - (depth * 0.016f));
+                    pos = new Vector3((g * MathF.Cos(a)) + (jit.X * 0.008f * sway), lift, jit.Y * 0.008f * sway);
+                    rot = Quaternion.CreateFromAxisAngle(AxisZ, a) * flat;
                 }
 
-                break;
+                scale = Math.Clamp(kMax + 1f - dd, 0.0001f, 1f);
+                return;
             }
 
-            case DeckLayoutMode.Stack:
+            case DeckLayoutMode.Wheel: // Card holder (卡夹)
             {
-                if (rel < -0.35f)
-                {
-                    pos = new Vector3(-3.4f + (rel * 0.4f), -0.2f, -1.8f + (rel * 0.3f));
-                    rot = new Vector3(0.12f, 0.85f, 0.12f);
-                    scale = 0.86f;
-                }
-                else
-                {
-                    var d = MathF.Max(0f, rel);
-                    pos = new Vector3(0f, (-d * 0.085f) + breath + hoverLift, (-d * 0.24f) + (hovered ? 0.12f : 0f));
-                    rot = new Vector3(-0.04f - (_pointerNorm.Y * 0.06f), (_pointerNorm.X * 0.10f) - (d * 0.02f), 0f);
-                    scale = MathF.Max(0.80f, 1.0f - (d * 0.028f));
-                }
-
-                break;
+                var d = i - _focal;
+                var a = d >= 0f
+                    ? -Math.Clamp((MathF.Min(d, 1f) * 0.16f) + (MathF.Max(d - 1f, 0f) * 0.10f), 0f, 1.8f)
+                    : Math.Clamp((MathF.Min(-d, 1f) * 0.95f) + (MathF.Max(-d - 1f, 0f) * 0.06f), 0f, 1.75f);
+                var rr = 0.12f + (CardHeight * 0.5f);
+                pos = new Vector3(0f, (MathF.Cos(a) * rr) - 0.22f, MathF.Sin(a) * rr);
+                rot = EulerXyz(a, 0f, 0f);
+                scale = MathF.Abs(d) > 18f ? 0.0001f : 1f;
+                return;
             }
 
-            case DeckLayoutMode.Fan:
+            case DeckLayoutMode.Fan: // Ribbon spread (铺开)
             {
-                var clamped = Math.Clamp(rel, -5.5f, 5.5f);
-                var angle = clamped * 0.18f;
-                var radius = 5.4f;
-                var x = MathF.Sin(angle) * radius * 0.72f;
-                var y = ((MathF.Cos(angle) - 1f) * radius * 0.34f) + hoverLift + breath;
-                var z = (-MathF.Abs(clamped) * 0.26f) + (hovered ? 0.28f : 0f);
-                pos = new Vector3(x, y, z);
-                rot = new Vector3(-0.03f - (_pointerNorm.Y * 0.05f), (-angle * 0.55f) + (_pointerNorm.X * 0.06f), -angle * 0.45f);
-                scale = MathF.Max(0.76f, 0.96f - (MathF.Abs(clamped) * 0.03f));
-                break;
+                var d = i - _focal;
+                var ad = MathF.Abs(d);
+                var gap = narrow ? 0.095f : 0.125f;
+                var x = MathF.Sign(d) * ((MathF.Min(ad, 1f) * 0.44f) + (MathF.Max(ad - 1f, 0f) * gap));
+                var lift = MathF.Max(0f, 1f - ad);
+                var tilt = lift * 0.62f;
+                var up = MathF.Max(lift * 0.16f, ((CardHeight * 0.5f) * MathF.Sin(tilt)) + (CardThickness * 1.3f * MathF.Min(1f, lift * 6f)));
+                pos = new Vector3(x, (-0.0006f * d) + up, (-x * x * 0.08f) + (lift * 0.3f));
+                rot = EulerXyz((-MathF.PI * 0.5f) + tilt, 0f, -x * 0.16f);
+                scale = ad > 60f ? 0.0001f : 1f;
+                return;
             }
 
-            default:
+            default: // Constellation (星河 / golden-angle Fibonacci spiral)
             {
-                // Constellation ("星河"): 3D spiral galaxy orbiting smoothly in space
-                var count = Math.Max(1, _slots.Count);
-                var theta = _constellationAngle + (slot.SlotIndex * (MathF.PI * 2f / count));
-                var radius = 3.55f + (MathF.Sin(slot.SlotIndex * 1.7f) * 0.65f);
-                var y = (MathF.Sin((slot.SlotIndex * 1.15f) + (_clock * 0.7f)) * 1.05f) + hoverLift;
-                var x = MathF.Sin(theta) * radius;
-                var z = (MathF.Cos(theta) * radius) - 2.6f;
-                pos = new Vector3(x, y, z);
-                rot = new Vector3(MathF.Sin(theta) * 0.12f, theta * 0.65f, MathF.Cos(theta) * 0.08f);
-                scale = slot.CardIndex == _activeIndex ? 0.92f : 0.74f;
-                break;
+                const float skyR = 2.65f;
+                var count = Math.Max(_cards.Count, 8);
+                var skyS = Math.Clamp(0.36f * MathF.Sqrt(180f / count), 0.18f, 0.48f);
+                var r = skyR * MathF.Sqrt((i + 0.6f) / Math.Max(_cards.Count, 6)) * (narrow ? 0.88f : 1f);
+                var drift = GalleryHost.IsWeb ? 0f : _clock * 0.035f;
+                var a = (i * 2.39996323f) + drift + (_focal * 0.04f);
+                var bob = GalleryHost.IsWeb ? MathF.Sin(i * 0.7f) * 0.03f : MathF.Sin((i * 0.7f) + (_clock * 0.6f)) * 0.035f;
+                pos = new Vector3(MathF.Cos(a) * r, bob, MathF.Sin(a) * r);
+                rot = EulerXyz(-0.92f, 0f, jit.Z * 0.16f);
+                scale = skyS;
+                return;
             }
         }
     }
 
-    private void UpdateCameraAndLights(float dt, bool reducedMotion)
+    private void ComputeHeldPose(out Vector3 pos, out Quaternion rot, out float scale)
     {
-        var targetZ = _singleCardMode
-            ? 4.45f
-            : _isDealt
-                ? 4.65f
-                : _mode switch
-                {
-                    DeckLayoutMode.Fan => 6.7f,
-                    DeckLayoutMode.Constellation => 7.4f,
-                    _ => 5.55f,
-                };
+        const float dist = 1.52f;
+        var fwd = Vector3.Normalize(_camAt - _camPos);
+        pos = _camPos + (fwd * dist);
 
-        var shakeX = _shakeIntensity > 0f ? MathF.Sin(_clock * 68f) * _shakeIntensity : 0f;
-        var shakeY = _shakeIntensity > 0f ? MathF.Cos(_clock * 54f) * _shakeIntensity * 0.7f : 0f;
-        var desiredCam = new Vector3((_pointerNorm.X * 0.16f) + shakeX, 0.10f + (_pointerNorm.Y * 0.10f) + shakeY, targetZ);
-        var k = 1f - MathF.Exp(-7.5f * dt);
-        _camera.Position = Vector3.Lerp(_camera.Position, desiredCam, k);
-        _camera.LookAt(Vector3.Zero);
+        // Card front (+Z) points directly toward the camera (_camPos - pos = -fwd)
+        var baseRot = QuaternionFacing(-fwd, Up);
+        var flip = _singleFlipAngle + _handSpinOffset;
+        rot = baseRot * EulerXyz(_handTiltX, flip + _handTiltY, 0f);
 
-        // Moving studio accent light catches metallic micro-grain as pointer moves
-        _accentLight.Position = new Vector3((_pointerNorm.X * 2.8f) + 1.4f + (MathF.Sin(_clock * 0.7f) * 0.5f), (_pointerNorm.Y * 1.6f) + 1.7f, 4.4f);
-        var pulse = _ringProgress < 1f ? 2.6f * (1f - _ringProgress) : 0f;
-        _accentLight.Intensity = 1.9f + pulse;
-
-        if (!reducedMotion)
-        {
-            _scene.EnvironmentRotation = (_pointerNorm.X * 0.18f) + (MathF.Sin(_clock * 0.35f) * 0.06f);
-        }
+        var aspect = Bounds.Height > 1 ? (float)(Bounds.Width / Bounds.Height) : 16f / 9f;
+        var vh = 2f * dist * MathF.Tan(_camera.Fov * MathF.PI / 360f);
+        var vw = vh * aspect;
+        scale = MathF.Min(0.95f, MathF.Min((vw * 0.82f) / CardWidth, (vh * 0.54f) / CardHeight));
     }
 
-    private void UpdateParticlesAndRings(float dt, bool reducedMotion)
+    private float ComputeSingleCardScale()
     {
-        // Shockwave rings
-        if (_ringProgress < 1.35f)
-        {
-            _ringProgress += dt * 1.65f;
-            var a = Math.Clamp(_ringProgress, 0f, 1f);
-            var b = Math.Clamp((_ringProgress - 0.14f) / 0.95f, 0f, 1f);
+        var aspect = Bounds.Height > 1 ? (float)(Bounds.Width / Bounds.Height) : 16f / 9f;
+        var vh = 2f * 1.56f * MathF.Tan(32f * MathF.PI / 360f);
+        var vw = vh * aspect;
+        return MathF.Min(0.98f, MathF.Min((vw * 0.78f) / CardWidth, (vh * 0.72f) / CardHeight));
+    }
 
-            _ringA.Visible = a < 1f;
-            _ringA.Position = new Vector3(0f, 0f, _singleCardMode ? -0.15f : 0.7f);
-            _ringA.Scale = new Vector3(0.45f + (EaseOutCubic(a) * 3.4f));
-            _ringMatA.Opacity = (1f - a) * (1f - a) * 0.75f;
+    // ---- Exact 240Hz Aerodynamic Deal Physics + Chase/Orbit Camera ----
 
-            _ringB.Visible = b > 0f && b < 1f;
-            _ringB.Position = new Vector3(0f, 0f, _singleCardMode ? -0.25f : 0.55f);
-            _ringB.Scale = new Vector3(0.35f + (EaseOutCubic(b) * 4.3f));
-            _ringMatB.Opacity = (1f - b) * (1f - b) * 0.50f;
-        }
-        else if (_ringA.Visible || _ringB.Visible)
-        {
-            _ringA.Visible = false;
-            _ringB.Visible = false;
-        }
-
-        if (reducedMotion)
+    private void StartDeal(float vx, float vy)
+    {
+        if (_cards.Count == 0 || _deal.Active)
         {
             return;
         }
 
-        for (var i = 0; i < ParticleCount; i++)
+        if (_heldIndex < 0)
         {
-            ref var p = ref _particles[i];
-            if (p.BurstLife > 0f)
-            {
-                p.BurstLife = MathF.Max(0f, p.BurstLife - dt);
-                p.Position += p.Velocity * dt;
-                p.Velocity *= MathF.Exp(-2.4f * dt);
-                p.Velocity.Y -= 0.18f * dt;
-                var fade = Math.Clamp(p.BurstLife / 1.4f, 0f, 1f);
-                _particleCol[i * 3] = p.Color.X * fade;
-                _particleCol[(i * 3) + 1] = p.Color.Y * fade;
-                _particleCol[(i * 3) + 2] = p.Color.Z * fade;
-            }
-            else
-            {
-                // Whisper-subtle deep-vault micro-stardust strictly behind the cards
-                p.Phase += dt * p.DriftSpeed;
-                p.Position.X = p.Home.X + (MathF.Sin(p.Phase) * 0.22f);
-                p.Position.Y = p.Home.Y + (MathF.Cos(p.Phase * 0.8f) * 0.18f);
-                p.Position.Z = p.Home.Z + (MathF.Sin(p.Phase * 0.6f) * 0.16f);
-                var baseGlow = _singleCardMode ? 0.10f : 0.14f;
-                var shimmer = baseGlow + (0.11f * MathF.Sin((p.Phase * 1.9f) + i));
-                _particleCol[i * 3] = p.Color.X * shimmer;
-                _particleCol[(i * 3) + 1] = p.Color.Y * shimmer;
-                _particleCol[(i * 3) + 2] = p.Color.Z * shimmer;
-            }
-
-            _particlePos[i * 3] = p.Position.X;
-            _particlePos[(i * 3) + 1] = p.Position.Y;
-            _particlePos[(i * 3) + 2] = p.Position.Z;
+            var idx = Math.Clamp((int)MathF.Round(_focalTarget), 0, _cards.Count - 1);
+            _activeIndex = idx;
+            _heldIndex = idx;
+            _heldFlipped = false;
+            SyncSlotAssignments();
+            HoldStateChanged?.Invoke(true);
+            FlipStateChanged?.Invoke(false);
         }
 
-        _particlePosAttr.NeedsUpdate();
-        _particleColorAttr.NeedsUpdate();
+        var slot = FindSlotForCard(_heldIndex);
+        if (slot is null)
+        {
+            return;
+        }
+
+        // Ensure held card starts at held pose if clicked straight from browsing
+        if (!_singleCardMode && Vector3.DistanceSquared(slot.CurrentPos, _camPos) > 4f)
+        {
+            ComputeHeldPose(out slot.CurrentPos, out slot.CurrentRot, out slot.CurrentScale);
+        }
+
+        var camPosNow = _camera.Position;
+        var lookTarget = _singleCardMode ? Vector3.Zero : _camAt;
+        var fwd = Vector3.Normalize(lookTarget - camPosNow);
+        var right = Vector3.Normalize(Vector3.Cross(fwd, Up));
+        var fh = new Vector3(fwd.X, 0f, fwd.Z);
+        if (fh.LengthSquared() < 1e-4f)
+        {
+            fh = new Vector3(0f, 0f, -1f);
+        }
+
+        fh = Vector3.Normalize(fh);
+        var rh = Vector3.Normalize(Vector3.Cross(fh, Up));
+
+        _deal.Active = true;
+        _deal.T0 = _clock;
+        _deal.Side = vx >= 0f ? 1f : -1f;
+        _deal.Scale = MathF.Max(0.8f, slot.CurrentScale);
+        _deal.A0 = lookTarget;
+        _deal.P0 = slot.CurrentPos;
+        _deal.Q0 = slot.CurrentRot;
+        _deal.Right = right;
+        _deal.Off = camPosNow - slot.CurrentPos;
+        _deal.Fh = fh;
+
+        var hPx = (float)Math.Max(200.0, Bounds.Height);
+        var aspect = Bounds.Height > 1 ? (float)(Bounds.Width / Bounds.Height) : 16f / 9f;
+        var ppu = hPx / MathF.Max(0.1f, 2f * _deal.Off.Length() * MathF.Tan(_camera.Fov * MathF.PI / 360f));
+        var sx = (vx * 1000f / ppu) * DealGain;
+        var sy = (-vy * 1000f / ppu) * DealGain;
+        var sp0 = MathF.Sqrt((sx * sx) + (sy * sy));
+        var cap = MathF.Min(1f, DealFast / MathF.Max(sp0, 1f));
+        sx *= cap;
+        sy *= cap;
+        var sp = sp0 * cap;
+
+        var v = (rh * sx) + (Up * MathF.Max(DealMinUp, sy * 0.8f)) + (fh * (MathF.Max(sy, 0f) * 0.9f));
+        var p = _deal.P0;
+        var curl = DealCurl * -_deal.Side * (4f + MathF.Min(sp, 8f));
+        var maxSteps = (int)MathF.Ceiling(12f / FixedDt);
+        if (_deal.X.Length < maxSteps)
+        {
+            _deal.X = new float[maxSteps];
+            _deal.Y = new float[maxSteps];
+            _deal.Z = new float[maxSteps];
+            _deal.R = new double[maxSteps];
+        }
+
+        var k = 0;
+        var brake = -1f;
+        var omega = Math.Clamp(10f + (sp * 0.25f), DealW0, DealW1);
+        var theta = 0.0;
+
+        for (; k < maxSteps - 1; k++)
+        {
+            _deal.X[k] = p.X;
+            _deal.Y[k] = p.Y;
+            _deal.Z[k] = p.Z;
+            _deal.R[k] = theta;
+
+            if (brake < 0f && v.Y < 0f)
+            {
+                brake = 0f;
+            }
+
+            var w = brake < 0f ? 0f : EaseOutCubic(Math.Clamp(brake / DealGrip, 0f, 1f));
+            var sv = v.Length();
+            if (w >= 1f && sv < DealStop)
+            {
+                break;
+            }
+
+            var accel = new Vector3(0f, -DealGrav * (1f - w), 0f)
+                - (v * (DealK1 + (DealK2 * sv) + (DealGripK * w)))
+                + (Vector3.Cross(Up, v) * (curl * (1f - w)));
+            v += accel * FixedDt;
+            p += v * FixedDt;
+            omega -= DealKs * (DealK1 + (DealK2 * sv) + (DealGripK * w)) * omega * FixedDt;
+            theta += omega * FixedDt;
+            if (brake >= 0f)
+            {
+                brake += FixedDt;
+            }
+        }
+
+        _deal.X[k] = p.X;
+        _deal.Y[k] = p.Y;
+        _deal.Z[k] = p.Z;
+        _deal.R[k] = theta;
+        _deal.Count = k + 1;
+        _deal.Land = k * FixedDt;
+        _deal.StopPos = p;
+
+        var landLen = Math.Max(_deal.Land, 1f);
+        for (var j = 0; j <= k; j++)
+        {
+            var tj = j * FixedDt;
+            _deal.R[j] -= omega * tj * tj / (2.0 * landLen);
+        }
+
+        var totalR = _deal.R[k];
+        var turns = Math.Clamp((int)Math.Round(totalR), 4, 120);
+        var invR = Math.Abs(totalR) > 1e-6 ? 1.0 / totalR : 1.0;
+        for (var j = 0; j <= k; j++)
+        {
+            _deal.R[j] *= invR;
+        }
+
+        _deal.Spin = -_deal.Side * turns * 2f * MathF.PI;
+        _deal.Lean = MathF.Min(1f, sp / 3f);
+
+        var nz = RotateAroundY(-fh, -_deal.Side * (DealSwing - DealTurn));
+        _deal.Qb = QuaternionFacing(nz, Up);
+        _deal.Fov0 = _camera.Fov;
+        _deal.Fov1 = _camera.Fov * 0.78f;
+        var tn = MathF.Tan(_deal.Fov1 * MathF.PI / 360f);
+        var fw = aspect < 1f ? 0.86f : 0.78f;
+        var fht = aspect < 1f ? 0.80f : 0.60f;
+        _deal.Dist = MathF.Max((CardWidth * _deal.Scale) / (fw * 2f * tn * aspect), (CardHeight * _deal.Scale) / (fht * 2f * tn));
+
+        var dirFlat = RotateAroundY(-fh, -_deal.Side * DealSwing);
+        _deal.Dir = (dirFlat * MathF.Cos(DealLow)) - (Up * MathF.Sin(DealLow));
+        _deal.End = _deal.Land + DealWait + DealOrbit + DealHold;
+
+        StrewDealMotes();
+        DealStateChanged?.Invoke(true);
+        WakeRender(interactive: true);
     }
 
-    private void InitParticles()
+    private void EndDeal()
     {
-        var rng = new Random(20261204);
-        for (var i = 0; i < ParticleCount; i++)
+        if (!_deal.Active)
         {
-            var angle = (float)(rng.NextDouble() * Math.PI * 2.0);
-            var radius = 2.6f + ((float)rng.NextDouble() * 6.8f);
-            var home = new Vector3(
-                MathF.Cos(angle) * radius,
-                ((float)rng.NextDouble() - 0.5f) * 6.2f,
-                -3.6f - ((float)rng.NextDouble() * 7.8f));
-            var warm = rng.NextDouble() > 0.35;
-            var color = warm ? new Vector3(0.96f, 0.78f, 0.48f) : new Vector3(0.58f, 0.78f, 1.0f);
-            _particles[i] = new ParticleState
-            {
-                Home = home,
-                Position = home,
-                Color = color,
-                Phase = (float)(rng.NextDouble() * Math.PI * 2.0),
-                DriftSpeed = 0.35f + ((float)rng.NextDouble() * 0.55f),
-            };
-            _particlePos[i * 3] = home.X;
-            _particlePos[(i * 3) + 1] = home.Y;
-            _particlePos[(i * 3) + 2] = home.Z;
-            _particleCol[i * 3] = color.X * 0.14f;
-            _particleCol[(i * 3) + 1] = color.Y * 0.14f;
-            _particleCol[(i * 3) + 2] = color.Z * 0.14f;
+            return;
+        }
+
+        _deal.Active = false;
+        _backReturnActive = true;
+        _backReturnT0 = _clock;
+        _backReturnPos = _camera.Position;
+        _backReturnAt = _deal.At;
+        _backReturnFov = _camera.Fov;
+
+        _motes.Visible = false;
+        _ringA.Visible = false;
+        _ringB.Visible = false;
+        _sweepLight.Intensity = 0f;
+
+        DealStateChanged?.Invoke(false);
+        WakeRender(interactive: true);
+    }
+
+    private Vector3 SampleFlight(float t)
+    {
+        var u = Math.Clamp(t, 0f, _deal.Land) / FixedDt;
+        var k = Math.Min((int)MathF.Floor(u), Math.Max(0, _deal.Count - 2));
+        var f = u - k;
+        return new Vector3(
+            Lerp(_deal.X[k], _deal.X[k + 1], f),
+            Lerp(_deal.Y[k], _deal.Y[k + 1], f),
+            Lerp(_deal.Z[k], _deal.Z[k + 1], f));
+    }
+
+    private float SampleSpun(float t)
+    {
+        var u = Math.Clamp(t, 0f, _deal.Land) / FixedDt;
+        var k = Math.Min((int)MathF.Floor(u), Math.Max(0, _deal.Count - 2));
+        return (float)(_deal.R[k] + ((_deal.R[k + 1] - _deal.R[k]) * (u - k)));
+    }
+
+    private Quaternion DealRestRotation() =>
+        _deal.Qb * Quaternion.CreateFromAxisAngle(AxisX, -DealLean) * Quaternion.CreateFromAxisAngle(AxisZ, _deal.Side * DealTip);
+
+    private void EvaluateDealCardPose(float t, out Vector3 pos, out Quaternion rot)
+    {
+        if (t < _deal.Land)
+        {
+            pos = SampleFlight(t);
+            var u = Math.Clamp(t / MathF.Max(_deal.Land, 1e-4f), 0f, 1f);
+            var eR = EaseInOutQuart(Math.Clamp((u - 0.4f) / 0.6f, 0f, 1f));
+            var tilt = 0.8f * _deal.Lean * EaseOutCubic(Math.Clamp(t / 0.2f, 0f, 1f)) * (1f - eR);
+            rot = Quaternion.Slerp(_deal.Q0, DealRestRotation(), eR) * EulerXyz(tilt, 0f, _deal.Spin * SampleSpun(t));
+            return;
+        }
+
+        var tau = t - _deal.Land;
+        pos = _deal.StopPos;
+        var wobble = _deal.Side * 0.06f * MathF.Exp(-5f * tau) * MathF.Max(0f, 1f - tau) * MathF.Sin(16f * tau);
+        rot = Quaternion.CreateFromAxisAngle(Up, wobble) * DealRestRotation();
+    }
+
+    private float FlightAgo(float t, float dist, float maxSec)
+    {
+        var k = SampleFlight(t);
+        var p = SampleFlight(t - 0.02f);
+        return MathF.Min(maxSec, 0.02f * dist / MathF.Max(1e-3f, Vector3.Distance(k, p)));
+    }
+
+    private Vector3 ComputeChaseCamPos(float t)
+    {
+        var lag = FlightAgo(t, DealLagD, DealLag);
+        var target = SampleFlight(t - lag);
+        var heading = SampleFlight(t - lag + 0.1f) - target;
+        heading.Y = 0f;
+        heading = heading.LengthSquared() < 1e-8f ? _deal.Fh : Vector3.Normalize(heading);
+
+        var hl = MathF.Sqrt((_deal.Off.X * _deal.Off.X) + (_deal.Off.Z * _deal.Off.Z));
+        var e = EaseInOutQuart(Math.Clamp(t / DealRound, 0f, 1f));
+        var offsetTarget = (-heading) + (Vector3.Cross(heading, Up) * (_deal.Side * DealSide));
+        offsetTarget = NormalizeOrFallback(offsetTarget, -_deal.Fh) * hl;
+        var offFlat = new Vector3(_deal.Off.X, 0f, _deal.Off.Z);
+        var blended = NormalizeOrFallback(Vector3.Lerp(offsetTarget, offFlat, 1f - e), -_deal.Fh) * hl;
+        return target + blended + (Up * _deal.Off.Y);
+    }
+
+    private void UpdateDealCamera(float t)
+    {
+        var l = _deal.Land;
+        var t1 = l - MathF.Min(DealSw, 0.45f * l);
+        var tau = t - l;
+        var e2 = EaseInOutQuart(Math.Clamp((t - t1) / MathF.Max(1e-4f, l + 0.05f - t1), 0f, 1f));
+        var orbitProgress = Math.Clamp((t - l - DealWait) / DealOrbit, 0f, 1f);
+        var e3 = (1f - MathF.Cos(MathF.PI * orbitProgress)) * 0.5f;
+
+        var a = ComputeChaseCamPos(t);
+        var orbitDir = RotateAroundY(_deal.Dir, _deal.Side * 2f * MathF.PI * e3);
+        var sinO = MathF.Sin(MathF.PI * orbitProgress);
+        var b = _deal.StopPos + (orbitDir * _deal.Dist) + (Up * (0.28f * _deal.Dist * sinO * sinO));
+        var ctrl = ((a + b) * 0.5f) + (_deal.Right * (-_deal.Side * 0.45f * _deal.Dist));
+        var camPos = QuadBezier(a, ctrl, b, e2);
+
+        EvaluateDealCardPose(t - (FlightAgo(t, 0.15f, 0.04f) * (1f - e2)), out var cardP, out var cardQ);
+        _deal.At = Vector3.Lerp(_deal.A0, cardP, EaseOutCubic(Math.Clamp(t / 0.18f, 0f, 1f)));
+
+        var kick = tau > 0f ? (1f - MathF.Exp(-tau / 0.025f)) * MathF.Exp(-tau / 0.22f) : 0f;
+        if (tau > 0f && tau < 0.8f)
+        {
+            var shake = new Vector3(MathF.Sin(tau * 75f), 0.7f * MathF.Sin((tau * 94f) + 1.3f), 0f)
+                * (0.012f * _deal.Dist * MathF.Exp(-7f * tau));
+            shake = Vector3.Transform(shake, _camera.Rotation);
+            camPos += shake;
+            _deal.At += shake;
+        }
+
+        _camera.Position = camPos;
+        _camera.LookAt(_deal.At);
+        _camera.Fov = Lerp(_deal.Fov0, _deal.Fov1, e2) * (1f - (0.06f * kick));
+
+        // Dual additive shockwave rings behind the locked card
+        UpdateRing(_ringA, _ringMatA, tau, delay: 0f);
+        UpdateRing(_ringB, _ringMatB, tau, delay: 0.06f);
+
+        // Sweeping specular key light gliding across the metallic card face after lock-in
+        var lx = Lerp(1.4f, -1.4f, Math.Clamp((tau + 0.1f) / 2.2f, 0f, 1f));
+        var rightVec = Vector3.Transform(AxisX, cardQ);
+        var normalVec = Vector3.Transform(AxisZ, cardQ);
+        _sweepLight.Position = _deal.StopPos + (rightVec * lx) + (normalVec * 0.9f);
+        _sweepLight.Intensity = tau > -0.1f && tau < 3.6f
+            ? MathF.Sin(Math.Clamp((tau + 0.1f) / 3.7f, 0f, 1f) * MathF.PI) * 3.8f
+            : 0f;
+
+        // Air motes gently fade in during flight and fade out before camera return
+        var fadeIn = Math.Clamp(t / 0.35f, 0f, 1f);
+        var fadeOut = Math.Clamp((_deal.End - t) / 0.8f, 0f, 1f);
+        _moteMat.Opacity = 0.55f * fadeIn * fadeOut;
+    }
+
+    private void UpdateRing(Mesh mesh, BasicMaterial mat, float tau, float delay)
+    {
+        var rt = tau - delay;
+        if (rt > 0f && rt < 1.15f)
+        {
+            var u = rt / 1.15f;
+            mesh.Visible = true;
+            mesh.Position = _deal.StopPos;
+            mesh.Rotation = DealRestRotation();
+            var sc = Lerp(0.42f, 2.35f, EaseOutCubic(u)) * _deal.Scale;
+            mesh.Scale = new Vector3(sc);
+            mat.Opacity = (1f - u) * (1f - u) * 0.58f;
+        }
+        else
+        {
+            mesh.Visible = false;
         }
     }
 
-    private void TriggerParticleBurst()
+    private void StrewDealMotes()
     {
-        var palette = ActiveCard is { } c ? ContributorCardArt.PaletteFor(c.Tier) : ContributorCardArt.PaletteFor(ContributorTier.Obsidian);
-        var burstColor = palette.RimColor3D.ToVector3();
+        var len = MathF.Max(Vector3.Distance(_deal.StopPos, _deal.P0), 4f);
         var rng = new Random(unchecked(Environment.TickCount ^ _activeIndex));
-        var count = Math.Min(360, ParticleCount);
-        var origin = new Vector3(0f, 0f, _singleCardMode ? 0.1f : 0.9f);
-
-        for (var i = 0; i < count; i++)
+        for (var i = 0; i < _moteCount; i++)
         {
-            var theta = (float)(rng.NextDouble() * Math.PI * 2.0);
-            var speed = 1.6f + ((float)rng.NextDouble() * 4.4f);
-            var lift = ((float)rng.NextDouble() - 0.42f) * 2.6f;
-            var zKick = ((float)rng.NextDouble() - 0.5f) * 2.4f;
-            ref var p = ref _particles[i];
-            p.Position = origin + new Vector3(MathF.Cos(theta) * 0.45f, MathF.Sin(theta) * 0.3f, 0f);
-            p.Velocity = new Vector3(MathF.Cos(theta) * speed, (MathF.Sin(theta) * speed * 0.65f) + lift, zKick);
-            p.Color = Vector3.Lerp(burstColor, new Vector3(1f, 0.94f, 0.82f), (float)rng.NextDouble() * 0.45f);
-            p.BurstLife = 0.85f + ((float)rng.NextDouble() * 0.75f);
+            var f = (float)rng.NextDouble();
+            _motePos[i * 3] = Lerp(_deal.P0.X, _deal.StopPos.X, f) + (((float)rng.NextDouble() - 0.5f) * len * 0.85f);
+            _motePos[(i * 3) + 1] = Lerp(_deal.P0.Y, _deal.StopPos.Y, f) + (((float)rng.NextDouble() - 0.5f) * len * 0.55f);
+            _motePos[(i * 3) + 2] = Lerp(_deal.P0.Z, _deal.StopPos.Z, f) + (((float)rng.NextDouble() - 0.5f) * len * 0.85f);
         }
+
+        _motePosAttr.NeedsUpdate();
+        _motes.Visible = true;
     }
 
-    // ---- Slot Management & Lazy Texture Streaming ----
+    // ---- Slot Management & Two-Tier Lazy Texture Streaming ----
 
     private void RebuildSlots()
     {
@@ -1120,12 +1636,14 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
             return;
         }
 
-        var slotCount = _singleCardMode ? 1 : Math.Min(_cards.Count, MaxDeckSlots);
+        var slotCount = _singleCardMode ? 1 : Math.Min(_cards.Count, _maxDeckSlots);
+        _slots.EnsureCapacity(slotCount);
         for (var i = 0; i < slotCount; i++)
         {
-            var frontMat = new PhysicalMaterial { Clearcoat = 0.48f, ClearcoatRoughness = 0.16f, Anisotropy = 0.52f, IridescenceIor = 1.38f, IridescenceThicknessRange = new Vector2(180f, 440f), EnvMapIntensity = 1.55f };
-            var backMat = new PhysicalMaterial { Clearcoat = 0.34f, ClearcoatRoughness = 0.22f, Anisotropy = 0.42f, IridescenceIor = 1.34f, IridescenceThicknessRange = new Vector2(160f, 360f), EnvMapIntensity = 1.35f };
-            var rimMat = new PhysicalMaterial { Metalness = 0.94f, Roughness = 0.16f, Clearcoat = 0.65f, EnvMapIntensity = 1.85f };
+            // Fast StandardMaterial (matches octoterm.si MeshStandardMaterial, 3x faster on WebGL 2)
+            var frontMat = new StandardMaterial { Color = ColorF.White };
+            var backMat = new StandardMaterial { Color = ColorF.White };
+            var rimMat = new StandardMaterial { Metalness = 0.88f, Roughness = 0.22f, EnvMapIntensity = 1.35f };
             var mesh = new Mesh(_cardGeometry, frontMat)
             {
                 Materials = [frontMat, backMat, rimMat],
@@ -1136,23 +1654,46 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         }
 
         SyncSlotAssignments();
+    }
 
-        // Snap initial positions immediately so there is no awkward fly-in from origin on page open.
+    private void SnapInitialCameraAndSlots()
+    {
+        var narrow = Bounds.Width > 1 && Bounds.Width < 680;
+        if (_singleCardMode)
+        {
+            _camera.Position = new Vector3(0f, 0f, 1.56f);
+            _camera.LookAt(Vector3.Zero);
+            _camera.Fov = 32f;
+        }
+        else
+        {
+            ComputeLayoutCamera(_mode, narrow, out _camPos, out _camAt, out _camFov, out var fn, out var ff);
+            _camera.Position = _camPos;
+            _camera.LookAt(_camAt);
+            _camera.Fov = _camFov;
+            if (_fog is not null)
+            {
+                _fog.Near = fn;
+                _fog.Far = ff;
+            }
+        }
+
         foreach (var slot in _slots)
         {
             if (_singleCardMode)
             {
-                slot.CurrentPos = new Vector3(0f, 0f, 0.2f);
-                slot.CurrentRot = new Vector3(_orbitPitch, _orbitYaw, 0f);
-                slot.CurrentScale = 1.04f;
+                slot.CurrentPos = Vector3.Zero;
+                slot.CurrentRot = Quaternion.Identity;
+                slot.CurrentScale = ComputeSingleCardScale();
             }
             else
             {
-                ComputeDeckPose(slot, out slot.CurrentPos, out slot.CurrentRot, out slot.CurrentScale);
+                ComputeDeckPose(slot, narrow, out slot.CurrentPos, out slot.CurrentRot, out slot.CurrentScale);
             }
 
+            slot.Mesh.Visible = slot.CurrentScale > 0.002f;
             slot.Mesh.Position = slot.CurrentPos;
-            slot.Mesh.EulerAngles = slot.CurrentRot;
+            slot.Mesh.Rotation = slot.CurrentRot;
             slot.Mesh.Scale = new Vector3(slot.CurrentScale);
         }
     }
@@ -1171,8 +1712,9 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         }
 
         var window = _slots.Count;
-        var half = window / 2;
-        var start = Math.Clamp(_activeIndex - half, 0, Math.Max(0, _cards.Count - window));
+        // Bias window forward so the default Wheel stack shows many cascading cards behind card 0!
+        var backBias = Math.Min(3, window / 4);
+        var start = Math.Clamp(_activeIndex - backBias, 0, Math.Max(0, _cards.Count - window));
 
         for (var i = 0; i < _slots.Count; i++)
         {
@@ -1183,94 +1725,148 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
     private void AssignSlot(CardSlot slot, int cardIndex)
     {
         var card = _cards[cardIndex];
-        var changed = slot.CardIndex != cardIndex || !string.Equals(slot.RenderedLang, _languageTag, StringComparison.Ordinal);
-        slot.CardIndex = cardIndex;
-        if (!changed)
+        var wantHiRes = _singleCardMode || cardIndex == _heldIndex || Math.Abs(cardIndex - _activeIndex) <= (GalleryHost.IsWeb ? 0 : 2);
+        var wantBack = _singleCardMode || cardIndex == _heldIndex || _mode == DeckLayoutMode.Stack;
+
+        var identityChanged = slot.CardIndex != cardIndex || !string.Equals(slot.RenderedLang, _languageTag, StringComparison.Ordinal);
+        if (identityChanged)
         {
-            return;
+            slot.CardIndex = cardIndex;
+            slot.Jitter = ComputeJitter(card.PatternSeed);
+
+            var palette = ContributorCardArt.PaletteFor(card.Tier);
+            slot.FrontMaterial.Color = ColorF.White;
+            slot.FrontMaterial.Metalness = palette.Metalness;
+            slot.FrontMaterial.Roughness = palette.Roughness;
+            slot.FrontMaterial.EnvMapIntensity = palette.EnvMapIntensity;
+
+            slot.BackMaterial.Color = ColorF.White;
+            slot.BackMaterial.Metalness = palette.Metalness * 0.95f;
+            slot.BackMaterial.Roughness = palette.Roughness + 0.02f;
+            slot.BackMaterial.EnvMapIntensity = palette.EnvMapIntensity * 0.95f;
+
+            slot.RimMaterial.Color = palette.RimColor3D;
+
+            slot.NeedsFrontUpload = true;
+            slot.FrontHiRes = false;
+            slot.NeedsBackUpload = wantBack;
+            slot.BackHiRes = false;
         }
+        else
+        {
+            if (wantHiRes && !slot.FrontHiRes)
+            {
+                slot.NeedsFrontUpload = true;
+            }
 
-        var palette = ContributorCardArt.PaletteFor(card.Tier);
-        slot.FrontMaterial.Color = ColorF.White;
-        slot.FrontMaterial.Metalness = palette.Metalness;
-        slot.FrontMaterial.Roughness = palette.Roughness;
-        slot.FrontMaterial.Iridescence = palette.Iridescence;
-
-        slot.BackMaterial.Color = ColorF.White;
-        slot.BackMaterial.Metalness = palette.Metalness * 0.9f;
-        slot.BackMaterial.Roughness = palette.Roughness + 0.04f;
-        slot.BackMaterial.Iridescence = palette.Iridescence * 0.55f;
-
-        slot.RimMaterial.Color = palette.RimColor3D;
-        slot.NeedsTextureUpload = true;
+            if (wantBack && (!slot.HasBackTexture || (wantHiRes && !slot.BackHiRes)))
+            {
+                slot.NeedsBackUpload = true;
+            }
+        }
     }
 
     private bool UploadPendingTextures(int maxPerFrame)
     {
         var uploaded = 0;
-        // Prioritize the active card and its immediate neighbors first.
-        CardSlot? next;
-        while (uploaded < maxPerFrame && (next = FindClosestPendingSlot()) is not null)
+        while (uploaded < maxPerFrame && FindClosestPendingSlot(out var slot, out var uploadFront))
         {
-            var card = _cards[next.CardIndex];
-            var frontImg = ContributorCardArt.GetCardTextureImage(card, front: true, _languageTag);
-            var backImg = ContributorCardArt.GetCardTextureImage(card, front: false, _languageTag);
+            var card = _cards[slot.CardIndex];
+            var hiRes = _singleCardMode || slot.CardIndex == _heldIndex || Math.Abs(slot.CardIndex - _activeIndex) <= (GalleryHost.IsWeb ? 0 : 2);
 
-            if (next.FrontTexture is null)
+            if (uploadFront)
             {
-                next.FrontTexture = new Texture(frontImg, TextureColorSpace.Srgb) { Anisotropy = 4f, WrapU = TextureWrap.ClampToEdge, WrapV = TextureWrap.ClampToEdge };
-                next.FrontMaterial.Map = next.FrontTexture;
+                var img = ContributorCardArt.GetCardTextureImage(card, front: true, _languageTag, hiRes: hiRes);
+                if (slot.FrontTexture is null)
+                {
+                    slot.FrontTexture = new Texture(img, TextureColorSpace.Srgb) { Anisotropy = 8f, WrapU = TextureWrap.ClampToEdge, WrapV = TextureWrap.ClampToEdge };
+                    slot.FrontMaterial.Map = slot.FrontTexture;
+                }
+                else
+                {
+                    slot.FrontTexture.Image = img;
+                }
+
+                slot.FrontHiRes = hiRes;
+                slot.NeedsFrontUpload = false;
             }
             else
             {
-                next.FrontTexture.Image = frontImg;
+                var img = ContributorCardArt.GetCardTextureImage(card, front: false, _languageTag, hiRes: hiRes);
+                if (slot.BackTexture is null)
+                {
+                    slot.BackTexture = new Texture(img, TextureColorSpace.Srgb) { Anisotropy = 8f, WrapU = TextureWrap.ClampToEdge, WrapV = TextureWrap.ClampToEdge };
+                    slot.BackMaterial.Map = slot.BackTexture;
+                }
+                else
+                {
+                    slot.BackTexture.Image = img;
+                }
+
+                slot.HasBackTexture = true;
+                slot.BackHiRes = hiRes;
+                slot.NeedsBackUpload = false;
             }
 
-            if (next.BackTexture is null)
-            {
-                next.BackTexture = new Texture(backImg, TextureColorSpace.Srgb) { Anisotropy = 4f, WrapU = TextureWrap.ClampToEdge, WrapV = TextureWrap.ClampToEdge };
-                next.BackMaterial.Map = next.BackTexture;
-            }
-            else
-            {
-                next.BackTexture.Image = backImg;
-            }
-
-            next.RenderedLang = _languageTag;
-            next.NeedsTextureUpload = false;
+            slot.RenderedLang = _languageTag;
             uploaded++;
         }
 
-        return FindClosestPendingSlot() is not null;
+        return FindClosestPendingSlot(out _, out _);
     }
 
-    private CardSlot? FindClosestPendingSlot()
+    private bool FindClosestPendingSlot(out CardSlot best, out bool uploadFront)
     {
-        CardSlot? best = null;
-        var bestDist = int.MaxValue;
-        foreach (var slot in _slots)
+        best = null!;
+        uploadFront = true;
+        var bestScore = int.MaxValue;
+
+        foreach (var slot in CollectionsMarshal.AsSpan(_slots))
         {
-            if (!slot.NeedsTextureUpload)
+            var dist = Math.Abs(slot.CardIndex - _activeIndex);
+            if (slot.CardIndex == _heldIndex)
             {
-                continue;
+                dist = -10;
             }
 
-            var d = Math.Abs(slot.CardIndex - _activeIndex);
-            if (d < bestDist)
+            if (slot.NeedsFrontUpload)
             {
-                bestDist = d;
-                best = slot;
+                var score = dist * 2;
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    best = slot;
+                    uploadFront = true;
+                }
+            }
+
+            if (slot.NeedsBackUpload)
+            {
+                // Front textures take priority over back textures unless the card is currently flipped
+                var score = (dist * 2) + (_heldFlipped && slot.CardIndex == _heldIndex ? -1 : 1);
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    best = slot;
+                    uploadFront = false;
+                }
             }
         }
 
-        return best;
+        return best is not null;
     }
 
     private void InvalidateAllSlotTextures()
     {
         foreach (var slot in _slots)
         {
-            slot.NeedsTextureUpload = true;
+            slot.NeedsFrontUpload = true;
+            slot.FrontHiRes = false;
+            if (slot.HasBackTexture || _singleCardMode || slot.CardIndex == _heldIndex || _mode == DeckLayoutMode.Stack)
+            {
+                slot.NeedsBackUpload = true;
+                slot.BackHiRes = false;
+            }
         }
     }
 
@@ -1287,16 +1883,6 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
         return null;
     }
 
-    private void UpdateAccentLight()
-    {
-        if (ActiveCard is { } card)
-        {
-            var p = ContributorCardArt.PaletteFor(card.Tier);
-            _accentLight.Color = p.RimColor3D;
-            _ringMatA.Color = p.RimColor3D;
-        }
-    }
-
     private void ShowFallbackCard()
     {
         _fallbackHost.IsVisible = true;
@@ -1310,94 +1896,153 @@ public sealed class ContributorsDeckStage : Panel, IDisposable
             return;
         }
 
-        try
-        {
-            var next = _isFlipped
-                ? ContributorCardArt.RenderBackBitmap(card, _languageTag)
-                : ContributorCardArt.RenderFrontBitmap(card, _languageTag);
-            _fallbackImage.Source = next;
-            _fallbackBitmap?.Dispose();
-            _fallbackBitmap = next;
-        }
-        catch (Exception)
-        {
-            // Headless environments without Skia drawing may skip bitmap allocation cleanly.
-        }
-    }
-
-    public void Dispose()
-    {
-        if (_disposed)
-        {
-            return;
-        }
-
-        _disposed = true;
-        foreach (var s in _slots)
-        {
-            s.Dispose();
-        }
-
-        _slots.Clear();
-        _cardGeometry.Dispose();
-        _studioEnv.Dispose();
-        _ringA.Geometry.Dispose();
-        _ringMatA.Dispose();
-        _ringMatB.Dispose();
-        _particleGeo.Dispose();
-        _particleMat.Dispose();
         _fallbackBitmap?.Dispose();
-        _fallbackBitmap = null;
+        _fallbackBitmap = _heldFlipped
+            ? ContributorCardArt.RenderBackBitmap(card, _languageTag)
+            : ContributorCardArt.RenderFrontBitmap(card, _languageTag);
+        _fallbackImage.Source = _fallbackBitmap;
     }
 
-    private static float EaseOutQuint(float t)
-    {
-        var inv = 1f - t;
-        return 1f - (inv * inv * inv * inv * inv);
-    }
+    // ---- Math Helpers ----
 
-    private static float EaseOutCubic(float t)
+    private static float Lerp(float a, float b, float t) => a + ((b - a) * t);
+
+    private static float EaseOutCubic(float u)
     {
-        var inv = 1f - t;
+        var inv = 1f - u;
         return 1f - (inv * inv * inv);
     }
 
-    private static Vector3 CubicBezier(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
+    private static float EaseInOutQuart(float u)
     {
-        var u = 1f - t;
-        var uu = u * u;
-        var tt = t * t;
-        return (p0 * (uu * u)) + (p1 * (3f * uu * t)) + (p2 * (3f * u * tt)) + (p3 * (tt * t));
+        if (u < 0.5f)
+        {
+            return 8f * u * u * u * u;
+        }
+
+        var t = (-2f * u) + 2f;
+        return 1f - (t * t * t * t * 0.5f);
     }
 
-    private struct ParticleState
+    private static Vector3 QuadBezier(Vector3 a, Vector3 b, Vector3 c, float u)
     {
-        public Vector3 Home;
-        public Vector3 Position;
-        public Vector3 Velocity;
-        public Vector3 Color;
-        public float Phase;
-        public float DriftSpeed;
-        public float BurstLife;
+        var inv = 1f - u;
+        return (a * (inv * inv)) + (b * (2f * u * inv)) + (c * (u * u));
     }
 
-    private sealed class CardSlot(int slotIndex, Mesh mesh, PhysicalMaterial front, PhysicalMaterial back, PhysicalMaterial rim) : IDisposable
+    private static Vector3 RotateAroundY(Vector3 v, float angle)
+    {
+        var (s, c) = MathF.SinCos(angle);
+        return new Vector3((v.X * c) + (v.Z * s), v.Y, (-v.X * s) + (v.Z * c));
+    }
+
+    private static Vector3 NormalizeOrFallback(Vector3 v, Vector3 fallback)
+    {
+        var lenSq = v.LengthSquared();
+        return lenSq > 1e-8f ? v / MathF.Sqrt(lenSq) : fallback;
+    }
+
+    private static Quaternion EulerXyz(float rx, float ry, float rz) =>
+        Quaternion.CreateFromAxisAngle(AxisX, rx)
+        * Quaternion.CreateFromAxisAngle(Up, ry)
+        * Quaternion.CreateFromAxisAngle(AxisZ, rz);
+
+    /// <summary>Builds a right-handed quaternion whose local <c>+Z</c> points along <paramref name="forwardZ"/>
+    /// and local <c>+Y</c> aligns as closely as possible with <paramref name="worldUp"/>.</summary>
+    private static Quaternion QuaternionFacing(Vector3 forwardZ, Vector3 worldUp)
+    {
+        var nz = NormalizeOrFallback(forwardZ, AxisZ);
+        var rx = Vector3.Cross(worldUp, nz);
+        if (rx.LengthSquared() < 1e-6f)
+        {
+            rx = AxisX;
+        }
+        else
+        {
+            rx = Vector3.Normalize(rx);
+        }
+
+        var ry = Vector3.Cross(nz, rx);
+        var m = new Matrix4x4(
+            rx.X, rx.Y, rx.Z, 0f,
+            ry.X, ry.Y, ry.Z, 0f,
+            nz.X, nz.Y, nz.Z, 0f,
+            0f, 0f, 0f, 1f);
+        return Quaternion.Normalize(Quaternion.CreateFromRotationMatrix(m));
+    }
+
+    private static Vector3 ComputeJitter(string seed)
+    {
+        var h = 2166136261u;
+        foreach (var ch in seed)
+        {
+            h ^= ch;
+            h *= 16777619u;
+        }
+
+        float Next()
+        {
+            h ^= h >> 16;
+            h *= 2246822507u;
+            h ^= h >> 13;
+            h *= 3266489909u;
+            h ^= h >> 16;
+            return ((h / 4294967296f) * 2f) - 1f;
+        }
+
+        return new Vector3(Next(), Next(), Next());
+    }
+
+    private sealed class DealState
+    {
+        public bool Active;
+        public float T0;
+        public float Side = 1f;
+        public float Scale = 1f;
+        public float Fov0 = 34f;
+        public float Fov1 = 27f;
+        public float Dist = 1.5f;
+        public int Count;
+        public float[] X = new float[1];
+        public float[] Y = new float[1];
+        public float[] Z = new float[1];
+        public double[] R = new double[1];
+        public float Spin;
+        public float Lean = 0.5f;
+        public float Land = 1.2f;
+        public float End = 7.3f;
+        public Vector3 Off;
+        public Vector3 Right;
+        public Vector3 P0;
+        public Quaternion Q0 = Quaternion.Identity;
+        public Vector3 A0;
+        public Quaternion Qb = Quaternion.Identity;
+        public Vector3 StopPos;
+        public Vector3 Dir;
+        public Vector3 At;
+        public Vector3 Fh;
+    }
+
+    private sealed class CardSlot(int slotIndex, Mesh mesh, StandardMaterial frontMaterial, StandardMaterial backMaterial, StandardMaterial rimMaterial) : IDisposable
     {
         public int SlotIndex { get; } = slotIndex;
         public int CardIndex { get; set; } = -1;
+        public string RenderedLang { get; set; } = string.Empty;
         public Mesh Mesh { get; } = mesh;
-        public PhysicalMaterial FrontMaterial { get; } = front;
-        public PhysicalMaterial BackMaterial { get; } = back;
-        public PhysicalMaterial RimMaterial { get; } = rim;
+        public StandardMaterial FrontMaterial { get; } = frontMaterial;
+        public StandardMaterial BackMaterial { get; } = backMaterial;
+        public StandardMaterial RimMaterial { get; } = rimMaterial;
         public Texture? FrontTexture { get; set; }
         public Texture? BackTexture { get; set; }
-        public string RenderedLang { get; set; } = string.Empty;
-        public bool NeedsTextureUpload { get; set; } = true;
+        public bool NeedsFrontUpload { get; set; } = true;
+        public bool NeedsBackUpload { get; set; }
+        public bool HasBackTexture { get; set; }
+        public bool FrontHiRes { get; set; }
+        public bool BackHiRes { get; set; }
+        public Vector3 Jitter;
         public Vector3 CurrentPos;
-        public Vector3 CurrentRot;
+        public Quaternion CurrentRot = Quaternion.Identity;
         public float CurrentScale = 1f;
-        public Vector3 DealStartPos;
-        public Vector3 DealStartRot;
 
         public void Dispose()
         {

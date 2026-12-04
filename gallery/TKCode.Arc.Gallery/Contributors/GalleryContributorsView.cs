@@ -49,6 +49,7 @@ public sealed class GalleryContributorsView : Grid
     private readonly Button _tierAmber;
 
     private bool _showingWall;
+    private bool _wallBuilt;
     private string _tierFilter = "all";
 
     public GalleryContributorsView(GalleryShell shell)
@@ -59,6 +60,7 @@ public sealed class GalleryContributorsView : Grid
         // 1. 3D Deck Stage container
         _deckStage = new ContributorsDeckStage(singleCardMode: false);
         _deckStage.ActiveCardChanged += SyncHudCard;
+        _deckStage.HoldStateChanged += _ => SyncHudActions();
         _deckStage.DealStateChanged += _ => SyncHudActions();
         _deckStage.FlipStateChanged += _ => SyncHudActions();
         _deckStage.LayoutModeChanged += _ => SyncModeButtons();
@@ -87,7 +89,6 @@ public sealed class GalleryContributorsView : Grid
 
         SyncModeButtons();
         SyncHudActions();
-        RebuildWallCards();
 
         GalleryText.Track(this, () =>
         {
@@ -99,6 +100,10 @@ public sealed class GalleryContributorsView : Grid
             if (_showingWall)
             {
                 RebuildWallCards();
+            }
+            else
+            {
+                _wallBuilt = false;
             }
         });
     }
@@ -120,7 +125,11 @@ public sealed class GalleryContributorsView : Grid
         SyncModeButtons();
         if (wall)
         {
-            RebuildWallCards();
+            if (!_wallBuilt)
+            {
+                RebuildWallCards();
+                _wallBuilt = true;
+            }
         }
         else
         {
@@ -350,8 +359,8 @@ public sealed class GalleryContributorsView : Grid
             Padding = new Thickness(14, 8),
             CornerRadius = new CornerRadius(999),
             BorderThickness = new Thickness(1),
-            Background = new SolidColorBrush(Color.Parse("#D611131a")),
-            BorderBrush = new SolidColorBrush(Color.Parse("#2Effffff")),
+            Background = new SolidColorBrush(Color.Parse("#CC0e0e13")),
+            BorderBrush = new SolidColorBrush(Color.Parse("#22ffffff")),
             Child = strip,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Bottom,
@@ -490,14 +499,20 @@ public sealed class GalleryContributorsView : Grid
             };
         }
 
+        var badgeColor = card.Tier switch
+        {
+            ContributorTier.Obsidian => Color.Parse("#f2c690"),
+            ContributorTier.Titanium => Color.Parse("#94a3b8"),
+            _ => Color.Parse("#c99d4b"),
+        };
         var topRow = new DockPanel { LastChildFill = true };
         var noBadge = new Border
         {
             Padding = new Thickness(8, 3),
             CornerRadius = new CornerRadius(999),
-            Background = new SolidColorBrush(Color.FromArgb(0x28, palette.Accent.R, palette.Accent.G, palette.Accent.B)),
+            Background = new SolidColorBrush(Color.FromArgb(0x22, badgeColor.R, badgeColor.G, badgeColor.B)),
             BorderThickness = new Thickness(1),
-            BorderBrush = new SolidColorBrush(palette.BorderLight),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(0x66, badgeColor.R, badgeColor.G, badgeColor.B)),
             VerticalAlignment = VerticalAlignment.Top,
             Child = new TextBlock
             {
@@ -505,7 +520,7 @@ public sealed class GalleryContributorsView : Grid
                 FontFamily = new FontFamily("Geist Mono, JetBrains Mono, Consolas, monospace"),
                 FontSize = 11.5,
                 FontWeight = FontWeight.SemiBold,
-                Foreground = new SolidColorBrush(palette.Accent),
+                Foreground = new SolidColorBrush(badgeColor),
             },
         };
         DockPanel.SetDock(noBadge, Dock.Right);
@@ -584,9 +599,11 @@ public sealed class GalleryContributorsView : Grid
     private void SyncHudActions()
     {
         var dealt = _deckStage.IsDealt;
+        var held = _deckStage.IsHeld;
         _hudDealBtn.IsVisible = !dealt;
-        _hudFlipBtn.IsVisible = dealt;
-        _hudReturnBtn.IsVisible = dealt;
+        _hudFlipBtn.IsVisible = held && !dealt;
+        _hudDetailBtn.IsVisible = !dealt;
+        _hudReturnBtn.IsVisible = held || dealt;
     }
 
     private void SyncModeButtons()

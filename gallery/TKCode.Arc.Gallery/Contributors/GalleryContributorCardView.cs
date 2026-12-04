@@ -78,18 +78,27 @@ public sealed class GalleryContributorCardView : UserControl
         topRow.Children.Add(crumbTitle);
         column.Children.Add(topRow);
 
-        // 2. Full-width 3D PBR metallic card hero stage
-        _heroStage = new ContributorsDeckStage(singleCardMode: true) { Height = 460 };
+        // 2. Full-width rosette-textured obsidian hero stage with transparent 3D PBR metallic card
+        _heroStage = new ContributorsDeckStage(singleCardMode: true) { Height = 480 };
         _heroStage.SetCards([card], initialIndex: 0);
+        var heroBackdrop = new Image
+        {
+            Source = ContributorCardArt.RenderHeroBackdropBitmap(card.PatternSeed, 1280, 520),
+            Stretch = Stretch.UniformToFill,
+            IsHitTestVisible = false,
+        };
+        var heroLayers = new Grid { Height = 480 };
+        heroLayers.Children.Add(heroBackdrop);
+        heroLayers.Children.Add(_heroStage);
         var stageFrame = new Border
         {
-            CornerRadius = new CornerRadius(20),
+            CornerRadius = new CornerRadius(18),
             BorderThickness = new Thickness(1),
             ClipToBounds = true,
-            Child = _heroStage,
-            Background = new SolidColorBrush(Color.Parse("#07080c")),
+            Child = heroLayers,
+            Background = new SolidColorBrush(Color.Parse("#0b0b0f")),
+            BorderBrush = new SolidColorBrush(Color.Parse("#1effffff")),
         };
-        ArcTokens.Bind(stageFrame, Border.BorderBrushProperty, ArcDesignTokenKind.BorderSubtle);
         column.Children.Add(stageFrame);
 
         // 3. Action bar (Flip, Replay 3D Deal, Export Dual-Sided PNG, Export Social OG PNG, Copy Link, Share on X)
