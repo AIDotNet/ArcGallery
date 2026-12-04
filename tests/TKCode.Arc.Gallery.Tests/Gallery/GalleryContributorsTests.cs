@@ -1,0 +1,162 @@
+using System.Security.Cryptography;
+using Avalonia.Headless.XUnit;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using TKCode.Arc.Gallery.Contributors;
+using TKCode.Arc.Gallery.Shell;
+using TKCode.Arc.Graphics3D;
+using TKCode.Arc.Motion;
+
+namespace TKCode.Arc.Tests.Gallery;
+
+/// <summary>Contributors leaderboard, ES256 pure-C# verification, PNG iTXt proof codec, scoring, and shell views.</summary>
+public class GalleryContributorsTests
+{
+    [Fact]
+    public void Pure_CSharp_Es256_Verifier_Validates_Real_Ecdsa_And_Rejects_Tampering()
+    {
+        using var ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        using var other = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var jwk = ContributorCrypto.ExportPublicJwk(ecdsa, "test-key-01");
+        var wrongJwk = ContributorCrypto.ExportPublicJwk(other, "test-key-01");
+
+        var stats = new ContributorStats(12, 45, 5, 3, 2100, 420, 310);
+        var payload = ContributorCrypto.BuildCanonicalPayload(
+            1, "https://docs.tkcode.si", "AIDotNet/TKCode.Arc",
+            cardNo: 1, githubUserId: 61819790, login: "239573049",
+            tier: ContributorTier.Obsidian, stats: stats,
+            firstVersion: "v1.0.0", firstContributionAt: "2026-10",
+            authorNote: "Hello Arc!", issuedAt: "2026-12-04T08:00:00Z", keyId: "test-key-01");
+
+        var sig = ContributorCrypto.SignEs256(ecdsa, payload);
+        ContributorCrypto.VerifyEs256(jwk, payload, sig).ShouldBeTrue();
+        ContributorCrypto.VerifyEs256(jwk, payload.Replace("310", "999", StringComparison.Ordinal), sig).ShouldBeFalse();
+        ContributorCrypto.VerifyEs256(wrongJwk, payload, sig).ShouldBeFalse();
+        ContributorCrypto.VerifyEs256(jwk, payload, "AAAA").ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Crockford_Normalize_Preserves_Arc_Prefix_And_Normalizes_Body()
+    {
+        ContributorCrypto.NormalizeVerifyCode("arc 000o i2l4o6").ShouldBe("ARC-0000-121406");
+        ContributorCrypto.NormalizeVerifyCode("ARC-0001-7K9P2Q").ShouldBe("ARC-0001-7K9P2Q");
+    }
+
+    [Fact]
+    public void Png_Proof_Embed_Extract_And_Tamper_Detection_Work_End_To_End()
+    {
+        var dataset = ContributorDataStore.Dataset;
+        var jwks = ContributorDataStore.Jwks;
+        dataset.Contributors.ShouldNotBeEmpty();
+        var card = dataset.Contributors[0];
+
+        var rawPng = Png.Encode(4, 4, new byte[4 * 4 * 4]);
+        var proof = ContributorCrypto.BuildProofEnvelope(card, jwks.Issuer, jwks.Repository);
+        var signedPng = ContributorCrypto.EmbedPngProof(rawPng, proof);
+
+        var ok = ContributorCrypto.VerifyPng(signedPng, jwks, dataset);
+        ok.IsAuthentic.ShouldBeTrue(ok.Detail);
+        ok.MatchedCard!.GithubUserId.ShouldBe(card.GithubUserId);
+
+        // Tamper envelope score while keeping original signature -> must be rejected.
+        var tamperedProof = proof with { Score = proof.Score + 1000 };
+        var tamperedPng = ContributorCrypto.EmbedPngProof(rawPng, tamperedProof);
+        var fail = ContributorCrypto.VerifyPng(tamperedPng, jwks, dataset);
+        fail.IsAuthentic.ShouldBeFalse();
+        fail.Status.ShouldBe(CardVerificationStatus.TamperedSignature);
+
+        // Plain PNG without proof chunk -> MissingProof.
+        var plain = ContributorCrypto.VerifyPng(rawPng, jwks, dataset);
+        plain.Status.ShouldBe(CardVerificationStatus.MissingProof);
+    }
+
+    [Fact]
+    public void Every_Bundled_Contributor_Card_Passes_Es256_Verification()
+    {
+        var dataset = ContributorDataStore.Dataset;
+        var jwks = ContributorDataStore.Jwks;
+        dataset.Repository.ShouldBe("AIDotNet/TKCode.Arc");
+        dataset.Contributors.Count.ShouldBeGreaterThan(0);
+        jwks.Keys.Count.ShouldBeGreaterThan(0);
+
+        foreach (var card in dataset.Contributors)
+        {
+            var result = ContributorCrypto.VerifyCard(card, jwks);
+            result.IsAuthentic.ShouldBeTrue($"Card #{card.CardNo} @{card.Login} failed: {result.Detail}");
+            ContributorDataStore.VerifyByCodeOrQuery(card.VerifyCode).IsAuthentic.ShouldBeTrue();
+        }
+    }
+
+    [Fact]
+    public void Scoring_And_Note_Sanitization_Enforce_Rules()
+    {
+        ContributorTier.FromScore(100).ShouldBe(ContributorTier.Obsidian);
+        ContributorTier.FromScore(25).ShouldBe(ContributorTier.Titanium);
+        ContributorTier.FromScore(10).ShouldBe(ContributorTier.Amber);
+
+        // Non-code issue cap stops farming.
+        var capped = ContributorScoring.ComputeWeightedScore(0, 0, 0, 50);
+        capped.ShouldBe(ContributorScoring.MaxNonCodeBonusPoints);
+
+        // Author note strips control characters and clamps to 60 chars.
+        var note = ContributorScoring.SanitizeAuthorNote("  hello\n\tworld  " + new string('x', 80));
+        note!.Length.ShouldBe(ContributorScoring.MaxAuthorNoteLength);
+        note.ShouldNotContain("\n");
+    }
+
+    [Fact]
+    public void Contributor_Routes_Parse_And_Format_Correctly()
+    {
+        GalleryRoute.Contributors.Path.ShouldBe("/contributors");
+        GalleryRoute.Parse("/contributors")!.ShouldBe(GalleryRoute.Contributors);
+        GalleryRoute.Parse("/Contributors/")!.ShouldBe(GalleryRoute.Contributors);
+
+        GalleryRoute.ContributorsVerify.Path.ShouldBe("/contributors/verify");
+        GalleryRoute.Parse("/contributors/verify")!.ShouldBe(GalleryRoute.ContributorsVerify);
+
+        var card = ContributorDataStore.Dataset.Contributors[0];
+        var route = GalleryRoute.ContributorCard(card.Login);
+        route.Path.ShouldBe($"/c/{card.Login}");
+        GalleryRoute.Parse($"/c/{card.Login}")!.ShouldBe(route);
+        GalleryRoute.Parse("/c/").ShouldBeNull();
+        GalleryRoute.Parse("/contributors/unknown").ShouldBeNull();
+    }
+
+    [AvaloniaFact]
+    public void Shell_Opens_Contributors_Deck_Default_Wheel_Card_Detail_And_Verify_View()
+    {
+        var shell = new GalleryShell(GalleryRoute.Contributors);
+        var window = TestHelpers.Show(shell);
+        ArcMotion.SetLevel(window, ArcMotionLevel.Off);
+        window.Width = 1280;
+        window.Height = 860;
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            var view = window.GetVisualDescendants().OfType<GalleryContributorsView>().Single();
+            view.DeckStage.LayoutMode.ShouldBe(DeckLayoutMode.Wheel);
+            view.IsShowingWall.ShouldBeFalse();
+            shell.TopBar.MarkedNavIndex.ShouldBe(4);
+
+            view.ShowWall(true);
+            Dispatcher.UIThread.RunJobs();
+            view.IsShowingWall.ShouldBeTrue();
+
+            var first = ContributorDataStore.Dataset.Contributors[0];
+            shell.Navigate(GalleryRoute.ContributorCard(first.Login));
+            Dispatcher.UIThread.RunJobs();
+            var detail = window.GetVisualDescendants().OfType<GalleryContributorCardView>().Single();
+            detail.Card!.Login.ShouldBe(first.Login);
+
+            shell.Navigate(GalleryRoute.ContributorsVerify);
+            Dispatcher.UIThread.RunJobs();
+            var verify = window.GetVisualDescendants().OfType<GalleryContributorVerifyView>().Single();
+            verify.RunCodeVerification(first.VerifyCode);
+            Dispatcher.UIThread.RunJobs();
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+}

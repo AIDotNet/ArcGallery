@@ -32,6 +32,7 @@ internal static class GallerySiteFooter
             Page(GalleryShellLangResourceKind.NavProjects, () => GalleryRoute.Projects),
             Page(GalleryShellLangResourceKind.Category_Docs, () => shell.RouteFor(GalleryRouteKind.Docs)),
             Page(GalleryShellLangResourceKind.NavChangelog, () => GallerySite.Docs("DocsChangelog")),
+            Page(GalleryShellLangResourceKind.NavContributors, () => GalleryRoute.Contributors),
             Page(GalleryShellLangResourceKind.NavFriends, () => GalleryRoute.Friends),
             Site("nextco.work", GalleryFriends.SponsorSite("footer"))
         };

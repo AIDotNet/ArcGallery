@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Avalonia;
 using Avalonia.Headless;
+using TKCode.Arc.Gallery.Contributors;
 
 namespace TKCode.Arc.Gallery.Llms;
 
@@ -43,7 +44,19 @@ public static class Program
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllText(path, file.Text, utf8);
         }
-        Console.WriteLine($"Wrote {files.Count} files ({files.Sum(f => utf8.GetByteCount(f.Text)) / 1024} KB) for {baseUrl} to {root}");
+
+        // Publish official contributor card JWKS and signed dataset alongside the static WebAssembly site.
+        WriteStaticFile(root, ".well-known/tkcode-contributor-keys.json", ContributorDataStore.GetJwksJson(), utf8);
+        WriteStaticFile(root, "contributors/data.json", ContributorDataStore.GetDatasetJson(), utf8);
+
+        Console.WriteLine($"Wrote {files.Count + 2} files ({files.Sum(f => utf8.GetByteCount(f.Text)) / 1024} KB) for {baseUrl} to {root}");
         return 0;
+    }
+
+    private static void WriteStaticFile(string root, string relativePath, string content, Encoding encoding)
+    {
+        var path = Path.Combine(root, relativePath);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, content, encoding);
     }
 }

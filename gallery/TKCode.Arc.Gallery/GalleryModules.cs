@@ -116,10 +116,15 @@ public static class GalleryModules
     private static bool NeedsGraphics3DBackend(GalleryEntry entry) =>
         s_graphics3DBackend is not null && s_graphics3D is not { IsCompleted: true } && GalleryCatalog.Graphics3D.AllEntries.Contains(entry);
 
-    private static async Task<bool> EnsureGraphics3DBackendAsync()
+    /// <summary>Ensures the browser WebGL 2 backend for <see cref="Viewport3D"/> is loaded when the host supplies one.</summary>
+    public static async Task<bool> EnsureGraphics3DBackendAsync()
     {
-        await (s_graphics3D ??= s_graphics3DBackend!());
-        return true;
+        if (s_graphics3DBackend is null)
+        {
+            return true;
+        }
+
+        return await (s_graphics3D ??= s_graphics3DBackend());
     }
 
     /// <summary>

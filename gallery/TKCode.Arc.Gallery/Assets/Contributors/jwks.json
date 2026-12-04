@@ -1,0 +1,15 @@
+{
+  "issuer": "https://docs.tkcode.si",
+  "repository": "AIDotNet/TKCode.Arc",
+  "keys": [
+    {
+      "kty": "EC",
+      "crv": "P-256",
+      "alg": "ES256",
+      "use": "sig",
+      "kid": "tkcode-arc-2026-01",
+      "x": "g_laymnQRxThn8btWajsqZ7cPM4sLZQp9JXT-ujZC2M",
+      "y": "flHC3p7ZMCMZu1F4h_UHWi7gQIKgWr2Z9W9FK6uBsf4"
+    }
+  ]
+}

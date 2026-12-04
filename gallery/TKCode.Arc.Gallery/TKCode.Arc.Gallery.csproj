@@ -43,11 +43,13 @@
         </ItemGroup>
     </Target>
 
-    <!-- The brand logo (Shell/GalleryBrand.cs). -->
+    <!-- The brand logo (Shell/GalleryBrand.cs) and signed contributor cards (Assets/Contributors/**). -->
     <ItemGroup>
         <AvaloniaResource Include="Assets/*.png" />
         <AvaloniaResource Include="Assets/community-qq.jpg" />
         <AvaloniaResource Include="Assets/Graphics3D/*.glb" />
+        <AvaloniaResource Include="Assets/Contributors/*.json" />
+        <AvaloniaResource Include="Assets/Contributors/avatars/*.png" />
     </ItemGroup>
 
     <!-- The video demos' poster and captions (Demos/Video, VideoDemoMedia). The clip itself is a resource of TKCode.Arc.Gallery.Shots

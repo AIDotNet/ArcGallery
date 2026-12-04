@@ -1,4 +1,5 @@
 using TKCode.Arc.Gallery.Catalog;
+using TKCode.Arc.Gallery.Contributors;
 using TKCode.Arc.Gallery.DemoApp;
 
 namespace TKCode.Arc.Gallery.Shell;
@@ -25,7 +26,16 @@ public enum GalleryRouteKind
     Settings,
 
     /// <summary>The A2UI Chat app (its own layout, like the dashboard demo).</summary>
-    A2UI
+    A2UI,
+
+    /// <summary>The Contributors 3D card deck and leaderboard (<c>/contributors</c>).</summary>
+    Contributors,
+
+    /// <summary>An individual shareable contributor card (<c>/c/{slug}</c>).</summary>
+    ContributorCard,
+
+    /// <summary>The standalone anti-forgery verification center (<c>/contributors/verify</c>).</summary>
+    ContributorsVerify
 }
 
 /// <summary>
@@ -59,6 +69,15 @@ public sealed record GalleryRoute(GalleryRouteKind Kind, GalleryEntry? Entry = n
     /// <summary>The A2UI Chat app.</summary>
     public static GalleryRoute A2UI { get; } = new(GalleryRouteKind.A2UI);
 
+    /// <summary>The Contributors 3D metallic card deck and leaderboard.</summary>
+    public static GalleryRoute Contributors { get; } = new(GalleryRouteKind.Contributors);
+
+    /// <summary>An individual shareable contributor card at <c>/c/{slug}</c>.</summary>
+    public static GalleryRoute ContributorCard(string slug) => new(GalleryRouteKind.ContributorCard, Page: slug);
+
+    /// <summary>The standalone anti-forgery contributor card verification page.</summary>
+    public static GalleryRoute ContributorsVerify { get; } = new(GalleryRouteKind.ContributorsVerify);
+
     /// <summary>The desktop app's settings page <paramref name="page"/> (one of <see cref="GallerySettingsView.Pages"/>).</summary>
     public static GalleryRoute Settings(string page) => new(GalleryRouteKind.Settings, Page: page);
 
@@ -91,6 +110,9 @@ public sealed record GalleryRoute(GalleryRouteKind Kind, GalleryEntry? Entry = n
         GalleryRouteKind.Projects => "/projects",
         GalleryRouteKind.ComponentsIndex => "/components",
         GalleryRouteKind.A2UI => "/a2ui",
+        GalleryRouteKind.Contributors => "/contributors",
+        GalleryRouteKind.ContributorCard => $"/c/{Page}",
+        GalleryRouteKind.ContributorsVerify => "/contributors/verify",
         GalleryRouteKind.Settings => $"/settings/{Page}",
         GalleryRouteKind.Demo => Page is null ? "/demo" : $"/demo/{Page}",
         _ => Entry is null ? "/" : $"/{Kind.ToString().ToLowerInvariant()}/{Entry.Slug}"
@@ -104,6 +126,11 @@ public sealed record GalleryRoute(GalleryRouteKind Kind, GalleryEntry? Entry = n
         GalleryRouteKind.Projects => $"Open source · {Brand}",
         GalleryRouteKind.ComponentsIndex => $"Components · {Brand}",
         GalleryRouteKind.A2UI => $"A2UI Chat · {Brand}",
+        GalleryRouteKind.Contributors => $"Contributors · {Brand}",
+        GalleryRouteKind.ContributorCard => ContributorDataStore.FindBySlug(Page) is { } card
+            ? $"{card.DisplayName} · Contributor #{card.FormattedCardNo} · {Brand}"
+            : $"Contributor Card · {Brand}",
+        GalleryRouteKind.ContributorsVerify => $"Verify Card · {Brand}",
         GalleryRouteKind.Settings => $"Settings · {Brand}",
         GalleryRouteKind.Demo => DemoPages.Find(Page) is { } page ? $"{page.Title} · Demo · {Brand}" : $"Demo · {Brand}",
         _ => Entry is null ? Brand : $"{Entry.Title} · {Brand}"
@@ -145,6 +172,20 @@ public sealed record GalleryRoute(GalleryRouteKind Kind, GalleryEntry? Entry = n
         {
             return A2UI;
         }
+        if (segments[0].Equals("contributors", StringComparison.OrdinalIgnoreCase))
+        {
+            return segments.Length switch
+            {
+                1 => Contributors,
+                2 when segments[1].Equals("verify", StringComparison.OrdinalIgnoreCase) => ContributorsVerify,
+                _ => null
+            };
+        }
+        if (segments.Length == 2 && segments[0].Equals("c", StringComparison.OrdinalIgnoreCase))
+        {
+            var slug = Uri.UnescapeDataString(segments[1]).Trim();
+            return slug.Length > 0 ? ContributorCard(slug) : null;
+        }
         if (segments[0].Equals("settings", StringComparison.OrdinalIgnoreCase))
         {
             // The site has no settings, so the address means nothing there.
@@ -161,7 +202,7 @@ public sealed record GalleryRoute(GalleryRouteKind Kind, GalleryEntry? Entry = n
                 _ => null
             };
         }
-        if (segments.Length != 2 || !Enum.TryParse<GalleryRouteKind>(segments[0], ignoreCase: true, out var kind) || kind is GalleryRouteKind.Home or GalleryRouteKind.Friends or GalleryRouteKind.Demo or GalleryRouteKind.StreamMark or GalleryRouteKind.Projects or GalleryRouteKind.ComponentsIndex or GalleryRouteKind.Settings or GalleryRouteKind.A2UI)
+        if (segments.Length != 2 || !Enum.TryParse<GalleryRouteKind>(segments[0], ignoreCase: true, out var kind) || kind is GalleryRouteKind.Home or GalleryRouteKind.Friends or GalleryRouteKind.Demo or GalleryRouteKind.StreamMark or GalleryRouteKind.Projects or GalleryRouteKind.ComponentsIndex or GalleryRouteKind.Settings or GalleryRouteKind.A2UI or GalleryRouteKind.Contributors or GalleryRouteKind.ContributorCard or GalleryRouteKind.ContributorsVerify)
         {
             return null;
         }

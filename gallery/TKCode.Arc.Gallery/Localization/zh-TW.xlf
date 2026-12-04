@@ -2467,5 +2467,293 @@
         <target state="translated">文字輸入</target>
       </segment>
     </unit>
+    <unit id="NavContributors">
+      <segment>
+        <source>Contributors</source>
+        <target state="translated">貢獻榜</target>
+      </segment>
+    </unit>
+    <unit id="ContribTitle">
+      <segment>
+        <source>TKCode.Arc Contributors</source>
+        <target state="translated">TKCode.Arc 貢獻榜</target>
+      </segment>
+    </unit>
+    <unit id="ContribSubtitle">
+      <segment>
+        <source>Every merged PR, main-branch commit, release, and credited issue in AIDotNet/TKCode.Arc mints a verifiable metallic contributor card signed with ES256.</source>
+        <target state="translated">在 AIDotNet/TKCode.Arc 主儲存庫的每一次已合併 PR、主分支提交、版本發佈與採納回報，都會鑄造一張具 ES256 數位簽章的防偽金屬貢獻卡。</target>
+      </segment>
+    </unit>
+    <unit id="ContribModeStack">
+      <segment>
+        <source>Stack</source>
+        <target state="translated">翻閱</target>
+      </segment>
+    </unit>
+    <unit id="ContribModeWheel">
+      <segment>
+        <source>Holder</source>
+        <target state="translated">卡夾</target>
+      </segment>
+    </unit>
+    <unit id="ContribModeFan">
+      <segment>
+        <source>Fan</source>
+        <target state="translated">鋪開</target>
+      </segment>
+    </unit>
+    <unit id="ContribModeConstellation">
+      <segment>
+        <source>Galaxy</source>
+        <target state="translated">星河</target>
+      </segment>
+    </unit>
+    <unit id="ContribModeWall">
+      <segment>
+        <source>Leaderboard</source>
+        <target state="translated">榜單檢視</target>
+      </segment>
+    </unit>
+    <unit id="ContribSearchPlaceholder">
+      <segment>
+        <source>Search name, @GitHub or #0001</source>
+        <target state="translated">搜尋姓名、@GitHub 或 #0001</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyNav">
+      <segment>
+        <source>Verify</source>
+        <target state="translated">驗真</target>
+      </segment>
+    </unit>
+    <unit id="ContribDealCard">
+      <segment>
+        <source>Deal card</source>
+        <target state="translated">發牌</target>
+      </segment>
+    </unit>
+    <unit id="ContribFlipCard">
+      <segment>
+        <source>Flip card</source>
+        <target state="translated">翻面檢視貢獻</target>
+      </segment>
+    </unit>
+    <unit id="ContribOpenCard">
+      <segment>
+        <source>Card details</source>
+        <target state="translated">卡片詳情</target>
+      </segment>
+    </unit>
+    <unit id="ContribReturnDeck">
+      <segment>
+        <source>Return</source>
+        <target state="translated">收回牌堆</target>
+      </segment>
+    </unit>
+    <unit id="ContribStatTotal">
+      <segment>
+        <source>Contributors</source>
+        <target state="translated">位貢獻者</target>
+      </segment>
+    </unit>
+    <unit id="ContribStatScore">
+      <segment>
+        <source>Weighted score</source>
+        <target state="translated">總加權積分</target>
+      </segment>
+    </unit>
+    <unit id="ContribTierObsidian">
+      <segment>
+        <source>Obsidian</source>
+        <target state="translated">黑曜金</target>
+      </segment>
+    </unit>
+    <unit id="ContribTierTitanium">
+      <segment>
+        <source>Titanium</source>
+        <target state="translated">鈦銀</target>
+      </segment>
+    </unit>
+    <unit id="ContribTierAmber">
+      <segment>
+        <source>Amber</source>
+        <target state="translated">琥珀銅</target>
+      </segment>
+    </unit>
+    <unit id="ContribNoMatch">
+      <segment>
+        <source>No contributors match the current filter.</source>
+        <target state="translated">沒有符合目前篩選條件的貢獻者。</target>
+      </segment>
+    </unit>
+    <unit id="ContribBackToDeck">
+      <segment>
+        <source>Back to contributors</source>
+        <target state="translated">返回貢獻榜</target>
+      </segment>
+    </unit>
+    <unit id="ContribOpenGitHub">
+      <segment>
+        <source>GitHub profile</source>
+        <target state="translated">GitHub 個人頁面</target>
+      </segment>
+    </unit>
+    <unit id="ContribReplayDeal">
+      <segment>
+        <source>3D deal replay</source>
+        <target state="translated">3D 發牌演出</target>
+      </segment>
+    </unit>
+    <unit id="ContribSaveDualPng">
+      <segment>
+        <source>Save dual-sided PNG</source>
+        <target state="translated">儲存雙面防偽長圖</target>
+      </segment>
+    </unit>
+    <unit id="ContribSaveOgPng">
+      <segment>
+        <source>Save social PNG</source>
+        <target state="translated">儲存正面社群圖</target>
+      </segment>
+    </unit>
+    <unit id="ContribCopyShareLink">
+      <segment>
+        <source>Copy share link</source>
+        <target state="translated">複製分享連結</target>
+      </segment>
+    </unit>
+    <unit id="ContribShareX">
+      <segment>
+        <source>Share on X</source>
+        <target state="translated">分享到 X</target>
+      </segment>
+    </unit>
+    <unit id="ContribExportSuccess">
+      <segment>
+        <source>Saved signed anti-forgery PNG</source>
+        <target state="translated">已儲存具防偽簽章的 PNG 卡片圖</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifiedHeadline">
+      <segment>
+        <source>Verified by docs.tkcode.si official ES256 digital signature</source>
+        <target state="translated">已通過 docs.tkcode.si 官方 ES256 數位簽章驗真</target>
+      </segment>
+    </unit>
+    <unit id="ContribTamperedHeadline">
+      <segment>
+        <source>Verification failed or proof invalid</source>
+        <target state="translated">驗真失敗或簽章憑證無效</target>
+      </segment>
+    </unit>
+    <unit id="ContribOpenVerifyPage">
+      <segment>
+        <source>Open verification center</source>
+        <target state="translated">前往獨立驗真頁</target>
+      </segment>
+    </unit>
+    <unit id="ContribViewJwks">
+      <segment>
+        <source>Public key JWKS</source>
+        <target state="translated">檢視公鑰 JWKS</target>
+      </segment>
+    </unit>
+    <unit id="ContribAuthorNoteLabel">
+      <segment>
+        <source>Author's note (personal message)</source>
+        <target state="translated">貢獻者寄語（個人附言）</target>
+      </segment>
+    </unit>
+    <unit id="ContribAuthorNoteSeparation">
+      <segment>
+        <source>Visually and cryptographically separated from immutable official contribution facts.</source>
+        <target state="translated">與不可竄改的官方貢獻事實在視覺與簽章結構上嚴格分軌呈現。</target>
+      </segment>
+    </unit>
+    <unit id="ContribHighlightsTitle">
+      <segment>
+        <source>Verified contributions to AIDotNet/TKCode.Arc</source>
+        <target state="translated">在 AIDotNet/TKCode.Arc 的官方認證貢獻</target>
+      </segment>
+    </unit>
+    <unit id="ContribBindingTitle">
+      <segment>
+        <source>How this card is bound to its contributor</source>
+        <target state="translated">卡片如何與貢獻者綁定</target>
+      </segment>
+    </unit>
+    <unit id="ContribBindingText">
+      <segment>
+        <source>Bound permanently to immutable GitHub Numeric UID {0} on {1}. Card serial numbers never shift, and exported PNGs carry an offline-verifiable ES256 proof chunk.</source>
+        <target state="translated">本卡永久綁定至 {1} 上的不可變 GitHub 數字 UID {0}；卡號永不變動，匯出的 PNG 原圖內嵌可離線驗證的 ES256 數位簽章憑證區塊。</target>
+      </segment>
+    </unit>
+    <unit id="ContribCardNotFound">
+      <segment>
+        <source>Contributor card not found</source>
+        <target state="translated">找不到該貢獻者卡片</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyTitle">
+      <segment>
+        <source>Contributor Card Verification</source>
+        <target state="translated">貢獻卡片防偽驗真</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifySubtitle">
+      <segment>
+        <source>Verify any TKCode.Arc contributor card offline using its short code or by inspecting the ES256 cryptographic proof embedded inside an exported PNG.</source>
+        <target state="translated">無須連線即可透過卡背短驗真碼，或直接讀取匯出 PNG 卡片內嵌的 ES256 密碼學簽章區塊核驗真偽。</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyByCodeTitle">
+      <segment>
+        <source>Verify by short code or handle</source>
+        <target state="translated">以短驗真碼或 GitHub 帳號核驗</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyByCodeHint">
+      <segment>
+        <source>Enter the ARC-XXXX-XXXXXX code printed on the back of a card, or a GitHub handle.</source>
+        <target state="translated">輸入卡片背面的 ARC-XXXX-XXXXXX 驗真碼或 GitHub 使用者名稱。</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyCodePlaceholder">
+      <segment>
+        <source>ARC-0001-XXXXXX or @handle</source>
+        <target state="translated">輸入 ARC-0001-XXXXXX 或 @帳號</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyButton">
+      <segment>
+        <source>Verify authenticity</source>
+        <target state="translated">立即驗真</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyByPngTitle">
+      <segment>
+        <source>Verify an exported PNG card</source>
+        <target state="translated">核驗匯出的 PNG 卡片原圖</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyByPngHint">
+      <segment>
+        <source>Select an exported card PNG to inspect its embedded TKCode-Card-Proof chunk and verify its ECDSA P-256 signature locally.</source>
+        <target state="translated">選擇匯出的卡片 PNG，於本機擷取內嵌的 TKCode-Card-Proof 資料區塊並以官方公鑰驗證 ECDSA P-256 簽章。</target>
+      </segment>
+    </unit>
+    <unit id="ContribVerifyPickPng">
+      <segment>
+        <source>Select card PNG file</source>
+        <target state="translated">選擇 PNG 卡片檔案</target>
+      </segment>
+    </unit>
+    <unit id="ContribPublicKeyTitle">
+      <segment>
+        <source>Official verification public key (JWKS)</source>
+        <target state="translated">官方驗真公鑰（JWKS）</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

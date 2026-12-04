@@ -44,11 +44,11 @@ public sealed class GalleryTopBar : Border
     private readonly Button _language;
     private readonly TextBlock _languageName;
     private readonly MenuSurface _languageMenu;
-    private readonly string[] _navValues = ["components", "projects", "docs", "a2ui"];
+    private readonly string[] _navValues = ["components", "projects", "docs", "a2ui", "contributors"];
     private readonly GalleryShellLangResourceKind[] _navLabels =
     [
         GalleryShellLangResourceKind.Components, GalleryShellLangResourceKind.NavProjects, GalleryShellLangResourceKind.Category_Docs,
-        GalleryShellLangResourceKind.NavA2UI
+        GalleryShellLangResourceKind.NavA2UI, GalleryShellLangResourceKind.NavContributors
     ];
     private readonly List<(SiteHeaderLink Link, GalleryShellLangResourceKind Label, GalleryShellLangResourceKind Text, Func<GalleryRoute> Route)> _componentLinks = new();
     private readonly Button? _download;
@@ -115,6 +115,7 @@ public sealed class GalleryTopBar : Border
                         "docs" => shell.RouteFor(GalleryRouteKind.Docs),
                         "projects" => GalleryRoute.Projects,
                         "a2ui" => GalleryRoute.A2UI,
+                        "contributors" => GalleryRoute.Contributors,
                         _ => GalleryRoute.ComponentsIndex
                     });
                     break;
@@ -603,6 +604,7 @@ public sealed class GalleryTopBar : Border
             GalleryRouteKind.Docs => "docs",
             GalleryRouteKind.Projects or GalleryRouteKind.StreamMark => "projects",
             GalleryRouteKind.A2UI => "a2ui",
+            GalleryRouteKind.Contributors or GalleryRouteKind.ContributorCard or GalleryRouteKind.ContributorsVerify => "contributors",
             _ => null
         };
     }

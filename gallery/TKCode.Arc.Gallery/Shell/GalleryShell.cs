@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using TKCode.Arc.DesignTokens;
 using TKCode.Arc.Gallery.Catalog;
+using TKCode.Arc.Gallery.Contributors;
 using TKCode.Arc.Gallery.DemoApp;
 using TKCode.Arc.Gallery.Localization;
 using TKCode.Arc.Gallery.Pages;
@@ -52,6 +53,8 @@ public sealed class GalleryShell : Grid
     private GallerySettingsView? _settings;
     private GalleryHomeView? _home;
     private GalleryFriendsView? _friends;
+    private GalleryContributorsView? _contributors;
+    private GalleryContributorVerifyView? _contributorsVerify;
     private DemoAppView? _demo;
     private GalleryRoute _route = GalleryRoute.Home;
     private GalleryEntry? _lastComponent;
@@ -279,6 +282,31 @@ public sealed class GalleryShell : Grid
             SetRoute(GalleryRoute.Friends);
             return;
         }
+        if (route.Kind == GalleryRouteKind.Contributors)
+        {
+            HideSidebar();
+            ReleaseFocusFromPage();
+            _pageHost.Content = _contributors ??= new GalleryContributorsView(this);
+            SetRoute(GalleryRoute.Contributors);
+            return;
+        }
+        if (route.Kind == GalleryRouteKind.ContributorCard)
+        {
+            HideSidebar();
+            ReleaseFocusFromPage();
+            var slug = route.Page ?? string.Empty;
+            _pageHost.Content = new GalleryContributorCardView(this, slug);
+            SetRoute(GalleryRoute.ContributorCard(slug));
+            return;
+        }
+        if (route.Kind == GalleryRouteKind.ContributorsVerify)
+        {
+            HideSidebar();
+            ReleaseFocusFromPage();
+            _pageHost.Content = _contributorsVerify ??= new GalleryContributorVerifyView(this);
+            SetRoute(GalleryRoute.ContributorsVerify);
+            return;
+        }
         if (route.Entry is not { } entry)
         {
             HideSidebar();
@@ -466,7 +494,9 @@ public sealed class GalleryShell : Grid
     private bool IsEntryPageShown => _pageHost.Content is { } content
         && !ReferenceEquals(content, _home) && !ReferenceEquals(content, _friends) && !ReferenceEquals(content, _demo)
         && !ReferenceEquals(content, _streamMark) && !ReferenceEquals(content, _projects) && !ReferenceEquals(content, _components)
-        && !ReferenceEquals(content, _settings) && !ReferenceEquals(content, _a2ui);
+        && !ReferenceEquals(content, _settings) && !ReferenceEquals(content, _a2ui)
+        && !ReferenceEquals(content, _contributors) && !ReferenceEquals(content, _contributorsVerify)
+        && content is not GalleryContributorCardView;
 
     /// <summary>
     /// The window remembers the last focused element of its focus scope, and Avalonia forgets it only when that element

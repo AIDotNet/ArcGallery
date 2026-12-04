@@ -4,6 +4,7 @@ using Avalonia.Browser;
 using TKCode.Arc;
 using TKCode.Arc.Fonts;
 using TKCode.Arc.Gallery;
+using TKCode.Arc.Gallery.Contributors;
 using TKCode.Arc.Gallery.Demos;
 using TKCode.Arc.Gallery.Docs;
 using TKCode.Arc.Gallery.Localization;
@@ -62,6 +63,12 @@ internal sealed partial class Program
         GalleryModules.PdfBackend = static () => ArcPdfBrowser.UseAsync();
         // The 3D viewports draw in a WebGL 2 context of the page (TKCode.Arc.Graphics3D.Browser); the pages of the 3D group ask for it.
         GalleryModules.Graphics3DBackend = static () => ArcGraphics3DBrowser.UseAsync();
+        // Contributor cards export signed PNGs directly through a browser Blob download.
+        ContributorDataStore.BrowserDownloadHandler = BrowserFileDownload.SavePngAsync;
+        if (args.Length > 1 && Uri.TryCreate(args[1], UriKind.Absolute, out var siteBase))
+        {
+            ContributorDataStore.SiteOrigin = siteBase.GetLeftPart(UriPartial.Authority);
+        }
         // A visitor who reads Chinese needs the font for the first frame: fetched here, the page keeps breathing meanwhile; asked
         // for by the first text layout, the request would stop it.
         var language = GalleryLanguages.Initial(BrowserLanguageStore.Preferred());

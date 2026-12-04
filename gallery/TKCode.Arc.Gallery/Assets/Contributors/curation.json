@@ -1,0 +1,12 @@
+{
+  "excludedLogins": [
+    "dependabot[bot]",
+    "github-actions[bot]",
+    "renovate[bot]"
+  ],
+  "entries": {
+    "239573049": {
+      "authorNote": "Crafting native, crisp, zero-compromise Avalonia interfaces."
+    }
+  }
+}

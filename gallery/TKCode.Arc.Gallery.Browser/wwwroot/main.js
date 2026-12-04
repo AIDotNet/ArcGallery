@@ -220,6 +220,26 @@ dotnetRuntime.setModuleImports('arc-promo', {
     }
 });
 
+// Client-side PNG downloads for exported contributor cards (BrowserFileDownload.cs).
+dotnetRuntime.setModuleImports('arc-files', {
+    download: (fileName, bytes) => {
+        try {
+            const blob = new Blob([bytes], { type: 'image/png' });
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = url;
+            anchor.download = fileName;
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            return true;
+        } catch {
+            return false;
+        }
+    }
+});
+
 // Avalonia.Browser (12.1.4) types every keydown whose key is one character, but macOS browsers keep the letter in key while an input
 // method owns the keystroke (keyCode 229). The letter would land in the text box, and writing the box's text back to Avalonia's input
 // element ends the composition, so pinyin could not be typed. Those keydowns stay away from Avalonia; the input method answers with

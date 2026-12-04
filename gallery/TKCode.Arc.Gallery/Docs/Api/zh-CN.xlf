@@ -42608,6 +42608,10 @@
         <source>True while the renderer exists (the control is in a window with a working graphics context).</source>
         <target>渲染器存在时为 True（控件位于窗口中，且图形上下文可用）。</target>
       </trans-unit>
+      <trans-unit id="Viewport3D.MaxRenderScale">
+        <source>Caps the display scale factor used to size the 3D render target; 0 (default) uses the window's full render scaling. Lowering it reduces read-back cost in software and WebAssembly bitmap presentation.</source>
+        <target>限制用于计算 3D 渲染目标尺寸的显示缩放倍率；0（默认）使用窗口的完整渲染缩放。调低该值可降低软件渲染与 WebAssembly 位图呈现时的回读开销。</target>
+      </trans-unit>
       <trans-unit id="Viewport3D.Presentation">
         <source>How the pictures reach the screen; `Bitmap` is the slower fallback used when Avalonia renders in software, and the way used in the browser.</source>
         <target>画面以什么方式到达屏幕；`Bitmap` 是 Avalonia 用软件渲染时走的较慢的退路，也是浏览器里使用的方式。</target>

@@ -42608,6 +42608,10 @@
         <source>True while the renderer exists (the control is in a window with a working graphics context).</source>
         <target>轉譯器存在時為 True（控制項位於視窗中，且圖形內容可用）。</target>
       </trans-unit>
+      <trans-unit id="Viewport3D.MaxRenderScale">
+        <source>Caps the display scale factor used to size the 3D render target; 0 (default) uses the window's full render scaling. Lowering it reduces read-back cost in software and WebAssembly bitmap presentation.</source>
+        <target>限制用於計算 3D 轉譯目標尺寸的顯示縮放倍率；0（預設）使用視窗的完整轉譯縮放。調低該值可降低軟體轉譯與 WebAssembly 點陣圖呈現時的回讀開銷。</target>
+      </trans-unit>
       <trans-unit id="Viewport3D.Presentation">
         <source>How the pictures reach the screen; `Bitmap` is the slower fallback used when Avalonia renders in software, and the way used in the browser.</source>
         <target>畫面以什麼方式到達螢幕；`Bitmap` 是 Avalonia 以軟體算繪時改走的較慢退路，也是瀏覽器裡使用的方式。</target>
