@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using TKCode.Arc.Gallery.Localization;
 using TKCode.Arc.Gallery.Shell;
 using TKCode.Arc.Graphics3D;
@@ -142,16 +143,39 @@ public sealed class ContributorsDeckStage : Grid
     private float _velX;
     private float _velY;
 
-    // Adaptive WASM Retina settle tracking
+    // Adaptive WASM pixel budgets: keep motion crisp (>= 1.0x CSS pixels, constant 2x MSAA)
+    // while keeping glReadPixels + Avalonia Skia upload transfer under ~6 MB/frame during interaction.
+    private const double WebMotionPixelBudget = 1_450_000.0;
+    private const double WebRestPixelBudget = 3_200_000.0;
+    private const int WebSettleDelayMs = 220;
+    private const int IdlePrewarmDelayMs = 110;
+
+    // Adaptive WASM Retina settle & frame-time guard tracking
+    private double _webMotionScale = 1.25;
+    private double _webRestScale = 1.75;
+    private double _webPerfScaleBias;
+    private double _avgWebFrameMs = 16.7;
+    private int _slowWebFrameStreak;
     private bool _webInteractiveScale;
-    private bool _needsSettleHiResFrame;
+    private bool _backgroundDeckSettled;
+    private DispatcherTimer? _webSettleTimer;
+    private DispatcherTimer? _idlePrewarmTimer;
     private int _lastFocusedRounded = -1;
     private RenderTargetBitmap? _fallbackBitmap;
+
+    // Per-stage bounded GPU Texture LRU cache, 1x1 metallic tier placeholders, and 3 shared tier RimMaterials
+    // (sharing RimMaterials allows Renderer.DrawList to auto-instance all same-tier rims into 1-3 draw calls!)
+    private readonly Dictionary<TextureCacheKey, LinkedListNode<TextureCacheEntry>> _gpuTextureCache = [];
+    private readonly LinkedList<TextureCacheEntry> _gpuTextureLru = new();
+    private readonly Dictionary<string, Texture> _tierPlaceholders = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, StandardMaterial> _sharedRimMaterials = new(StringComparer.Ordinal);
+    private readonly int _gpuTextureCacheCapacity;
 
     public ContributorsDeckStage(bool singleCardMode = false)
     {
         _singleCardMode = singleCardMode;
         _maxDeckSlots = GalleryHost.IsWeb ? 14 : 24;
+        _gpuTextureCacheCapacity = GalleryHost.IsWeb ? 36 : 72;
         _moteCount = GalleryHost.IsWeb ? 360 : 900;
         ClipToBounds = true;
         Focusable = true;
@@ -165,6 +189,8 @@ public sealed class ContributorsDeckStage : Grid
             cornerSegments: GalleryHost.IsWeb ? 6 : 10,
             bevelSize: 0.0024f,
             bevelSegments: GalleryHost.IsWeb ? 1 : 2);
+        // Card StandardMaterials have no NormalMap; dropping Tangent saves 16B/vertex GPU buffer + VAO + vertex shader work.
+        _cardGeometry.RemoveAttribute(BufferGeometry.Tangent);
 
         _scene = new Scene
         {
@@ -241,6 +267,8 @@ public sealed class ContributorsDeckStage : Grid
         };
         _camera.LookAt(singleCardMode ? Vector3.Zero : new Vector3(0.05f, 0.18f, 0f));
 
+        (_webMotionScale, _webRestScale) = ComputeWebRenderScales(1280.0, singleCardMode ? 480.0 : 800.0, singleCardMode);
+
         _viewport = new Viewport3D
         {
             Scene = _scene,
@@ -250,12 +278,16 @@ public sealed class ContributorsDeckStage : Grid
             Exposure = 1.15,
             Shadows = false,
             Samples = GalleryHost.IsWeb ? 2 : 4,
-            MaxRenderScale = 2.0, // Full native Retina at rest; drops temporarily during WASM motion
+            MaxRenderScale = GalleryHost.IsWeb ? _webRestScale : 2.0,
             RenderMode = Viewport3DRenderMode.OnDemand,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch,
         };
-        RenderOptions.SetBitmapInterpolationMode(_viewport, BitmapInterpolationMode.HighQuality);
+        // On Web, MediumQuality uses hardware 4-tap bilinear instead of Skia's 16-tap Mitchell bicubic filter,
+        // cutting full-screen compositor cost 4x while staying sharp at >= 1.0x render scaling.
+        RenderOptions.SetBitmapInterpolationMode(
+            _viewport,
+            GalleryHost.IsWeb ? BitmapInterpolationMode.MediumQuality : BitmapInterpolationMode.HighQuality);
 
         _fallbackImage = new Image
         {
@@ -292,6 +324,10 @@ public sealed class ContributorsDeckStage : Grid
             {
                 ShowFallbackCard();
             }
+            else if (e.Property == Viewport3D.PresentationProperty && GalleryHost.IsWeb)
+            {
+                UpdateWebScaleBudgets();
+            }
         };
 
         Children.Add(_viewport);
@@ -310,6 +346,8 @@ public sealed class ContributorsDeckStage : Grid
         });
 
         AttachedToVisualTree += OnAttached;
+        DetachedFromVisualTree += OnDetached;
+        SizeChanged += OnStageSizeChanged;
     }
 
     public DeckLayoutMode LayoutMode
@@ -337,6 +375,7 @@ public sealed class ContributorsDeckStage : Grid
             }
 
             LayoutModeChanged?.Invoke(value);
+            SyncSlotAssignments();
             WakeRender(interactive: true);
         }
     }
@@ -471,6 +510,8 @@ public sealed class ContributorsDeckStage : Grid
             _handTiltX = 0f;
             _handTiltY = 0f;
             _handSpinOffset = 0f;
+            _backgroundDeckSettled = false;
+            SyncBackMaterialVisibility();
             HoldStateChanged?.Invoke(false);
             FlipStateChanged?.Invoke(false);
         }
@@ -498,6 +539,7 @@ public sealed class ContributorsDeckStage : Grid
         }
 
         _heldFlipped = !_heldFlipped;
+        SyncBackMaterialVisibility();
         FlipStateChanged?.Invoke(_heldFlipped);
         RefreshFallbackBitmap();
         WakeRender(interactive: true);
@@ -506,6 +548,7 @@ public sealed class ContributorsDeckStage : Grid
     private async void OnAttached(object? sender, VisualTreeAttachmentEventArgs e)
     {
         _languageTag = GalleryText.CurrentLanguage;
+        UpdateWebScaleBudgets();
         if (GalleryHost.IsWeb)
         {
             await GalleryModules.EnsureGraphics3DBackendAsync();
@@ -521,18 +564,112 @@ public sealed class ContributorsDeckStage : Grid
         }
     }
 
+    private void OnDetached(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        StopWebSettleTimer();
+        StopIdlePrewarmTimer();
+        _fallbackBitmap?.Dispose();
+        _fallbackBitmap = null;
+        if (_fallbackImage.Source is not null)
+        {
+            _fallbackImage.Source = null;
+        }
+    }
+
+    private void OnStageSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        _backgroundDeckSettled = false;
+        if (GalleryHost.IsWeb)
+        {
+            _webPerfScaleBias = 0.0;
+            _slowWebFrameStreak = 0;
+            UpdateWebScaleBudgets();
+        }
+    }
+
+    /// <summary>Computes pixel-area-budgeted WASM render scales that never dip below 1.0x CSS clarity while keeping
+    /// WebGL2 <c>glReadPixels</c> frame cost bounded across mobile, laptop Retina, and 4K displays.</summary>
+    internal static (double MotionScale, double RestScale) ComputeWebRenderScales(double width, double height, bool singleCardMode)
+    {
+        var w = width > 1.0 ? width : 1280.0;
+        var h = height > 1.0 ? height : (singleCardMode ? 480.0 : 800.0);
+        var cssArea = Math.Max(1.0, w * h);
+        var minMotion = singleCardMode ? 1.25 : 1.0;
+        var maxMotion = singleCardMode ? 1.75 : 1.5;
+        var motion = Math.Clamp(Math.Sqrt(WebMotionPixelBudget / cssArea), minMotion, maxMotion);
+        var rest = Math.Clamp(Math.Sqrt(WebRestPixelBudget / cssArea), motion, 2.0);
+        motion = Math.Round(motion * 20.0) / 20.0;
+        rest = Math.Round(rest * 20.0) / 20.0;
+        return (motion, Math.Max(motion, rest));
+    }
+
+    private bool IsWebDirectGpu =>
+        GalleryHost.IsWeb
+        && (_viewport.Presentation == Viewport3DPresentation.SharedContext
+            || _viewport.Presentation == Viewport3DPresentation.SharedSurface);
+
+    private double EffectiveWebMotionScale()
+    {
+        var minScale = _singleCardMode ? 1.25 : 1.0;
+        return Math.Max(minScale, Math.Round((_webMotionScale - _webPerfScaleBias) * 20.0) / 20.0);
+    }
+
+    private void UpdateWebScaleBudgets()
+    {
+        if (!GalleryHost.IsWeb)
+        {
+            return;
+        }
+
+        if (IsWebDirectGpu)
+        {
+            // Zero-readback direct WebGL 2 presentation: keep full native Retina 2.0x at all times, even while moving!
+            StopWebSettleTimer();
+            _webInteractiveScale = false;
+            _webMotionScale = 2.0;
+            _webRestScale = 2.0;
+            if (Math.Abs(_viewport.MaxRenderScale - 2.0) > 0.01)
+            {
+                _viewport.MaxRenderScale = 2.0;
+            }
+
+            return;
+        }
+
+        (_webMotionScale, _webRestScale) = ComputeWebRenderScales(Bounds.Width, Bounds.Height, _singleCardMode);
+        var motion = EffectiveWebMotionScale();
+        var target = _webInteractiveScale && ShouldUseSeparateWebMotionScale() ? motion : _webRestScale;
+        if (Math.Abs(_viewport.MaxRenderScale - target) > 0.01)
+        {
+            _viewport.MaxRenderScale = target;
+        }
+    }
+
+    private bool ShouldUseSeparateWebMotionScale()
+    {
+        if (IsWebDirectGpu)
+        {
+            return false;
+        }
+
+        var deviceScale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1.0;
+        var effMotion = Math.Min(deviceScale, EffectiveWebMotionScale());
+        var effRest = Math.Min(deviceScale, _webRestScale);
+        return (effRest - effMotion) >= 0.20;
+    }
+
     private void WakeRender(bool interactive = false)
     {
+        StopIdlePrewarmTimer();
         if (GalleryHost.IsWeb)
         {
             if (interactive)
             {
                 SetWebScale(interactive: true);
             }
-            else if (!_webInteractiveScale)
+            else if (!_webInteractiveScale && Math.Abs(_viewport.MaxRenderScale - _webRestScale) > 0.01)
             {
-                _viewport.MaxRenderScale = 2.0;
-                _viewport.Samples = 2;
+                _viewport.MaxRenderScale = _webRestScale;
             }
         }
 
@@ -548,19 +685,167 @@ public sealed class ContributorsDeckStage : Grid
 
         if (interactive)
         {
-            _needsSettleHiResFrame = true;
-            if (!_webInteractiveScale)
+            StopWebSettleTimer();
+            if (!ShouldUseSeparateWebMotionScale())
+            {
+                // On 1x / 1.25x screens or compact hero stages, keep scale fixed so FBO/WriteableBitmap never reallocate.
+                if (_webInteractiveScale || Math.Abs(_viewport.MaxRenderScale - _webRestScale) > 0.01)
+                {
+                    _webInteractiveScale = false;
+                    _viewport.MaxRenderScale = _webRestScale;
+                }
+
+                return;
+            }
+
+            var motion = EffectiveWebMotionScale();
+            if (!_webInteractiveScale || Math.Abs(_viewport.MaxRenderScale - motion) > 0.01)
             {
                 _webInteractiveScale = true;
-                _viewport.MaxRenderScale = 0.85;
-                _viewport.Samples = 1;
+                _viewport.MaxRenderScale = motion;
             }
         }
         else if (_webInteractiveScale)
         {
+            StopWebSettleTimer();
             _webInteractiveScale = false;
-            _viewport.MaxRenderScale = 2.0;
-            _viewport.Samples = 2;
+            _viewport.MaxRenderScale = _webRestScale;
+        }
+    }
+
+    private void ObserveWebMotionFrameTime(TimeSpan elapsed)
+    {
+        if (!GalleryHost.IsWeb || IsWebDirectGpu || elapsed <= TimeSpan.Zero || elapsed.TotalMilliseconds > 250.0)
+        {
+            return;
+        }
+
+        var ms = elapsed.TotalMilliseconds;
+        _avgWebFrameMs = (_avgWebFrameMs * 0.8) + (ms * 0.2);
+
+        // If a constrained GPU consistently runs < 42 FPS during motion, gently nudge motion scale down toward 1.0x
+        // (never below 1.0x CSS clarity, so text stays sharp while locking in smooth responsiveness).
+        var minScale = _singleCardMode ? 1.25 : 1.0;
+        if (_avgWebFrameMs > 24.0 && EffectiveWebMotionScale() > minScale)
+        {
+            _slowWebFrameStreak++;
+            if (_slowWebFrameStreak >= 5)
+            {
+                _slowWebFrameStreak = 0;
+                _webPerfScaleBias = Math.Min(_webMotionScale - minScale, _webPerfScaleBias + 0.15);
+                var nextMotion = EffectiveWebMotionScale();
+                if (_webInteractiveScale && Math.Abs(_viewport.MaxRenderScale - nextMotion) > 0.01)
+                {
+                    _viewport.MaxRenderScale = nextMotion;
+                }
+            }
+        }
+        else if (_avgWebFrameMs < 20.0)
+        {
+            _slowWebFrameStreak = 0;
+        }
+    }
+
+    private void ScheduleIdlePrewarm()
+    {
+        if (_singleCardMode || _cards.Count <= 1 || _isDragging || _deal.Active)
+        {
+            return;
+        }
+
+        if (_idlePrewarmTimer is null)
+        {
+            _idlePrewarmTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(IdlePrewarmDelayMs) };
+            _idlePrewarmTimer.Tick += OnIdlePrewarmTick;
+        }
+
+        if (!_idlePrewarmTimer.IsEnabled)
+        {
+            _idlePrewarmTimer.Start();
+        }
+    }
+
+    private void StopIdlePrewarmTimer()
+    {
+        _idlePrewarmTimer?.Stop();
+    }
+
+    private void OnIdlePrewarmTick(object? sender, EventArgs e)
+    {
+        if (!IsEffectivelyVisible || _isDragging || _deal.Active || _singleCardMode || _cards.Count <= 1)
+        {
+            StopIdlePrewarmTimer();
+            return;
+        }
+
+        // Rasterize 1 upcoming neighbor's hi-res TextureImage into CPU cache without triggering a WebGL render/readback!
+        var maxDist = GalleryHost.IsWeb ? 3 : 5;
+        var wantBack = _mode == DeckLayoutMode.Stack;
+        for (var d = 1; d <= maxDist; d++)
+        {
+            if (TryPrewarmCard(_activeIndex + d, front: true)
+                || TryPrewarmCard(_activeIndex - d, front: true)
+                || (wantBack && (TryPrewarmCard(_activeIndex + d, front: false) || TryPrewarmCard(_activeIndex - d, front: false))))
+            {
+                return;
+            }
+        }
+
+        // All nearby neighbor textures are pre-warmed -> return to 0% idle CPU.
+        StopIdlePrewarmTimer();
+    }
+
+    private bool TryPrewarmCard(int cardIndex, bool front)
+    {
+        if ((uint)cardIndex >= (uint)_cards.Count)
+        {
+            return false;
+        }
+
+        var card = _cards[cardIndex];
+        if (ContributorCardArt.TryGetCachedCardTextureImage(card, front, _languageTag, hiRes: true, flipY: true, out _))
+        {
+            return false;
+        }
+
+        _ = ContributorCardArt.GetCardTextureImage(card, front, _languageTag, hiRes: true, flipY: true);
+        return true;
+    }
+
+    private void ScheduleWebSettle()
+    {
+        if (!GalleryHost.IsWeb || !_webInteractiveScale)
+        {
+            return;
+        }
+
+        if (_webSettleTimer is null)
+        {
+            _webSettleTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(WebSettleDelayMs) };
+            _webSettleTimer.Tick += OnWebSettleTick;
+        }
+
+        _webSettleTimer.Stop();
+        _webSettleTimer.Start();
+    }
+
+    private void StopWebSettleTimer()
+    {
+        _webSettleTimer?.Stop();
+    }
+
+    private void OnWebSettleTick(object? sender, EventArgs e)
+    {
+        StopWebSettleTimer();
+        if (_isDragging || _deal.Active)
+        {
+            return;
+        }
+
+        if (_webInteractiveScale)
+        {
+            SetWebScale(interactive: false);
+            _viewport.RequestRender();
         }
     }
 
@@ -610,7 +895,8 @@ public sealed class ContributorsDeckStage : Grid
                 {
                     _handTiltY = nextY;
                     _handTiltX = nextX;
-                    WakeRender(interactive: true);
+                    // Gentle hover tilt keeps crisp resting scale (no FBO/bitmap thrash on mouse hover)
+                    WakeRender(interactive: false);
                 }
             }
 
@@ -655,7 +941,7 @@ public sealed class ContributorsDeckStage : Grid
         {
             _handTiltX = 0f;
             _handTiltY = 0f;
-            WakeRender(interactive: true);
+            WakeRender(interactive: false);
         }
     }
 
@@ -861,16 +1147,17 @@ public sealed class ContributorsDeckStage : Grid
         var reducedMotion = ArcMotion.GetLevel(this) != ArcMotionLevel.Full;
         var narrow = Bounds.Width > 1 && Bounds.Width < 680;
         var animating = false;
+        var isFastMoving = _isDragging || _deal.Active || MathF.Abs(_focalTarget - _focal) > 0.35f;
 
-        // 1. Progressive texture upload: 1 slot per frame on WASM (active card first at crisp hi-res, others at 0.5x)
-        var uploadedMore = UploadPendingTextures(maxPerFrame: GalleryHost.IsWeb ? 1 : 2);
+        // 1. Progressive texture upload: strict 1-slot cap during fast WASM motion, time-budgeted, GPU-cached
+        var maxUploads = GalleryHost.IsWeb ? (isFastMoving ? 1 : 2) : 3;
+        var uploadedMore = UploadPendingTextures(maxPerFrame: maxUploads, deferUpgrades: GalleryHost.IsWeb && isFastMoving);
         if (uploadedMore)
         {
             animating = true;
         }
 
         // 2. Smooth focal index spring
-        var focalPrev = _focal;
         _focal = Lerp(_focal, _focalTarget, 1f - MathF.Exp(-(reducedMotion ? 26f : 10f) * dt));
         if (MathF.Abs(_focal - _focalTarget) > 0.0015f)
         {
@@ -885,12 +1172,8 @@ public sealed class ContributorsDeckStage : Grid
         if (roundedF != _lastFocusedRounded)
         {
             _lastFocusedRounded = roundedF;
+            // Only re-center the sliding window along the flight without clobbering _activeIndex or thrashing HUD layout
             SyncSlotAssignments();
-            if (MathF.Abs(focalPrev - _focal) > 0.001f && roundedF != _activeIndex)
-            {
-                _activeIndex = roundedF;
-                ActiveCardChanged?.Invoke(_cards[roundedF]);
-            }
         }
 
         // 3. Gentle hand spin decay & single-card flip spring
@@ -967,6 +1250,12 @@ public sealed class ContributorsDeckStage : Grid
                 _camPos = Vector3.Lerp(_camPos, targetCp, kCam);
                 _camAt = Vector3.Lerp(_camAt, targetCa, kCam);
                 _camFov = Lerp(_camFov, targetFov, kCam);
+                if (_fog is not null)
+                {
+                    _fog.Near = Lerp(_fog.Near, fogNear, kCam);
+                    _fog.Far = Lerp(_fog.Far, fogFar, kCam);
+                }
+
                 animating = true;
             }
             else
@@ -974,25 +1263,41 @@ public sealed class ContributorsDeckStage : Grid
                 _camPos = targetCp;
                 _camAt = targetCa;
                 _camFov = targetFov;
+                if (_fog is not null)
+                {
+                    _fog.Near = fogNear;
+                    _fog.Far = fogFar;
+                }
             }
 
             _camera.Position = _camPos;
             _camera.LookAt(_camAt);
             _camera.Fov = _camFov;
-            if (_fog is not null)
-            {
-                _fog.Near = Lerp(_fog.Near, fogNear, kCam);
-                _fog.Far = Lerp(_fog.Far, fogFar, kCam);
-            }
         }
 
         // 5. Card poses (span iteration avoids List<T> enumerator & bounds overhead in hot frame loop)
         var kCard = 1f - MathF.Exp(-(reducedMotion ? 26f : 11f) * dt);
         var kHeld = 1f - MathF.Exp(-(reducedMotion ? 26f : 13f) * dt);
         var skyRotation = _mode == DeckLayoutMode.Constellation && !_deal.Active && !_singleCardMode && !reducedMotion;
+        var canSkipBackgroundDeck = _backgroundDeckSettled
+            && _heldIndex >= 0
+            && !_singleCardMode
+            && !_deal.Active
+            && !_backReturnActive
+            && _focal == _focalTarget
+            && (!skyRotation || GalleryHost.IsWeb);
+        var backgroundMoved = false;
 
         foreach (var slot in CollectionsMarshal.AsSpan(_slots))
         {
+            var isHeldSlot = _singleCardMode || slot.CardIndex == _heldIndex;
+            slot.BackMaterial.Visible = IsBackFacePotentiallyVisible(slot.CardIndex);
+
+            if (canSkipBackgroundDeck && !isHeldSlot)
+            {
+                continue;
+            }
+
             Vector3 targetPos;
             Quaternion targetRot;
             float targetScale;
@@ -1027,6 +1332,7 @@ public sealed class ContributorsDeckStage : Grid
                 if (MoveTowardsPose(slot, targetPos, targetRot, targetScale, kCard))
                 {
                     animating = true;
+                    backgroundMoved = true;
                 }
             }
 
@@ -1039,22 +1345,31 @@ public sealed class ContributorsDeckStage : Grid
             }
         }
 
+        if (!canSkipBackgroundDeck)
+        {
+            _backgroundDeckSettled = !backgroundMoved && _focal == _focalTarget && !_deal.Active && !_backReturnActive;
+        }
+
         // Keep Constellation slowly drifting on Desktop; on WASM keep it calm once settled so CPU stays at 0%
         if (skyRotation && !GalleryHost.IsWeb)
         {
             animating = true;
         }
 
-        // 6. Adaptive Retina settle in Browser WASM: fast 0.85x while moving -> crisp 2.0x Retina when stopped -> 0 FPS idle!
+        // 6. Debounced Retina settle + adaptive WASM frame-time guard + zero-render-cost idle pre-warming
         if (animating || _isDragging)
         {
+            ObserveWebMotionFrameTime(e.Elapsed);
             e.RequestNextFrame = true;
         }
-        else if (GalleryHost.IsWeb && _needsSettleHiResFrame)
+        else
         {
-            _needsSettleHiResFrame = false;
-            SetWebScale(interactive: false);
-            e.RequestNextFrame = true;
+            if (GalleryHost.IsWeb && _webInteractiveScale)
+            {
+                ScheduleWebSettle();
+            }
+
+            ScheduleIdlePrewarm();
         }
     }
 
@@ -1064,7 +1379,7 @@ public sealed class ContributorsDeckStage : Grid
         var rotDot = MathF.Abs(Quaternion.Dot(slot.CurrentRot, targetRot));
         var scaleDiff = MathF.Abs(slot.CurrentScale - targetScale);
 
-        if (posSq > 1e-6f || rotDot < 0.99995f || scaleDiff > 5e-4f)
+        if (posSq > 4e-6f || rotDot < 0.99992f || scaleDiff > 1e-3f)
         {
             slot.CurrentPos = Vector3.Lerp(slot.CurrentPos, targetPos, k);
             slot.CurrentRot = Quaternion.Slerp(slot.CurrentRot, targetRot, k);
@@ -1442,6 +1757,7 @@ public sealed class ContributorsDeckStage : Grid
         _deal.End = _deal.Land + DealWait + DealOrbit + DealHold;
 
         StrewDealMotes();
+        SyncBackMaterialVisibility();
         DealStateChanged?.Invoke(true);
         WakeRender(interactive: true);
     }
@@ -1464,6 +1780,7 @@ public sealed class ContributorsDeckStage : Grid
         _ringA.Visible = false;
         _ringB.Visible = false;
         _sweepLight.Intensity = 0f;
+        SyncBackMaterialVisibility();
 
         DealStateChanged?.Invoke(false);
         WakeRender(interactive: true);
@@ -1606,20 +1923,108 @@ public sealed class ContributorsDeckStage : Grid
     private void StrewDealMotes()
     {
         var len = MathF.Max(Vector3.Distance(_deal.StopPos, _deal.P0), 4f);
-        var rng = new Random(unchecked(Environment.TickCount ^ _activeIndex));
+        var rng = Random.Shared;
         for (var i = 0; i < _moteCount; i++)
         {
-            var f = (float)rng.NextDouble();
-            _motePos[i * 3] = Lerp(_deal.P0.X, _deal.StopPos.X, f) + (((float)rng.NextDouble() - 0.5f) * len * 0.85f);
-            _motePos[(i * 3) + 1] = Lerp(_deal.P0.Y, _deal.StopPos.Y, f) + (((float)rng.NextDouble() - 0.5f) * len * 0.55f);
-            _motePos[(i * 3) + 2] = Lerp(_deal.P0.Z, _deal.StopPos.Z, f) + (((float)rng.NextDouble() - 0.5f) * len * 0.85f);
+            var f = rng.NextSingle();
+            _motePos[i * 3] = Lerp(_deal.P0.X, _deal.StopPos.X, f) + ((rng.NextSingle() - 0.5f) * len * 0.85f);
+            _motePos[(i * 3) + 1] = Lerp(_deal.P0.Y, _deal.StopPos.Y, f) + ((rng.NextSingle() - 0.5f) * len * 0.55f);
+            _motePos[(i * 3) + 2] = Lerp(_deal.P0.Z, _deal.StopPos.Z, f) + ((rng.NextSingle() - 0.5f) * len * 0.85f);
         }
 
         _motePosAttr.NeedsUpdate();
         _motes.Visible = true;
     }
 
-    // ---- Slot Management & Two-Tier Lazy Texture Streaming ----
+    // ---- Slot Management, Stable Pool Recycling & Bounded GPU Texture LRU Cache ----
+
+    internal int[] GetSlotCardIndices()
+    {
+        var result = new int[_slots.Count];
+        for (var i = 0; i < _slots.Count; i++)
+        {
+            result[i] = _slots[i].CardIndex;
+        }
+
+        return result;
+    }
+
+    internal int GetDistinctRimMaterialCount()
+    {
+        var set = new HashSet<Material>(ReferenceEqualityComparer.Instance);
+        foreach (var slot in _slots)
+        {
+            if (slot.Mesh.Materials.Length > 2)
+            {
+                set.Add(slot.Mesh.Materials[2]);
+            }
+        }
+
+        return set.Count;
+    }
+
+    internal int GetVisibleBackMaterialCount()
+    {
+        var count = 0;
+        foreach (var slot in _slots)
+        {
+            if (slot.BackMaterial.Visible)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    internal bool HasTangentAttribute => _cardGeometry.HasAttribute(BufferGeometry.Tangent);
+
+    private void SyncBackMaterialVisibility()
+    {
+        foreach (var slot in CollectionsMarshal.AsSpan(_slots))
+        {
+            slot.BackMaterial.Visible = IsBackFacePotentiallyVisible(slot.CardIndex);
+        }
+    }
+
+    private bool IsBackFacePotentiallyVisible(int cardIndex)
+    {
+        if (_mode == DeckLayoutMode.Stack)
+        {
+            return true;
+        }
+
+        if (_deal.Active && (_singleCardMode || cardIndex == _heldIndex))
+        {
+            return true;
+        }
+
+        if (_singleCardMode || cardIndex == _heldIndex)
+        {
+            return _heldFlipped || _singleFlipAngle > 0.01f || MathF.Abs(_handSpinOffset) > 0.35f;
+        }
+
+        return false;
+    }
+
+    private StandardMaterial GetSharedRimMaterial(string tier)
+    {
+        if (_sharedRimMaterials.TryGetValue(tier, out var existing))
+        {
+            return existing;
+        }
+
+        var palette = ContributorCardArt.PaletteFor(tier);
+        var mat = new StandardMaterial
+        {
+            Color = palette.RimColor3D,
+            Metalness = 0.88f,
+            Roughness = 0.22f,
+            EnvMapIntensity = 1.35f,
+        };
+        _sharedRimMaterials[tier] = mat;
+        return mat;
+    }
 
     private void RebuildSlots()
     {
@@ -1630,6 +2035,8 @@ public sealed class ContributorsDeckStage : Grid
 
         _slots.Clear();
         _deckGroup.Clear();
+        ClearGpuTextureCache();
+        _backgroundDeckSettled = false;
 
         if (_cards.Count == 0)
         {
@@ -1638,22 +2045,24 @@ public sealed class ContributorsDeckStage : Grid
 
         var slotCount = _singleCardMode ? 1 : Math.Min(_cards.Count, _maxDeckSlots);
         _slots.EnsureCapacity(slotCount);
+        var defaultPlaceholder = GetPlaceholderTexture(ContributorTier.Obsidian);
+        var defaultRim = GetSharedRimMaterial(ContributorTier.Obsidian);
         for (var i = 0; i < slotCount; i++)
         {
-            // Fast StandardMaterial (matches octoterm.si MeshStandardMaterial, 3x faster on WebGL 2)
-            var frontMat = new StandardMaterial { Color = ColorF.White };
-            var backMat = new StandardMaterial { Color = ColorF.White };
-            var rimMat = new StandardMaterial { Metalness = 0.88f, Roughness = 0.22f, EnvMapIntensity = 1.35f };
+            // Fast StandardMaterial pre-bound to a 1x1 placeholder texture so first real map bind never invalidates shaders.
+            // RimMaterial is shared per tier (max 3 instances) so Renderer.DrawList auto-instances all card rims!
+            var frontMat = new StandardMaterial { Color = ColorF.White, Map = defaultPlaceholder };
+            var backMat = new StandardMaterial { Color = ColorF.White, Map = defaultPlaceholder, Visible = _mode == DeckLayoutMode.Stack };
             var mesh = new Mesh(_cardGeometry, frontMat)
             {
-                Materials = [frontMat, backMat, rimMat],
+                Materials = [frontMat, backMat, defaultRim],
                 Tag = i,
             };
             _deckGroup.Add(mesh);
-            _slots.Add(new CardSlot(i, mesh, frontMat, backMat, rimMat));
+            _slots.Add(new CardSlot(i, mesh, frontMat, backMat, defaultRim));
         }
 
-        SyncSlotAssignments();
+        SyncSlotAssignments(snapRecycled: false);
     }
 
     private void SnapInitialCameraAndSlots()
@@ -1698,8 +2107,9 @@ public sealed class ContributorsDeckStage : Grid
         }
     }
 
-    private void SyncSlotAssignments()
+    private void SyncSlotAssignments(bool snapRecycled = true)
     {
+        _backgroundDeckSettled = false;
         if (_cards.Count == 0 || _slots.Count == 0)
         {
             return;
@@ -1707,7 +2117,7 @@ public sealed class ContributorsDeckStage : Grid
 
         if (_singleCardMode)
         {
-            AssignSlot(_slots[0], _activeIndex);
+            AssignSlot(_slots[0], _activeIndex, snapPose: false);
             return;
         }
 
@@ -1716,16 +2126,49 @@ public sealed class ContributorsDeckStage : Grid
         var backBias = Math.Min(3, window / 4);
         var start = Math.Clamp(_activeIndex - backBias, 0, Math.Max(0, _cards.Count - window));
 
-        for (var i = 0; i < _slots.Count; i++)
+        // Stable slot pool: preserve every slot whose CardIndex is STILL inside [start, start + window) so scrolling
+        // by 1 card recycles ONLY 1 slot instead of shifting all 14/24 slots and re-uploading every texture!
+        Span<bool> covered = window <= 32 ? stackalloc bool[window] : new bool[window];
+        Span<int> freeSlots = window <= 32 ? stackalloc int[window] : new int[window];
+        var freeCount = 0;
+
+        for (var i = 0; i < window; i++)
         {
-            AssignSlot(_slots[i], start + i);
+            var slot = _slots[i];
+            var rel = slot.CardIndex - start;
+            if (rel >= 0 && rel < window && !covered[rel])
+            {
+                covered[rel] = true;
+                AssignSlot(slot, slot.CardIndex, snapPose: false);
+            }
+            else
+            {
+                freeSlots[freeCount++] = i;
+            }
+        }
+
+        var f = 0;
+        for (var rel = 0; rel < window && f < freeCount; rel++)
+        {
+            if (!covered[rel])
+            {
+                AssignSlot(_slots[freeSlots[f++]], start + rel, snapPose: snapRecycled);
+            }
         }
     }
 
-    private void AssignSlot(CardSlot slot, int cardIndex)
+    private int TargetActiveIndex =>
+        _cards.Count == 0 ? 0 : Math.Clamp((int)MathF.Round(_focalTarget), 0, _cards.Count - 1);
+
+    private bool WantsHiRes(int cardIndex) =>
+        _singleCardMode
+        || cardIndex == _heldIndex
+        || Math.Abs(cardIndex - TargetActiveIndex) <= (GalleryHost.IsWeb ? 1 : 2);
+
+    private void AssignSlot(CardSlot slot, int cardIndex, bool snapPose)
     {
         var card = _cards[cardIndex];
-        var wantHiRes = _singleCardMode || cardIndex == _heldIndex || Math.Abs(cardIndex - _activeIndex) <= (GalleryHost.IsWeb ? 0 : 2);
+        var wantHiRes = WantsHiRes(cardIndex);
         var wantBack = _singleCardMode || cardIndex == _heldIndex || _mode == DeckLayoutMode.Stack;
 
         var identityChanged = slot.CardIndex != cardIndex || !string.Equals(slot.RenderedLang, _languageTag, StringComparison.Ordinal);
@@ -1744,78 +2187,198 @@ public sealed class ContributorsDeckStage : Grid
             slot.BackMaterial.Metalness = palette.Metalness * 0.95f;
             slot.BackMaterial.Roughness = palette.Roughness + 0.02f;
             slot.BackMaterial.EnvMapIntensity = palette.EnvMapIntensity * 0.95f;
+            slot.BackMaterial.Visible = IsBackFacePotentiallyVisible(cardIndex);
 
-            slot.RimMaterial.Color = palette.RimColor3D;
+            var sharedRim = GetSharedRimMaterial(card.Tier);
+            if (!ReferenceEquals(slot.RimMaterial, sharedRim))
+            {
+                slot.RimMaterial = sharedRim;
+                slot.Mesh.Materials = [slot.FrontMaterial, slot.BackMaterial, sharedRim];
+            }
 
-            slot.NeedsFrontUpload = true;
-            slot.FrontHiRes = false;
-            slot.NeedsBackUpload = wantBack;
-            slot.BackHiRes = false;
+            BindCachedOrPlaceholderTexture(slot, card, front: true, wantHiRes: wantHiRes, needed: true);
+            BindCachedOrPlaceholderTexture(slot, card, front: false, wantHiRes: wantHiRes, needed: wantBack);
+            slot.RenderedLang = _languageTag;
+
+            if (snapPose && !_singleCardMode && cardIndex != _heldIndex)
+            {
+                var narrow = Bounds.Width > 1 && Bounds.Width < 680;
+                ComputeDeckPose(slot, narrow, out slot.CurrentPos, out slot.CurrentRot, out slot.CurrentScale);
+                slot.Mesh.Visible = slot.CurrentScale > 0.002f;
+                if (slot.Mesh.Visible)
+                {
+                    slot.Mesh.Position = slot.CurrentPos;
+                    slot.Mesh.Rotation = slot.CurrentRot;
+                    slot.Mesh.Scale = new Vector3(slot.CurrentScale);
+                }
+            }
         }
         else
         {
+            slot.BackMaterial.Visible = IsBackFacePotentiallyVisible(cardIndex);
             if (wantHiRes && !slot.FrontHiRes)
             {
-                slot.NeedsFrontUpload = true;
+                if (TryGetGpuTexture(new TextureCacheKey(cardIndex, Front: true, HiRes: true), out var hiTex))
+                {
+                    slot.FrontMaterial.Map = hiTex;
+                    slot.HasFrontTexture = true;
+                    slot.FrontHiRes = true;
+                    slot.NeedsFrontUpload = false;
+                }
+                else
+                {
+                    slot.NeedsFrontUpload = true;
+                }
             }
 
             if (wantBack && (!slot.HasBackTexture || (wantHiRes && !slot.BackHiRes)))
             {
-                slot.NeedsBackUpload = true;
+                if (TryGetGpuTexture(new TextureCacheKey(cardIndex, Front: false, HiRes: true), out var hiBack))
+                {
+                    slot.BackMaterial.Map = hiBack;
+                    slot.HasBackTexture = true;
+                    slot.BackHiRes = true;
+                    slot.NeedsBackUpload = false;
+                }
+                else if (!wantHiRes && !slot.HasBackTexture && TryGetGpuTexture(new TextureCacheKey(cardIndex, Front: false, HiRes: false), out var loBack))
+                {
+                    slot.BackMaterial.Map = loBack;
+                    slot.HasBackTexture = true;
+                    slot.BackHiRes = false;
+                    slot.NeedsBackUpload = false;
+                }
+                else
+                {
+                    slot.NeedsBackUpload = true;
+                }
             }
         }
     }
 
-    private bool UploadPendingTextures(int maxPerFrame)
+    private void BindCachedOrPlaceholderTexture(CardSlot slot, ContributorCard card, bool front, bool wantHiRes, bool needed)
     {
-        var uploaded = 0;
-        while (uploaded < maxPerFrame && FindClosestPendingSlot(out var slot, out var uploadFront))
+        var material = front ? slot.FrontMaterial : slot.BackMaterial;
+        var cardIndex = slot.CardIndex;
+
+        // 1. Always prefer an already-uploaded GPU hi-res texture (0ms pointer swap, zero GPU upload!)
+        if (TryGetGpuTexture(new TextureCacheKey(cardIndex, front, HiRes: true), out var hiTex))
         {
-            var card = _cards[slot.CardIndex];
-            var hiRes = _singleCardMode || slot.CardIndex == _heldIndex || Math.Abs(slot.CardIndex - _activeIndex) <= (GalleryHost.IsWeb ? 0 : 2);
-
-            if (uploadFront)
+            material.Map = hiTex;
+            if (front)
             {
-                var img = ContributorCardArt.GetCardTextureImage(card, front: true, _languageTag, hiRes: hiRes);
-                if (slot.FrontTexture is null)
-                {
-                    slot.FrontTexture = new Texture(img, TextureColorSpace.Srgb) { Anisotropy = 8f, WrapU = TextureWrap.ClampToEdge, WrapV = TextureWrap.ClampToEdge };
-                    slot.FrontMaterial.Map = slot.FrontTexture;
-                }
-                else
-                {
-                    slot.FrontTexture.Image = img;
-                }
-
-                slot.FrontHiRes = hiRes;
+                slot.HasFrontTexture = true;
+                slot.FrontHiRes = true;
                 slot.NeedsFrontUpload = false;
             }
             else
             {
-                var img = ContributorCardArt.GetCardTextureImage(card, front: false, _languageTag, hiRes: hiRes);
-                if (slot.BackTexture is null)
-                {
-                    slot.BackTexture = new Texture(img, TextureColorSpace.Srgb) { Anisotropy = 8f, WrapU = TextureWrap.ClampToEdge, WrapV = TextureWrap.ClampToEdge };
-                    slot.BackMaterial.Map = slot.BackTexture;
-                }
-                else
-                {
-                    slot.BackTexture.Image = img;
-                }
-
                 slot.HasBackTexture = true;
-                slot.BackHiRes = hiRes;
+                slot.BackHiRes = true;
                 slot.NeedsBackUpload = false;
+            }
+
+            return;
+        }
+
+        // 2. Otherwise check an already-uploaded GPU lite texture (shows immediately, queues upgrade if wantHiRes)
+        if (TryGetGpuTexture(new TextureCacheKey(cardIndex, front, HiRes: false), out var loTex))
+        {
+            material.Map = loTex;
+            if (front)
+            {
+                slot.HasFrontTexture = true;
+                slot.FrontHiRes = false;
+                slot.NeedsFrontUpload = needed && wantHiRes;
+            }
+            else
+            {
+                slot.HasBackTexture = true;
+                slot.BackHiRes = false;
+                slot.NeedsBackUpload = needed && wantHiRes;
+            }
+
+            return;
+        }
+
+        // 3. No GPU texture yet -> bind matching 1x1 metallic tier placeholder (never null -> zero shader invalidation)
+        material.Map = GetPlaceholderTexture(card.Tier);
+        if (front)
+        {
+            slot.HasFrontTexture = false;
+            slot.FrontHiRes = false;
+            slot.NeedsFrontUpload = needed;
+        }
+        else
+        {
+            slot.HasBackTexture = false;
+            slot.BackHiRes = false;
+            slot.NeedsBackUpload = needed;
+        }
+    }
+
+    private bool UploadPendingTextures(int maxPerFrame, bool deferUpgrades)
+    {
+        var uploaded = 0;
+        var startTicks = Stopwatch.GetTimestamp();
+        var budgetMs = GalleryHost.IsWeb ? (deferUpgrades ? 2.0 : 4.0) : 8.0;
+
+        while (uploaded < maxPerFrame && FindClosestPendingSlot(deferUpgrades, out var slot, out var uploadFront))
+        {
+            var card = _cards[slot.CardIndex];
+            var wantHiRes = WantsHiRes(slot.CardIndex);
+            var hasExisting = uploadFront ? slot.HasFrontTexture : slot.HasBackTexture;
+
+            // During fast WASM drags, if a newly entering card isn't CPU-cached at hiRes yet, upload a quick lite
+            // preview first and let it upgrade to crisp hiRes the moment scrolling slows down.
+            var uploadHiRes = wantHiRes;
+            if (deferUpgrades && uploadHiRes && !hasExisting && !ContributorCardArt.TryGetCachedCardTextureImage(card, uploadFront, _languageTag, hiRes: true, flipY: true, out _))
+            {
+                uploadHiRes = false;
+            }
+
+            var key = new TextureCacheKey(slot.CardIndex, uploadFront, uploadHiRes);
+            if (!TryGetGpuTexture(key, out var tex))
+            {
+                var img = ContributorCardArt.GetCardTextureImage(card, uploadFront, _languageTag, hiRes: uploadHiRes, flipY: true);
+                tex = new Texture(img, TextureColorSpace.Srgb)
+                {
+                    FlipY = false, // Already extracted bottom-up -> skips Renderer's 2.5MB ArrayPool row-flip copy!
+                    Anisotropy = GalleryHost.IsWeb ? (uploadHiRes ? 4f : 2f) : 8f,
+                    WrapU = TextureWrap.ClampToEdge,
+                    WrapV = TextureWrap.ClampToEdge,
+                };
+                StoreGpuTexture(key, tex);
+            }
+
+            if (uploadFront)
+            {
+                slot.FrontMaterial.Map = tex;
+                slot.HasFrontTexture = true;
+                slot.FrontHiRes = uploadHiRes;
+                slot.NeedsFrontUpload = wantHiRes && !uploadHiRes;
+            }
+            else
+            {
+                slot.BackMaterial.Map = tex;
+                slot.HasBackTexture = true;
+                slot.BackHiRes = uploadHiRes;
+                slot.NeedsBackUpload = wantHiRes && !uploadHiRes;
             }
 
             slot.RenderedLang = _languageTag;
             uploaded++;
+
+            if (Stopwatch.GetElapsedTime(startTicks).TotalMilliseconds >= budgetMs)
+            {
+                break;
+            }
         }
 
-        return FindClosestPendingSlot(out _, out _);
+        // Report pending work even if upgrades were deferred this frame so they run right after motion slows down
+        return FindClosestPendingSlot(deferUpgrades: false, out _, out _);
     }
 
-    private bool FindClosestPendingSlot(out CardSlot best, out bool uploadFront)
+    private bool FindClosestPendingSlot(bool deferUpgrades, out CardSlot best, out bool uploadFront)
     {
         best = null!;
         uploadFront = true;
@@ -1829,9 +2392,10 @@ public sealed class ContributorsDeckStage : Grid
                 dist = -10;
             }
 
-            if (slot.NeedsFrontUpload)
+            if (slot.NeedsFrontUpload && (!deferUpgrades || !slot.HasFrontTexture))
             {
-                var score = dist * 2;
+                // Missing textures always jump ahead of lite->hiRes upgrades so no placeholder stays visible
+                var score = (slot.HasFrontTexture ? 100 : 0) + (dist * 2);
                 if (score < bestScore)
                 {
                     bestScore = score;
@@ -1840,10 +2404,10 @@ public sealed class ContributorsDeckStage : Grid
                 }
             }
 
-            if (slot.NeedsBackUpload)
+            if (slot.NeedsBackUpload && (!deferUpgrades || !slot.HasBackTexture))
             {
                 // Front textures take priority over back textures unless the card is currently flipped
-                var score = (dist * 2) + (_heldFlipped && slot.CardIndex == _heldIndex ? -1 : 1);
+                var score = (slot.HasBackTexture ? 100 : 0) + (dist * 2) + (_heldFlipped && slot.CardIndex == _heldIndex ? -1 : 1);
                 if (score < bestScore)
                 {
                     bestScore = score;
@@ -1856,18 +2420,127 @@ public sealed class ContributorsDeckStage : Grid
         return best is not null;
     }
 
+    private Texture GetPlaceholderTexture(string tier)
+    {
+        if (_tierPlaceholders.TryGetValue(tier, out var existing))
+        {
+            return existing;
+        }
+
+        var p = ContributorCardArt.PaletteFor(tier);
+        var tex = new Texture(TextureImage.Solid(p.BgMid.R, p.BgMid.G, p.BgMid.B, 255), TextureColorSpace.Srgb)
+        {
+            GenerateMipmaps = false,
+            MipFilter = MipFilter.None,
+            WrapU = TextureWrap.ClampToEdge,
+            WrapV = TextureWrap.ClampToEdge,
+        };
+        _tierPlaceholders[tier] = tex;
+        return tex;
+    }
+
+    private bool TryGetGpuTexture(TextureCacheKey key, out Texture texture)
+    {
+        if (_gpuTextureCache.TryGetValue(key, out var node))
+        {
+            if (!ReferenceEquals(node, _gpuTextureLru.First))
+            {
+                _gpuTextureLru.Remove(node);
+                _gpuTextureLru.AddFirst(node);
+            }
+
+            texture = node.Value.Texture;
+            return true;
+        }
+
+        texture = null!;
+        return false;
+    }
+
+    private void StoreGpuTexture(TextureCacheKey key, Texture texture)
+    {
+        if (_gpuTextureCache.TryGetValue(key, out var existing))
+        {
+            if (!ReferenceEquals(existing.Value.Texture, texture) && !IsTextureBoundToAnySlot(existing.Value.Texture))
+            {
+                existing.Value.Texture.Dispose();
+            }
+
+            existing.Value = new TextureCacheEntry(key, texture);
+            if (!ReferenceEquals(existing, _gpuTextureLru.First))
+            {
+                _gpuTextureLru.Remove(existing);
+                _gpuTextureLru.AddFirst(existing);
+            }
+
+            return;
+        }
+
+        var node = _gpuTextureLru.AddFirst(new TextureCacheEntry(key, texture));
+        _gpuTextureCache[key] = node;
+
+        // Evict least-recently-used textures not currently bound to any active slot
+        var checkedCount = 0;
+        while (_gpuTextureCache.Count > _gpuTextureCacheCapacity && _gpuTextureLru.Last is { } tail && checkedCount < _gpuTextureLru.Count)
+        {
+            checkedCount++;
+            if (IsTextureBoundToAnySlot(tail.Value.Texture))
+            {
+                _gpuTextureLru.RemoveLast();
+                _gpuTextureLru.AddFirst(tail);
+                continue;
+            }
+
+            _gpuTextureCache.Remove(tail.Value.Key);
+            _gpuTextureLru.RemoveLast();
+            tail.Value.Texture.Dispose();
+        }
+    }
+
+    private bool IsTextureBoundToAnySlot(Texture texture)
+    {
+        foreach (var slot in CollectionsMarshal.AsSpan(_slots))
+        {
+            if (ReferenceEquals(slot.FrontMaterial.Map, texture) || ReferenceEquals(slot.BackMaterial.Map, texture))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void ClearGpuTextureCache()
+    {
+        foreach (var entry in _gpuTextureLru)
+        {
+            entry.Texture.Dispose();
+        }
+
+        _gpuTextureLru.Clear();
+        _gpuTextureCache.Clear();
+    }
+
     private void InvalidateAllSlotTextures()
     {
         foreach (var slot in _slots)
         {
+            var tier = slot.CardIndex >= 0 && slot.CardIndex < _cards.Count
+                ? _cards[slot.CardIndex].Tier
+                : ContributorTier.Obsidian;
+            var placeholder = GetPlaceholderTexture(tier);
+            slot.FrontMaterial.Map = placeholder;
+            slot.BackMaterial.Map = placeholder;
+            slot.HasFrontTexture = false;
+            slot.HasBackTexture = false;
             slot.NeedsFrontUpload = true;
             slot.FrontHiRes = false;
-            if (slot.HasBackTexture || _singleCardMode || slot.CardIndex == _heldIndex || _mode == DeckLayoutMode.Stack)
-            {
-                slot.NeedsBackUpload = true;
-                slot.BackHiRes = false;
-            }
+            slot.NeedsBackUpload = _singleCardMode || slot.CardIndex == _heldIndex || _mode == DeckLayoutMode.Stack;
+            slot.BackHiRes = false;
+            slot.RenderedLang = string.Empty;
         }
+
+        ClearGpuTextureCache();
     }
 
     private CardSlot? FindSlotForCard(int cardIndex)
@@ -2023,6 +2696,10 @@ public sealed class ContributorsDeckStage : Grid
         public Vector3 Fh;
     }
 
+    private readonly record struct TextureCacheKey(int CardIndex, bool Front, bool HiRes);
+
+    private readonly record struct TextureCacheEntry(TextureCacheKey Key, Texture Texture);
+
     private sealed class CardSlot(int slotIndex, Mesh mesh, StandardMaterial frontMaterial, StandardMaterial backMaterial, StandardMaterial rimMaterial) : IDisposable
     {
         public int SlotIndex { get; } = slotIndex;
@@ -2031,11 +2708,10 @@ public sealed class ContributorsDeckStage : Grid
         public Mesh Mesh { get; } = mesh;
         public StandardMaterial FrontMaterial { get; } = frontMaterial;
         public StandardMaterial BackMaterial { get; } = backMaterial;
-        public StandardMaterial RimMaterial { get; } = rimMaterial;
-        public Texture? FrontTexture { get; set; }
-        public Texture? BackTexture { get; set; }
+        public StandardMaterial RimMaterial { get; set; } = rimMaterial;
         public bool NeedsFrontUpload { get; set; } = true;
         public bool NeedsBackUpload { get; set; }
+        public bool HasFrontTexture { get; set; }
         public bool HasBackTexture { get; set; }
         public bool FrontHiRes { get; set; }
         public bool BackHiRes { get; set; }
@@ -2046,11 +2722,8 @@ public sealed class ContributorsDeckStage : Grid
 
         public void Dispose()
         {
-            FrontTexture?.Dispose();
-            BackTexture?.Dispose();
             FrontMaterial.Dispose();
             BackMaterial.Dispose();
-            RimMaterial.Dispose();
         }
     }
 }

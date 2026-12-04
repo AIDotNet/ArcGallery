@@ -83,7 +83,10 @@ public sealed class GalleryContributorCardView : UserControl
         _heroStage.SetCards([card], initialIndex: 0);
         var heroBackdrop = new Image
         {
-            Source = ContributorCardArt.RenderHeroBackdropBitmap(card.PatternSeed, 1280, 520),
+            Source = ContributorCardArt.RenderHeroBackdropBitmap(
+                card.PatternSeed,
+                GalleryHost.IsWeb ? 960 : 1280,
+                GalleryHost.IsWeb ? 400 : 520),
             Stretch = Stretch.UniformToFill,
             IsHitTestVisible = false,
         };
