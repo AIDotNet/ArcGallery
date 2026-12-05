@@ -49,8 +49,8 @@ public class GalleryLlmsTests
 
         files["zh-CN/components/button.md"].ShouldContain("- 包：`TKCode.Arc`");
         // Every package is on NuGet since 0.3.0-preview.5: block and data grid pages give the install command too.
-        files["zh-TW/blocks/sidebar.md"].ShouldContain("- 套件：`TKCode.Arc.Blocks`，`dotnet add package TKCode.Arc.Blocks --version ");
-        files["components/data-grid.md"].ShouldContain("- Package: `TKCode.Arc.AdvancedCharts`, `dotnet add package TKCode.Arc.AdvancedCharts --version ");
+        files["zh-TW/blocks/sidebar.md"].ShouldContain("- 套件：`TKCode.Arc.Blocks.App`，`dotnet add package TKCode.Arc.Blocks.App --version ");
+        files["components/data-grid.md"].ShouldContain("- Package: `TKCode.Arc.DataGrid`, `dotnet add package TKCode.Arc.DataGrid --version ");
     }
 
     [AvaloniaFact]
@@ -177,8 +177,8 @@ public class GalleryLlmsTests
         select.ShouldStartWith("# Select reference\n\n> ");
         select.ShouldContain("## Example\n\n```xml\n");
         select.ShouldContain("## Choose instead\n\n- `Combobox`: ");
-        files["components/agent-status.api.md"].ShouldContain("- Package: `TKCode.Arc.Special`, `dotnet add package TKCode.Arc.Special --version ");
-        files["components/agent-status.api.md"].ShouldContain(", registered with `UseArcSpecial()` in `UseArc(...)`");
+        files["components/agent-status.api.md"].ShouldContain("- Package: `TKCode.Arc.Special.Ai`, `dotnet add package TKCode.Arc.Special.Ai --version ");
+        files["components/agent-status.api.md"].ShouldContain(", registered with `UseArcSpecialAi()` in `UseArc(...)`");
     }
 
     [AvaloniaFact]

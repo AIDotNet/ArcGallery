@@ -55,6 +55,7 @@
          (GalleryModules and BrowserAssemblyLoader). The top bar and home page use Blocks at startup. -->
     <ItemGroup Condition="'$(PublishTrimmed)' == 'true' And '$(ArcSpecialOnDemand)' != 'false'">
         <BlazorWebAssemblyLazyLoad Include="TKCode.Arc.Special.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="TKCode.Arc.Special.Ai.wasm" />
         <RuntimeHostConfigurationOption Include="Arc.Gallery.SpecialOnDemand" Value="true" />
     </ItemGroup>
 

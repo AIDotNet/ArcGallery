@@ -41,8 +41,10 @@ public static partial class LlmsSite
 
     /// <summary>The packages on nuget.org; the others are built from the repository (the Push step of .github/workflows/ci.yml lists them).</summary>
     private static readonly HashSet<string> s_onNuGet = [
-        "TKCode.Arc", "TKCode.Arc.Markdown", "TKCode.Arc.Highlighting", "TKCode.Arc.Core", "TKCode.Arc.Fonts", "TKCode.Arc.Icons.Lucide", "TKCode.Arc.Blocks", "TKCode.Arc.AdvancedCharts",
-        "TKCode.Arc.Special", "TKCode.Arc.Workflow", "TKCode.Arc.Themes.Pixel", "TKCode.Arc.Themes.Corners", "TKCode.Arc.Mobile",
+        "TKCode.Arc", "TKCode.Arc.RichTextEditor", "TKCode.Arc.Markdown", "TKCode.Arc.Monarch", "TKCode.Arc.Highlighting", "TKCode.Arc.Core", "TKCode.Arc.Fonts", "TKCode.Arc.Icons.Lucide",
+        "TKCode.Arc.Blocks.Core", "TKCode.Arc.Blocks.App", "TKCode.Arc.Blocks.Ai", "TKCode.Arc.Blocks.Analytics", "TKCode.Arc.Blocks.Screens", "TKCode.Arc.Blocks.Marketing", "TKCode.Arc.Blocks",
+        "TKCode.Arc.AdvancedCharts", "TKCode.Arc.DataGrid", "TKCode.Arc.Special", "TKCode.Arc.Special.Ai",
+        "TKCode.Arc.Workflow", "TKCode.Arc.Themes.Pixel", "TKCode.Arc.Themes.Corners", "TKCode.Arc.Mobile",
         "TKCode.Arc.Dock", "TKCode.Arc.Ribbon", "TKCode.Arc.QrCode", "TKCode.Arc.Terminal", "TKCode.Arc.Audio", "TKCode.Arc.Pdf", "TKCode.Arc.Video",
     ];
 
@@ -50,11 +52,19 @@ public static partial class LlmsSite
     private static readonly Dictionary<string, string> s_registration = new()
     {
         ["TKCode.Arc"] = "UseArcControls()",
+        ["TKCode.Arc.RichTextEditor"] = "UseArcRichTextEditor()",
         ["TKCode.Arc.Markdown"] = "UseArcMarkdown()",
         ["TKCode.Arc.Highlighting"] = "UseArcHighlighting()",
         ["TKCode.Arc.Blocks"] = "UseArcBlocks()",
+        ["TKCode.Arc.Blocks.Core"] = "UseArcBlocksCore()",
+        ["TKCode.Arc.Blocks.App"] = "UseArcBlocksApp()",
+        ["TKCode.Arc.Blocks.Ai"] = "UseArcBlocksAi()",
+        ["TKCode.Arc.Blocks.Analytics"] = "UseArcBlocksAnalytics()",
+        ["TKCode.Arc.Blocks.Screens"] = "UseArcBlocksScreens()",
+        ["TKCode.Arc.Blocks.Marketing"] = "UseArcBlocksMarketing()",
         ["TKCode.Arc.Mobile"] = "UseArcMobile()",
         ["TKCode.Arc.AdvancedCharts"] = "UseArcAdvancedCharts()",
+        ["TKCode.Arc.DataGrid"] = "UseArcDataGrid()",
         ["TKCode.Arc.Workflow"] = "UseArcWorkflow()",
         ["TKCode.Arc.Dock"] = "UseArcDock()",
         ["TKCode.Arc.Ribbon"] = "UseArcRibbon()",
@@ -64,6 +74,7 @@ public static partial class LlmsSite
         ["TKCode.Arc.Graphics3D.Controls"] = "UseArcGraphics3D()",
         ["TKCode.Arc.Editor.Controls"] = "UseArcCodeEditor()",
         ["TKCode.Arc.Special"] = "UseArcSpecial()",
+        ["TKCode.Arc.Special.Ai"] = "UseArcSpecialAi()",
     };
 
     /// <summary>Groups whose components are effects and showpieces: listed with a note, so agents do not reach for them in ordinary screens.</summary>

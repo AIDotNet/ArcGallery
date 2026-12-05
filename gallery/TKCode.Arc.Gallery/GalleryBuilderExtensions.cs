@@ -29,16 +29,19 @@ public static class GalleryBuilderExtensions
             return builder.UsePackage(ArcGeneratedAssets.PackageId, static package => DependsOnAllButSpecial(package));
         }
         return builder.UsePackage(ArcGeneratedAssets.PackageId, static package => DependsOnAllButSpecial(package)
-            .DependsOn(static b => b.UseArcSpecial()));
+            .DependsOn(static b => b.UseArcSpecial())
+            .DependsOn(static b => b.UseArcSpecialAi()));
     }
 
     private static ArcPackageBuilder DependsOnAllButSpecial(ArcPackageBuilder package)
         => ArcGeneratedAssets.AddTo(package
             .DependsOn(static b => b.UseArcControls())
+            .DependsOn(static b => b.UseArcRichTextEditor())
             .DependsOn(static b => b.UseArcMarkdown())
             .DependsOn(static b => b.UseArcHighlighting())
             .DependsOn(static b => b.UseArcBlocks())
             .DependsOn(static b => b.UseArcAdvancedCharts())
+            .DependsOn(static b => b.UseArcDataGrid())
             .DependsOn(static b => b.UseArcWorkflow())
             .DependsOn(static b => b.UseArcDock())
             .DependsOn(static b => b.UseArcRibbon())

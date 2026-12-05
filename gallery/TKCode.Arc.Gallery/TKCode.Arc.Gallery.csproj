@@ -8,13 +8,16 @@
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc/TKCode.Arc.csproj" />
+        <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.RichTextEditor/TKCode.Arc.RichTextEditor.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Markdown/TKCode.Arc.Markdown.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.StreamMark/TKCode.Arc.StreamMark.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Highlighting/TKCode.Arc.Highlighting.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Blocks/TKCode.Arc.Blocks.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Mobile/TKCode.Arc.Mobile.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Special/TKCode.Arc.Special.csproj" />
+        <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Special.Ai/TKCode.Arc.Special.Ai.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.AdvancedCharts/TKCode.Arc.AdvancedCharts.csproj" />
+        <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.DataGrid/TKCode.Arc.DataGrid.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Workflow/TKCode.Arc.Workflow.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Dock/TKCode.Arc.Dock.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Ribbon/TKCode.Arc.Ribbon.csproj" />

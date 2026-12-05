@@ -13,6 +13,7 @@
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc/TKCode.Arc.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.A2UI/TKCode.Arc.A2UI.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Special/TKCode.Arc.Special.csproj" />
+        <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Special.Ai/TKCode.Arc.Special.Ai.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Icons.Lucide/TKCode.Arc.Icons.Lucide.csproj" />
     </ItemGroup>
     <ItemGroup>
