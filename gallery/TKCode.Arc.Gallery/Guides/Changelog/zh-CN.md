@@ -1,6 +1,6 @@
 ---
 title: 更新日志
-source-hash: 2dcef75fc034
+source-hash: 3fa70407e78f
 ---
 
 # 更新日志
@@ -8,6 +8,14 @@ source-hash: 2dcef75fc034
 TKCode.Arc 的所有重要变更，最新的在前。版本遵循[语义化版本](https://semver.org/)。从 1.0.0 起，破坏性 API 变更只在新的主版本中出现；更早的 `-preview` 版本在各发布版本之间可能变更 API。同样的列表也保存在仓库的 `CHANGELOG.md` 中。
 
 每次发布附带的 NuGet 包：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）、`TKCode.Arc.QrCode`（1.3.2-preview.8 起）、`TKCode.Arc.Monarch`、`TKCode.Arc.DataGrid`、`TKCode.Arc.RichTextEditor`、`TKCode.Arc.Special.Ai`、`TKCode.Arc.Blocks.Core`、`TKCode.Arc.Blocks.App`、`TKCode.Arc.Blocks.Ai`、`TKCode.Arc.Blocks.Analytics`、`TKCode.Arc.Blocks.Screens` 和 `TKCode.Arc.Blocks.Marketing`（1.3.3-preview.11 起）、`TKCode.Arc.GradientMesh`（1.3.3-preview.12 起）。此外还有跟随主版本发布的预览包：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
+
+## 1.3.3-preview.13（2026-12-07）
+
+紧急修复预览版：将 `net11.0` 构建上的 .NET 11 Runtime Async（`runtime-async=on`）改为默认关闭、按需开启（`<ArcRuntimeAsync>true</ArcRuntimeAsync>`），修复 `net11.0` 库程序集在 WebAssembly（`net11.0-browser`）等 Mono 运行时目标上调用异步方法崩溃的问题。安装时使用 `--version 1.3.3-preview.13`（或 `--prerelease`）。
+
+### 修复
+
+- **构建（`net11.0` / WebAssembly）**：在 `build/ProjectDefaults.props` 中将 `runtime-async=on` 改为默认关闭（通过 `<ArcRuntimeAsync>true</ArcRuntimeAsync>` 显式开启）。WebAssembly（`net11.0-browser`）所用的 Mono 运行时不支持 .NET 11 Runtime Async，会导致 `net11.0` 包中的 `async` 方法在入口即抛出异常，进而打断 Avalonia Browser 的首次尺寸回调，使高分屏画布停留在 `1.0` 渲染缩放（仅渲染左上角四分之一区域）。
 
 ## 1.3.3-preview.12（2026-12-07）
 

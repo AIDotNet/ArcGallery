@@ -34,7 +34,7 @@ RUN bash arc/tools/pdf/sync-pdfjs.sh
 # The image uses a trimmed, interpreted publish by default. Opt in to WebAssembly AOT with ARC_WASM_AOT=true.
 ARG ARC_WASM_AOT=false
 RUN dotnet publish gallery/TKCode.Arc.Gallery.Browser/TKCode.Arc.Gallery.Browser.csproj \
-        -c Release -p:ArcAot=${ARC_WASM_AOT} -o /app
+        -c Release -p:ArcAot=${ARC_WASM_AOT} -p:ArcRuntimeAsync=false -o /app
 # The files for AI assistants next to the app: llms.txt, llms-full.txt, every docs page as Markdown (English, zh-CN, zh-TW)
 # and the agent skill, with links on the site's fixed address (gallery/TKCode.Arc.Gallery.Llms).
 RUN dotnet run --project gallery/TKCode.Arc.Gallery.Llms -c Release -- /app/wwwroot --base-url https://docs.tkcode.si

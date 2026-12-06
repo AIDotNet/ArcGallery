@@ -30,7 +30,7 @@ COPY . .
 ENV ARC_ROOT=/src/arc/
 # Compile the trimmed app to WebAssembly ahead of time. ARC_WASM_AOT=false uses the interpreter.
 RUN dotnet publish a2ui/TKCode.Arc.A2UI.Chat.Browser/TKCode.Arc.A2UI.Chat.Browser.csproj \
-        -c Release -p:ArcAot=${ARC_WASM_AOT} -o /app
+        -c Release -p:ArcAot=${ARC_WASM_AOT} -p:ArcRuntimeAsync=false -o /app
 # The policy allows the one inline script, the import map the publish wrote into index.html, by its hash (it changes with every build).
 RUN python3 -c "import re,hashlib,base64;h=open('/app/wwwroot/index.html',encoding='utf-8',newline='').read();m=re.findall(r'<script type=\"importmap\">(.*?)</script>',h,re.S);assert len(m)==1,'expected one import map';open('/app/importmap.sha256','w').write('sha256-'+base64.b64encode(hashlib.sha256(m[0].encode()).digest()).decode())" \
     && cat /app/importmap.sha256
