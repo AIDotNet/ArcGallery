@@ -223,6 +223,32 @@ adding tabs.
   the edge scroll buttons when the list overflows.
 - `CloseTabLabel` and `AddTabLabel` name the buttons for assistive technology ("Close tab" and "Add tab" by default).
 
+### Selected tab colors
+
+The selected tab sits on a surface-colored pill (or card in `Variant="Card"`), which can blend into custom backgrounds.
+Set `SelectedItemBackground` to change the indicator fill and `SelectedItemForeground` to change the selected tab's
+header color. Both accept any brush, so prefer design tokens. The indicator keeps its border and shadow, and the
+foreground holds while the tab is hovered, focused or pressed. Clear either property (or set `SelectedItemForeground` to
+`null`) to return to the theme's colors.
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:Tabs AutomationProperties.Name="Workspace"
+          SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+          SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:TabItem Header="Overview">
+        <TextBlock Text="Revenue is up 12% this quarter." />
+    </arc:TabItem>
+    <arc:TabItem Header="Activity">
+        <TextBlock Text="Maya merged Billing v2 two hours ago." />
+    </arc:TabItem>
+    <arc:TabItem Header="Settings">
+        <TextBlock Text="Workspace name, members and billing live here." />
+    </arc:TabItem>
+</arc:Tabs>
+```
+
 ### Data shape and performance
 
 Only the selected tab's content is shown. When the selection changes, the panel host replaces the content it shows and

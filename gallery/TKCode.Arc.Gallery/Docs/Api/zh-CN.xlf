@@ -37816,6 +37816,14 @@
         <source>The template of the selected tab's panel.</source>
         <target>选中标签面板的模板。</target>
       </trans-unit>
+      <trans-unit id="Tabs.SelectedItemBackground">
+        <source>The fill of the selection pill or card that glides under the selected tab. The theme sets it to the surface color; set it (or clear it to return to the theme's) when the control sits on a background where the selection is hard to tell from the list shell. The indicator keeps its border and shadow.</source>
+        <target>在选中标签下方滑动的选中胶囊或卡片的填充色。主题将其设为表面色；当控件放在使选中项难以与列表外框区分的背景上时设置它（清除以恢复主题色）。指示器保留原有边框和阴影。</target>
+      </trans-unit>
+      <trans-unit id="Tabs.SelectedItemForeground">
+        <source>The header color of the selected tab, or null for the theme's. It holds over hover, focus and press in both variants. Inherited, so each `TabItem` reads it from its `Tabs`.</source>
+        <target>选中标签的标题颜色，null 表示使用主题色。在两种变体的悬停、聚焦和按下状态下均保持生效。该属性可继承，每个 `TabItem` 从所属 `Tabs` 读取。</target>
+      </trans-unit>
       <trans-unit id="Tabs.TabAddRequested">
         <source>Raised when the user presses the add button; the app adds an item (and usually selects it).</source>
         <target>用户按下添加按钮时触发；由应用添加一项（通常同时选中它）。</target>
@@ -40723,6 +40731,14 @@
       <trans-unit id="TreeView.SelectedItem">
         <source>The selected node (two-way). Setting it to a hidden node opens its ancestors.</source>
         <target>选中的节点（双向绑定）。将其设置为隐藏节点时会展开其祖先节点。</target>
+      </trans-unit>
+      <trans-unit id="TreeView.SelectedItemBackground">
+        <source>The fill of the selection highlight that glides behind the selected row. The theme sets it to the muted surface color; set it (or clear it to return to the theme's) when the tree sits on a background where the selection is hard to distinguish.</source>
+        <target>在选中行背后滑动的选中高亮填充色。主题将其设为弱化表面色；当树放在使选中行难以区分的背景上时设置它（清除以恢复主题色）。</target>
+      </trans-unit>
+      <trans-unit id="TreeView.SelectedItemForeground">
+        <source>The text and icon color of the selected row, or null for the theme's. It holds over hover, focus and press without changing unselected hovered rows.</source>
+        <target>选中行的文字和图标颜色，null 表示使用主题色。在悬停、聚焦和按下状态下保持生效，且不会影响未选中行的悬停颜色。</target>
       </trans-unit>
       <trans-unit id="TreeView.SelectionChanged">
         <source>Raised when the selected item changes; the argument carries the old and new item.</source>

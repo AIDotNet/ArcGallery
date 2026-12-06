@@ -1,7 +1,7 @@
 ---
 title: 树视图
 summary: 浏览嵌套的文件夹与结构化内容。
-source-hash: 238c2d67d116
+source-hash: b28ec65c0c66
 ---
 
 <Demo name="FileTree" />
@@ -191,6 +191,24 @@ Tree.DisabledSelector = item => ((SchemaNode)item).IsGenerated;  // shown, not s
 - 键入跳转和行的无障碍名称使用 `HeaderSelector`，未设置时使用 `ToString()`。即使模板已经显示了文字，也请设置它。
 - 带 `DataType` 的模板只用于匹配的节点。其他节点使用树或其祖先的 `DataTemplates`，所以文件夹和叶子可以显示得不同。
 - 内容中的按钮和文本框可以正常使用。Enter 和 Space 交给拥有焦点的控件，方向键仍在行之间移动，在文本框中输入的按键留在文本框中。只有获得焦点的行，其内容才在 Tab 顺序中。
+
+### 选中行的颜色
+
+选中的行默认使用弱化表面色作为滑动高亮背景，在自定义背景上可能不够醒目。`SelectedItemBackground` 设置选中行的高亮填充，`SelectedItemForeground` 设置选中行的文字、箭头与图标颜色（包括使用 `ItemTemplate` 的自定义行内容）。两者都接受任意画刷，建议使用设计令牌。选中行在悬停、聚焦或按下状态下保持自定义颜色，且不会影响未选中行的悬停颜色。把属性设为 `null` 或清除即可恢复主题颜色。
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:TreeView Width="280"
+              SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+              SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:TreeViewItem Header="src" IsExpanded="True">
+        <arc:TreeViewItem Header="button.tsx" />
+        <arc:TreeViewItem Header="tree-view.tsx" />
+    </arc:TreeViewItem>
+    <arc:TreeViewItem Header="README.md" />
+</arc:TreeView>
+```
 
 ### 禁用的节点
 

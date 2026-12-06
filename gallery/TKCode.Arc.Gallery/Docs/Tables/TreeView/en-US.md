@@ -230,6 +230,28 @@ Tree.DisabledSelector = item => ((SchemaNode)item).IsGenerated;  // shown, not s
   move between rows, and keys typed into a text box stay in it. Only the content of the focused row is in the Tab
   order.
 
+### Selected row colors
+
+The selected row sits on a muted-surface gliding highlight, which can be hard to distinguish on custom backgrounds. Set
+`SelectedItemBackground` to change the highlight fill and `SelectedItemForeground` to change the selected row's label,
+chevron and icon color (including custom `ItemTemplate` content). Both accept any brush, so prefer design tokens. The
+custom colors hold while the selected row is hovered, focused or pressed without changing unselected hovered rows. Set a
+property to `null` (or clear it) to return to the theme's color.
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:TreeView Width="280"
+              SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+              SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:TreeViewItem Header="src" IsExpanded="True">
+        <arc:TreeViewItem Header="button.tsx" />
+        <arc:TreeViewItem Header="tree-view.tsx" />
+    </arc:TreeViewItem>
+    <arc:TreeViewItem Header="README.md" />
+</arc:TreeView>
+```
+
 ### Disabled nodes
 
 `DisabledSelector` marks data items that are shown but cannot be selected, such as generated columns or folders the

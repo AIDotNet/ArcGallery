@@ -1,7 +1,7 @@
 ---
 title: 标签页
 summary: 在同一对象的并列视图之间切换的标签页，例如概览、动态与设置，每个视图有自己的面板。
-source-hash: cf557f9528fc
+source-hash: 914c280ed390
 ---
 
 <Demo name="Default" />
@@ -177,6 +177,28 @@ tabs.SelectionChanged += (_, _) =>
 - **由应用移除标签页**：关闭时先触发 `TabCloseRequested`（带 `Item`、`Index` 和 `Container`），若处理程序没有设置 `Handled`，再以该项为参数执行 `CloseTabCommand`。列表从不自行移除该项，因此有未保存内容的标签页可以在应用询问时保持打开。选中的标签页被移除后，选中下一个标签页；若它是最后一个，则选中前一个。
 - **添加**：`IsAddButtonVisible` 在最后一个标签页之后显示添加按钮，按下时触发 `TabAddRequested`，再执行 `AddTabCommand`。添加新项并选中它，列表会把新标签页滚入视野。列表溢出时，添加按钮与边缘滚动按钮一起保持可见。
 - `CloseTabLabel` 与 `AddTabLabel` 为辅助技术命名这两个按钮（默认为 "Close tab" 和 "Add tab"）。
+
+### 选中标签的颜色
+
+选中的标签默认位于表面色的胶囊（或 `Variant="Card"` 下的卡片）上，在自定义背景上可能与未选中项区分不够明显。`SelectedItemBackground` 设置指示器的填充色，`SelectedItemForeground` 设置选中标签标题的前景色。两者都接受任意画刷，建议使用设计令牌。指示器保留原有边框和阴影，前景色在悬停、聚焦或按下状态下保持不变。清除属性（或将 `SelectedItemForeground` 设为 `null`）即可恢复主题颜色。
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:Tabs AutomationProperties.Name="工作区"
+          SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+          SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:TabItem Header="概览">
+        <TextBlock Text="本季营收增长 12%。" />
+    </arc:TabItem>
+    <arc:TabItem Header="活动">
+        <TextBlock Text="Maya 在两小时前合并了 Billing v2。" />
+    </arc:TabItem>
+    <arc:TabItem Header="设置">
+        <TextBlock Text="工作区名称、成员与账单都在这里。" />
+    </arc:TabItem>
+</arc:Tabs>
+```
 
 ### 数据结构与性能
 

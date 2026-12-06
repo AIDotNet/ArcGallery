@@ -1,7 +1,7 @@
 ---
 title: 樹狀檢視
 summary: 瀏覽巢狀的資料夾與結構化內容。
-source-hash: 238c2d67d116
+source-hash: b28ec65c0c66
 ---
 
 <Demo name="FileTree" />
@@ -191,6 +191,24 @@ Tree.DisabledSelector = item => ((SchemaNode)item).IsGenerated;  // shown, not s
 - 鍵入跳轉和列的無障礙名稱使用 `HeaderSelector`，未設定時使用 `ToString()`。即使範本已經顯示了文字，也請設定它。
 - 帶 `DataType` 的範本只用於相符的節點。其他節點使用樹或其祖系的 `DataTemplates`，所以資料夾和葉節點可以顯示得不同。
 - 內容中的按鈕和文字方塊可以正常使用。Enter 和 Space 交給擁有焦點的控制項，方向鍵仍在列之間移動，在文字方塊中輸入的按鍵留在文字方塊中。只有取得焦點的列，其內容才在 Tab 順序中。
+
+### 選取列的顏色
+
+選取的列預設使用淡化表面色作為滑動高亮背景，在自訂背景上可能不夠醒目。`SelectedItemBackground` 設定選取列的高亮填滿，`SelectedItemForeground` 設定選取列的文字、箭頭與圖示顏色（包含使用 `ItemTemplate` 的自訂列內容）。兩者都接受任意筆刷，建議使用設計權杖。選取列在懸停、取得焦點或按下狀態下保持自訂顏色，且不會影響未選取列的懸停顏色。將屬性設為 `null` 或清除即可恢復主題顏色。
+
+<Demo name="SelectedColors" />
+
+```xml
+<arc:TreeView Width="280"
+              SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+              SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+    <arc:TreeViewItem Header="src" IsExpanded="True">
+        <arc:TreeViewItem Header="button.tsx" />
+        <arc:TreeViewItem Header="tree-view.tsx" />
+    </arc:TreeViewItem>
+    <arc:TreeViewItem Header="README.md" />
+</arc:TreeView>
+```
 
 ### 停用的節點
 

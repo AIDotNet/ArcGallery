@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.TreeViewSelectedColorsDemo">
+    <arc:TreeView x:Name="Tree"
+                  Width="280"
+                  HorizontalAlignment="Left"
+                  SelectedItemBackground="{arc:ArcDesignTokenResource Accent}"
+                  SelectedItemForeground="{arc:ArcDesignTokenResource AccentForeground}">
+        <arc:TreeViewItem Header="src" IsExpanded="True">
+            <arc:TreeViewItem x:Name="DefaultSelected" Header="button.tsx" />
+            <arc:TreeViewItem Header="tree-view.tsx" />
+        </arc:TreeViewItem>
+        <arc:TreeViewItem Header="README.md" />
+    </arc:TreeView>
+</UserControl>
