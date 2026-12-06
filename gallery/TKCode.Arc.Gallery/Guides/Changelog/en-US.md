@@ -8,7 +8,215 @@ All notable changes to TKCode.Arc, newest first. Versions follow [Semantic Versi
 between releases. The same list is kept in `CHANGELOG.md` in the repository.
 
 NuGet packages published with each release: `TKCode.Arc`, `TKCode.Arc.Core`, `TKCode.Arc.Foundation` (from 0.3.2), `TKCode.Arc.Fonts` and
-`TKCode.Arc.Icons.Lucide`, `TKCode.Arc.Blocks`, `TKCode.Arc.AdvancedCharts`, `TKCode.Arc.Special`, `TKCode.Arc.Workflow`, `TKCode.Arc.Dock` (from 0.4.0-preview.2), `TKCode.Arc.Themes.Pixel`, `TKCode.Arc.Themes.Corners`, `TKCode.Arc.Mobile`, `TKCode.Arc.Terminal`, `TKCode.Arc.Audio`, `TKCode.Arc.Audio.Native`, `TKCode.Arc.Audio.Browser`, `TKCode.Arc.Templates` (from 0.4.0-preview.6), `TKCode.Arc.Pdf`, `TKCode.Arc.Pdf.Native` and `TKCode.Arc.Pdf.Browser` (from 1.0.0), `TKCode.Arc.Video`, `TKCode.Arc.Video.Native` and `TKCode.Arc.Video.Browser` (from 1.1.0-preview.1), `TKCode.Arc.Markdown` and `TKCode.Arc.Highlighting` (from 1.1.1), `TKCode.Arc.Ribbon` (from 1.2.0), `TKCode.Arc.StreamMark`, `TKCode.Arc.StreamMark.TextMate`, `TKCode.Arc.StreamMark.RaTeX` and `TKCode.Arc.StreamMark.Mermaid` (from 1.3.0-preview.3), `TKCode.Arc.Editor`, `TKCode.Arc.Editor.Controls` and `TKCode.Arc.Editor.Lsp` (from 1.3.2-preview.1), `TKCode.Arc.QrCode` (from 1.3.2-preview.8). Also, as previews that follow the main version: `TKCode.Arc.Graphics3D`, `TKCode.Arc.Graphics3D.WebGpu`, `TKCode.Arc.Graphics3D.Controls` and `TKCode.Arc.Graphics3D.Browser` (from 1.2.0-preview.3).
+`TKCode.Arc.Icons.Lucide`, `TKCode.Arc.Blocks`, `TKCode.Arc.AdvancedCharts`, `TKCode.Arc.Special`, `TKCode.Arc.Workflow`, `TKCode.Arc.Dock` (from 0.4.0-preview.2), `TKCode.Arc.Themes.Pixel`, `TKCode.Arc.Themes.Corners`, `TKCode.Arc.Mobile`, `TKCode.Arc.Terminal`, `TKCode.Arc.Audio`, `TKCode.Arc.Audio.Native`, `TKCode.Arc.Audio.Browser`, `TKCode.Arc.Templates` (from 0.4.0-preview.6), `TKCode.Arc.Pdf`, `TKCode.Arc.Pdf.Native` and `TKCode.Arc.Pdf.Browser` (from 1.0.0), `TKCode.Arc.Video`, `TKCode.Arc.Video.Native` and `TKCode.Arc.Video.Browser` (from 1.1.0-preview.1), `TKCode.Arc.Markdown` and `TKCode.Arc.Highlighting` (from 1.1.1), `TKCode.Arc.Ribbon` (from 1.2.0), `TKCode.Arc.StreamMark`, `TKCode.Arc.StreamMark.TextMate`, `TKCode.Arc.StreamMark.RaTeX` and `TKCode.Arc.StreamMark.Mermaid` (from 1.3.0-preview.3), `TKCode.Arc.Editor`, `TKCode.Arc.Editor.Controls` and `TKCode.Arc.Editor.Lsp` (from 1.3.2-preview.1), `TKCode.Arc.QrCode` (from 1.3.2-preview.8), `TKCode.Arc.Monarch`, `TKCode.Arc.DataGrid`, `TKCode.Arc.RichTextEditor`, `TKCode.Arc.Special.Ai`, `TKCode.Arc.Blocks.Core`, `TKCode.Arc.Blocks.App`, `TKCode.Arc.Blocks.Ai`, `TKCode.Arc.Blocks.Analytics`, `TKCode.Arc.Blocks.Screens` and `TKCode.Arc.Blocks.Marketing` (from 1.3.3-preview.11), `TKCode.Arc.GradientMesh` (from 1.3.3-preview.12). Also, as previews that follow the main version: `TKCode.Arc.Graphics3D`, `TKCode.Arc.Graphics3D.WebGpu`, `TKCode.Arc.Graphics3D.Controls` and `TKCode.Arc.Graphics3D.Browser` (from 1.2.0-preview.3).
+
+## 1.3.3-preview.12 (2026-12-07)
+
+A patch preview adding 17 new uiarc.dev components, the standalone `TKCode.Arc.GradientMesh` package (`UseArcGradientMesh()`), `SearchBox`, `SplashScreen`, `FullScreenPanel`, `ArcSmoothScroll`, Calendar day decorations (including built-in Chinese lunar & 24 solar terms), `SelectedItemBackground`/`SelectedItemForeground` on `TreeView` and `Tabs` ([#249](https://github.com/AIDotNet/TKCode.Arc/issues/249)), a `ReorderableList` drag-preview shadow/corner fix ([#250](https://github.com/AIDotNet/TKCode.Arc/issues/250)), and hot-path rendering/export optimizations. No existing public API changes. Install it with `--version 1.3.3-preview.12` (or `--prerelease`).
+
+### Added
+
+- **New standalone package `TKCode.Arc.GradientMesh`** (`UseArcGradientMesh()`):
+  - `GradientMesh`: live interactive mesh gradient editor and edge-to-edge background renderer with linear-light smoothstep color-point blending, 8 integer-frequency Lissajous drift orbits (seamless 20-second loop), deterministic film grain, draggable & keyboard-accessible color handles (scroll/keys to resize spread, double-click to add), floating frosted-glass inspector (9 curated swatches + HSV/hex picker, grain, drift toggle, smooth randomize morph), CSS export (`radial-gradient` + `@property`/`@keyframes` + SVG noise), and pure-managed RFC 2083 2400×1600 PNG export (`ExportPngBytes`, `SavePngAsync`).
+- **Core components (`TKCode.Arc` & `TKCode.Arc.Core`)**:
+  - `WaveText` (`TextEffects`): per-grapheme spring travelling wave text effect with `Wave`, `Bounce`, and `Scatter` variants, `Both`/`Hover`/`InView`/`Manual` triggers, `Play()`, and OKLab lift tinting.
+  - `LensRange` (`Sliders`): dual-thumb magnifying fisheye tick range slider with Gaussian dock swell, magnetic preset detents, trailing-spring value bubbles that fuse into a single pill when they meet, and full keyboard/automation support.
+  - `SearchBox` (`TextFields`): search input with an anchored non-focus-stealing custom popup panel (`PopupContent`, `PopupContentTemplate`, `IsPopupOpen`, `OpenOnFocus`, `OpenOnInput`, `MatchAnchorWidth`, `CloseOnEscape`, `CloseOnOutsidePress`).
+  - `SplashScreen` (`Overlays`): launch screen overlay supporting brand content, title, subtitle, live status text, determinate/indeterminate progress, `MinimumDuration`, `AutoCloseAfter`, `DismissWhenAsync`, and motion-aware `SplashTransition` (`None`, `Fade`, `ScaleFade`, `SlideUp`).
+  - `FullScreenPanel` (`Layout`) & window fullscreen (`ArcWindow`, `TitleBar`, `WindowCaptionButtons`): container that expands any panel, chart or editor across `Content`, `Window`, or `System` `FullScreenMode` without recreating its visual subtree, plus `ArcWindow.ToggleFullScreen()`, `TitleBar.ShowFullScreenButton` / `ToggleFullScreen()`, and localized `EnterFullScreen` / `ExitFullScreen` caption buttons.
+  - `ArcSmoothScroll` (`TKCode.Arc.Core`): unified smooth mouse-wheel scrolling for `ScrollViewer` (`UseArcSmoothScrolling()`, `ArcSmoothScroll.DefaultEnabled`, attached `IsEnabled`, `Duration`, `StepSize`), passing trackpad gestures through to native OS inertia and respecting `ArcMotionLevel`.
+  - `Calendar` & `DatePicker`: `DayDecorationProvider`, `RefreshDays()`, `CalendarDayDecoration`, `CalendarDayTone`, and built-in `CalendarDayProviders` (`ChineseLunar` with 24 solar terms, `WorkdaysAndHolidays`, `Compose`).
+  - `Tabs` & `TreeView`: `SelectedItemBackground` and `SelectedItemForeground` brush properties for customizing active tab and selected tree-row colors ([#249](https://github.com/AIDotNet/TKCode.Arc/issues/249)).
+  - `Popover`: `FocusPolicy` (`MoveIntoSurface` / `KeepAnchor`) and `MatchAnchorWidth`.
+  - `Select`, `Combobox`, `MultiSelect`, `MorphSelect`, `Cascader` & `ChipGroup`: `RefreshItems()` and automatic option refresh on `INotifyPropertyChanged` / `ArcLanguage` changes.
+- **Advanced charts (`TKCode.Arc.AdvancedCharts`)**:
+  - `ChordDiagram`: circular flow diagram with planar bilateral cubic-Bézier ribbons, first-reveal ring draw and ribbon pour, spring dataset/period morphing, group isolation, gliding in-ring two-way tooltips, responsive legend, and keyboard navigation.
+  - `Beeswarm`: collision-free circle-packed scatter plot with spring-morphing metric/row transitions, linear/log scales, size encoding, horizontal range brush with resize handles and live summary, reference/median line, and category legend filtering.
+- **Special components (`TKCode.Arc.Special`)**:
+  - `PadlockToggle` (`Loaders`): skeuomorphic brushed-steel padlock privacy switch with 240 Hz shackle push/snap/swivel physics, body bounce, accent keyhole glow with shockwave/glint, rolling Public/Private label, drag/keyboard control, and read-only rattle.
+  - `DotMatrixLoader` (`Loaders`): 6 dot-grid animated patterns (`Wave`, `Spiral`, `Rain`, `Ripple`, `Snake`, `Scan`), pattern-ordered determinate progress fill with frontier highlight, and pixel-art dot check/cross resolution states.
+  - `GooeyMenu` (`DocksTabs`): liquid floating action button menu using analytical tangent-continuous metaball bridges that stretch, pinch, and merge back seamlessly across `Up`/`Down`/`Left`/`Right` directions with floating label pills and shortcuts.
+  - `SpoilerDust` (`Playful`): shimmering drifting particle dust mask for `Text` and `Media` spoilers with radial shockwave reveal from the tap point, mouse/pen parting, and toggleable re-concealment.
+  - `GestureOnboarding` (`Cursor`): 4-slide interactive gesture tutorial carousel (`Swipe`, `PressAndHold`, `DoubleTap`, `PullToRefresh`) with live mini-interfaces, synchronized translucent hand coach overlay, completion summary, and full keyboard alternatives.
+  - `InfiniteMoodboard` (`Galleries`): endless toroidal 2D photo canvas with zero-overlap tiled visual pooling, `DragTracker`/`VelocityTracker` momentum throw, velocity parallax/tilt, and live-tracked spring expansion morph to full frame.
+- **Marketing blocks (`TKCode.Arc.Blocks.Marketing` & `BlockCatalog`)**:
+  - `OfficesMap` (`Content`): dotted Natural Earth Robinson-projection world map shaded by live solar daylight/twilight terminator, pulsing open-office beacons, live local clocks, curved connecting arcs, and a gliding city detail card.
+  - `ManifestoScroll` (`Content`): large display-type scroll manifesto with word-by-word reading-head illumination, `*emphasis*`/`Highlight`/`EmphasisWords` accents, staggered sentence lock press, sticky scroll tracking, and progressive arc-length calligraphic signature drawing.
+  - `ZoomIntoUi` (`Features`): scroll-driven logarithmic zoom camera with inverse-scale non-drifting focus flying from a crisp vector product dashboard (or custom content) down to a single data point with synchronized captions and callouts.
+  - `AuroraHero` (`Heroes`): full-screen hero with rising multi-curtain aurora light ribbons, phase-locked specular glass rim light on a frosted product window, word-by-word headline reveal, and live two-stage automated issue triage routing.
+  - `LogoField` (`SocialProof`): brand-colored customer logo wall that magnetically parts around the pointer on damped springs, snaps back smoothly, and opens an inline/overlay case study card with roving keyboard grid navigation.
+  - `FooterMarquee` (`HeadersFooters`): editorial footer with an oversized continuous wordmark marquee that couples to scroll velocity, leans dynamically via spring skew, scrubs/throws under drag with inertia, and slows smoothly on hover.
+
+### Performance
+
+- `GradientMesh` (`TKCode.Arc.GradientMesh`): hoisted per-row lobe culling, SIMD `Vector<float>` smoothstep pixel rasterization (4.1× faster at 256×170), parallel banded PNG encoding with `ArrayPool<byte>` (2.1× faster and −43% allocations at 2400×1600), and background `SavePngAsync` so PNG export never blocks the UI thread.
+- `OfficesMap` & `InfiniteMoodboard`: batched ~1,600 landmass dots and canvas grid dots into cached `StreamGeometry` paths instead of per-dot draw calls.
+- `DotMatrixLoader`, `ManifestoScroll`, `ChordDiagram`, `Beeswarm`, `GestureOnboarding` & `AuroraHero`: eliminated per-item and full-frame `PushOpacity` save-layers, cached static track geometry and tiled grain brushes, pre-sorted `BeeswarmLayout` row order, and replaced mutable `Pen` allocations with `ImmutablePen`.
+- `PadlockToggle`: shared deterministic brushed-steel grain pixels across instances, disposed `WriteableBitmap` on visual-tree detach, skipped 240 Hz sub-stepping when idle, and cached token metrics.
+- `SpoilerDust`, `GooeyMenu`, `LogoField` & `LensRange`: reused mutable `RadialGradientBrush` masks with LUT sine/Taylor curl, cached token/brand resources, and short-circuited far (>5σ) fisheye ticks.
+
+### Fixed
+
+- `ReorderableList` (`TKCode.Arc`): excluded the lifted row's box shadow from the drag preview `VisualBrush` and clipped preview corners to the item's rounded geometry ([#250](https://github.com/AIDotNet/TKCode.Arc/issues/250)).
+
+## 1.3.3-preview.11 (2026-12-06)
+
+A feature preview introducing modular package splits (10 new focused packages), source-generated trim-safe on-demand & auto-registration (`<ArcAutoRegister>true</ArcAutoRegister>` / `UseArcAuto()`), C# 15 / .NET 11 size and performance optimizations, and zero-readback browser Skia GL presentation in Graphics3D. Install it with `--version 1.3.3-preview.11` (or `--prerelease`).
+
+### Added
+
+- **Source-generated on-demand registration (`TKCode.Arc.Foundation` & `TKCode.Arc.Foundation.Generators`)**:
+  - `[ArcComponentRegistry]` generates trim-safe, reflection-free per-component (`Use<Component>()`) and per-category (`Use<Category>()`) methods plus automatic same-assembly and cross-package semantic XAML/C# dependency resolution without referencing `ArcGeneratedAssets`, enabling ILLink and NativeAOT to strip unused controls, design tokens, localization catalogs and compiled XAML themes.
+  - `ArcBuilder.ConfigurePackage` merges repeated and cross-package selective registrations additively (deduplicating tokens, themes and language catalogs per package).
+  - Enabled on `TKCode.Arc`, `TKCode.Arc.AdvancedCharts`, `TKCode.Arc.DataGrid`, `TKCode.Arc.RichTextEditor`, `TKCode.Arc.Mobile`, `TKCode.Arc.Special`, `TKCode.Arc.Special.Ai` and all five `TKCode.Arc.Blocks.*` domain packages.
+  - Consumer-side auto-registration: set `<ArcAutoRegister>true</ArcAutoRegister>` (and optional `<ArcComponent Include="..." />`) to scan the app's `.axaml` and `.cs` sources and generate `arc.UseArcAuto()`, reducing trimmed Arc DLLs by 90–94% and NativeAOT executables by 61–77%.
+- **New split packages** (keeping existing `TKCode.Arc` namespaces and token identities):
+  - `TKCode.Arc.Monarch`: standalone pure-.NET Monarch tokenizer and 90 built-in language definitions extracted from `TKCode.Arc.Editor`. `TKCode.Arc.Highlighting` now depends on `TKCode.Arc.Monarch` instead of `TKCode.Arc.Editor`.
+  - `TKCode.Arc.DataGrid`: standalone spreadsheet `DataGrid` package (`UseArcDataGrid()`), extracted from `TKCode.Arc.AdvancedCharts`.
+  - `TKCode.Arc.RichTextEditor`: standalone block-based `RichTextEditor` package (`UseArcRichTextEditor()`), extracted from `TKCode.Arc`.
+  - `TKCode.Arc.Special.Ai`: standalone package for the 52 AI special components (`UseArcSpecialAi()`), extracted from `TKCode.Arc.Special`.
+  - `TKCode.Arc.Blocks.Core`, `TKCode.Arc.Blocks.App`, `TKCode.Arc.Blocks.Ai`, `TKCode.Arc.Blocks.Analytics`, `TKCode.Arc.Blocks.Screens`, `TKCode.Arc.Blocks.Marketing`: domain-scoped block packages, while `TKCode.Arc.Blocks` remains an umbrella package referencing all five.
+
+### Performance & Size (C# 15 / .NET 11)
+
+- Enabled `runtime-async=on` for `net11.0` builds across library packages (opt-out via `<ArcRuntimeAsync>false</ArcRuntimeAsync>`), cutting `net11.0` Release assemblies by up to 5.1%.
+- Compact `ArcTokenDescriptor.Create(...)` emission in `TKCode.Arc.Foundation.Generators` (~450 generated subclasses eliminated, ~195 KB saved).
+- Native `System.IO.Compression.ZstandardDecoder` for KTX2 supercompression in `TKCode.Arc.Graphics3D` on `net11.0`, C# 15 `closed class` AST hierarchies and collection capacity expressions, and zero-readback `BrowserSkiaGlPresenter` in `TKCode.Arc.Graphics3D.Browser`.
+
+### Changed / Migration
+
+- Apps using `DataGrid`, `RichTextEditor` or AI special components add `TKCode.Arc.DataGrid` (`UseArcDataGrid()`), `TKCode.Arc.RichTextEditor` (`UseArcRichTextEditor()`) or `TKCode.Arc.Special.Ai` (`UseArcSpecialAi()`); `TKCode.Arc.Blocks` callers may keep the umbrella package or switch to individual `TKCode.Arc.Blocks.*` packages.
+
+## 1.3.3-preview.10 (2026-12-04)
+
+A patch preview optimizing WebAssembly and bitmap-presented `Viewport3D` performance (zero-copy GPU Y-flip readback, compact cubemap IBL prefiltering, and LUT-accelerated `StudioEnvironment`). Install it with `--version 1.3.3-preview.10` (or `--prerelease`).
+
+### Changed
+
+- `TKCode.Arc.Graphics3D.Controls`: single-threaded / browser `BitmapPresenter` reads OpenGL/WebGL framebuffers directly into the locked `WriteableBitmap` via `OffscreenFramebuffer.ReadInto` and flips vertically on the GPU in `Draw()`.
+- `TKCode.Arc.Graphics3D`: `Renderer` no longer upscales compact procedural `CubeTexture` environments to `512×512` before IBL prefiltering, uses `64×64` / 32-sample GGX prefiltering on Browser WebAssembly, and accelerates `StudioEnvironment.Create` with a precomputed sRGB LUT.
+
+## 1.3.3-preview.9 (2026-12-04)
+
+A patch preview adding beveled PBR card geometry, a procedural studio softbox environment cubemap, and HiDPI render scaling controls to `TKCode.Arc.Graphics3D` / `Viewport3D`. Install it with `--version 1.3.3-preview.9` (or `--prerelease`).
+
+### Added
+
+- `TKCode.Arc.Graphics3D`: `RoundedCardGeometry` (chamfered rounded-rectangle card slab with front, mirrored back, smooth metallic rim and tangent frames) and `StudioEnvironment.CreateSoftbox(...)`.
+- `Viewport3D` (`TKCode.Arc.Graphics3D.Controls`): `MaxRenderScale` (`double`, default `0`, unlimited) caps internal render scaling on HiDPI displays.
+
+### Changed
+
+- `TKCode.Arc.Graphics3D.Controls`: `BitmapPresenter` flips rendered rows via pinned `Buffer.MemoryCopy` instead of per-row `Marshal.Copy` allocations.
+
+## 1.3.3-preview.8 (2026-12-03)
+
+A patch preview improving LSP semantic highlighting in `CodeEditor` so connected language servers color classes, interfaces, methods, readonly variables and deprecated symbols out of the box. Install it with `--version 1.3.3-preview.8` (or `--prerelease`).
+
+### Added
+
+- `CodeEditor` (`TKCode.Arc.Editor.Controls`): `SemanticHighlighting` (`bool`, default `true`), mirroring Monaco's `semanticHighlighting.enabled` option.
+
+### Fixed
+
+- `TKCode.Arc.Editor` & `TKCode.Arc.Editor.Controls`: `StandaloneSemanticTokensTheme` matches only explicit rules, resolves modifiers regardless of legend order and falls back along standard LSP super-types; built-in `arc` light/dark themes include full VS Code Light+/Dark+ semantic token rules and marshal idle timers safely to the UI thread.
+
+## 1.3.3-preview.7 (2026-12-03)
+
+A dependency update preview: Avalonia 12.2.1, Mermaider 0.19.0 and the Svg 5.2.4 managed packages, with no Arc API changes. Install it with `--version 1.3.3-preview.7` (or `--prerelease`).
+
+### Changed
+
+- Avalonia 12.2.0 → 12.2.1 (`[12.2.1, 13.0.0)` across every package); `TKCode.Arc.StreamMark.Mermaid` updates Mermaider 0.18.0 → 0.19.0 and `Svg.Model` / `Svg.Custom` / `ShimSkiaSharp` / `Svg.SceneGraph` 5.2.3 → 5.2.4.
+
+## 1.3.3-preview.6 (2026-12-03)
+
+A preview moving code highlighting onto Arc's own Monarch tokenizers (no TextMate: 7.7× faster streamed highlighting on average, a tenth of the allocations, 6× faster first block and no native libraries), with new grammars for every language TextMate covered, and speeding up large documents in `CodeEditor`. Install it with `--version 1.3.3-preview.6` (or `--prerelease`).
+
+### Changed
+
+- `TKCode.Arc.Highlighting`: `UseArcHighlighting()` tokenizes with Arc's pure-.NET Monarch tokenizers instead of TextMate, covering every language TextMate knew (adding JSON, JSX/TSX, Makefile, TOML, LaTeX, BibTeX, AsciiDoc, Typst, Groovy, HLSL, ShaderLab, x86 assembly, log and ignore grammars plus patches to C#, Python, shell, YAML and TypeScript).
+- `CodeEditor` & `TKCode.Arc.Editor`: coalesced `Text` rebuilds above 16 K characters, deferred word wrap, shared line-break computers, line-by-line bracket pair colorization, idle-sliced background tokenization and compiled regex search.
+
+### Removed
+
+- **Breaking (owner's decision):** removed `ArcHighlighting.SharedHighlighter` (which referenced TextMateSharp) and the `ArcHighlightLanguages` build property from `TKCode.Arc.Highlighting`. Code needing TextMate directly can reference `TKCode.Arc.StreamMark.TextMate`.
+
+## 1.3.3-preview.5 (2026-12-02)
+
+A patch preview adding unit-label visibility and formatting options to `Countdown` and removing the empty top placeholder on collapsed `Sidebar` sections. Install it with `--version 1.3.3-preview.5` (or `--prerelease`).
+
+### Added
+
+- `Countdown` (`TKCode.Arc`): `AreUnitLabelsVisible` (`bool`, default `true`) and `UnitLabelFormatter` (`Func<CountdownUnits, string?>?`) ([#242](https://github.com/AIDotNet/TKCode.Arc/issues/242)).
+
+### Fixed
+
+- `Sidebar` (`TKCode.Arc.Blocks`): hides the blank heading placeholder above the first visible icon and omits empty titled sections when collapsed to the icon rail ([#243](https://github.com/AIDotNet/TKCode.Arc/issues/243)).
+
+## 1.3.3-preview.4 (2026-12-02)
+
+A patch preview addressing five reported issues (`ThemeSwitcher` HiDPI transition ghosting, `NumberField` compact height, `SignaturePad` clipping and bounds, `Dock` auto-hide toggle button, and cross-package corner/pixel preset tolerance), with no public API changes. Install it with `--version 1.3.3-preview.4` (or `--prerelease`).
+
+### Changed
+
+- `DockGroupView` (`TKCode.Arc.Dock`): docked tool groups show a direct auto-hide toggle button (`PART_AutoHide`) beside overflow/menu buttons when auto-hide is allowed ([#240](https://github.com/AIDotNet/TKCode.Arc/issues/240)).
+
+### Fixed
+
+- `ThemeSwitcher` (`TKCode.Arc`): captures HiDPI page transitions at 96 DPI in physical pixel size via `VisualBrush` to avoid Skia double-scaling ghosting ([#232](https://github.com/AIDotNet/TKCode.Arc/issues/232)).
+- `NumberField` (`TKCode.Arc`): implemented `NumberFieldToken.ApplyCompact` for compact `ControlSize` heights ([#238](https://github.com/AIDotNet/TKCode.Arc/issues/238)).
+- `SignaturePad` (`TKCode.Arc`): clipped ink strokes and clear wipe to the inner rounded border and bounded off-pad drags ([#239](https://github.com/AIDotNet/TKCode.Arc/issues/239)).
+- `TKCode.Arc.Foundation` / `TKCode.Arc.Themes.Corners` / `TKCode.Arc.Themes.Pixel`: built-in cross-package presets skip unknown token names when pairing newer themes with older control packages ([#241](https://github.com/AIDotNet/TKCode.Arc/issues/241)).
+
+## 1.3.3-preview.3 (2026-12-01)
+
+A preview adding the `CodeEditor` cursor, selection, undo/redo and find API, a `Ghost` variant for select controls, rectangle caption buttons, public `SegmentedItem`, selected-item colors for `ToggleGroup` / `SegmentedControl`, and thumbnail-sized Markdown images (`MarkdownServices.ImageMaxSize`), with fixes for select trigger states and the code editor's hover card shadow. Install it with `--version 1.3.3-preview.3` (or `--prerelease`).
+
+### Added
+
+- `CodeEditor` (`TKCode.Arc.Editor.Controls`): cursor/selection API (`GetPosition`, `SetPosition`, `GetSelection`, `SetSelection`, `RevealLine`/`RevealPosition`/`RevealRange`, `CursorPositionChanged`, `CursorSelectionChanged`, #228), programmatic undo/redo (`CanUndo`, `CanRedo`, `Undo`, `Redo`, `PushUndoStop`, `UndoRedoStateChanged`, #233), and `ShowFind()` / `ShowFindReplace()` / `CloseFind()` (#233).
+- `ToggleGroup` & `SegmentedControl` (`TKCode.Arc`): `SelectedItemBackground` and `SelectedItemForeground` (#227); `SegmentedItem` made public with `SegmentedItemToken` (#231).
+- `ArcWindow` / `TitleBar` / `WindowCaptionButtons`: `CaptionButtonVariant` (`Round` | `Rectangle`, #230).
+- `Select`, `Combobox`, `MultiSelect` & `DropdownMenu`: `FieldVariant` (`Outline` | `Ghost`) and `DropdownMenu.Size` ([#229](https://github.com/AIDotNet/TKCode.Arc/issues/229)).
+- `MarkdownServices.ImageMaxSize` & local header size probe (`TKCode.Arc.StreamMark`): caps rendered and decoded Markdown image dimensions to thumbnails while opening originals in the viewer.
+
+### Fixed
+
+- `Select`, `Combobox` & `MultiSelect`: moved trigger resting brushes and padding to style setters so hover, pressed, open, focus and `:has-selection` states override cleanly.
+- `CodeEditor` (`TKCode.Arc.Editor.Controls`): stopped clipping hover, parameter-hint and problem card shadows at rounded corners.
+
+## 1.3.3-preview.2 (2026-12-01)
+
+A patch preview fixing spurious `HoverCard` openings, with no public API changes. Install it with `--version 1.3.3-preview.2` (or `--prerelease`).
+
+### Fixed
+
+- `HoverCard` (`TKCode.Arc`): a trigger appearing or shifting under a stationary pointer no longer opens the card; the open delay starts only after real pointer motion inside the trigger and re-arms on >24 px travel.
+
+## 1.3.3-preview.1 (2026-11-30)
+
+A patch preview focused on performance, memory, visual-tree lifecycle cleanup, and C# 13 / 14 / 15 syntax modernization across `TKCode.Arc.Editor`, `TKCode.Arc.Editor.Controls`, and `TKCode.Arc.Editor.Lsp`, with no public API changes. Install it with `--version 1.3.3-preview.1` (or `--prerelease`).
+
+### Changed
+
+- `TKCode.Arc.Editor`: PieceTree inline `Piece` structs and `string.Create` extraction (`-67.2%` 40K-line keystroke latency), Monarch `FrozenSet` / `ReadOnlySpan<char>` / pooled collectors (`-98.2%` allocation), arena-backed `MyersDiffAlgorithm` (`5.4×–7.0×` faster), SIMD BracketPairs & WordWrap fast paths, and C# 15 `closed` hierarchies.
+- `TKCode.Arc.Editor.Controls` & `TKCode.Arc.Editor.Lsp`: eliminated redundant per-frame viewport queries (`-39.7%` hot-scroll allocation) and switched LSP framing to `ValueTask` + `Utf8Parser`/`Utf8Formatter` (`-43.4%` time, `-58.0%` allocation).
+
+### Fixed
+
+- `CodeEditorMinimap` & `CodeEditorView`: detach from the visual tree immediately releases the minimap `WriteableBitmap` and transient render caches.
+
+## 1.3.2 (2026-11-30)
+
+Stable release of 1.3.2, consolidating `1.3.2-preview.1` through `1.3.2-preview.8` along with additional stability, performance, and memory-management fixes across `TKCode.Arc`, `TKCode.Arc.Core`, `TKCode.Arc.StreamMark`, `TKCode.Arc.Blocks`, `TKCode.Arc.Mobile`, `TKCode.Arc.Workflow`, `TKCode.Arc.Pdf`, `TKCode.Arc.Video`, and `TKCode.Arc.Audio.Native`.
+
+### Highlights
+
+- **New packages**: `TKCode.Arc.Editor`, `TKCode.Arc.Editor.Controls`, `TKCode.Arc.Editor.Lsp`, and `TKCode.Arc.QrCode`.
+- **Mobile**: 12 new touch controls, `TabbarItem` badges, Android back coordination, soft-keyboard avoidance, and cross-platform `Haptics`.
+- **Controls & Foundation**: `TextContextMenu` default right-click menu on text inputs and `SelectableTextBlock`, `FontWeight` propagation and `ArcViewport` width capping on select menus, JSON language file support, and `WorkflowNode.PortLayout`.
+- **Stability & Performance**: Visual-tree detachment cleanup, StreamMark cache/lifetime fixes, `MotionValue` allocation reductions, and `WorkflowCardShadow` performance improvements.
 
 ## 1.3.2-preview.8 (2026-11-29)
 

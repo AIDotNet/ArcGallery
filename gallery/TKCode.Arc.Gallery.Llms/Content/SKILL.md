@@ -85,7 +85,7 @@ XAML uses `xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"` for controls, tok
 extensions. Blocks (`TKCode.Arc.Blocks`, `UseArcBlocks()`), the AI components, illustrations and effects
 (`TKCode.Arc.Special`, `UseArcSpecial()`), phone controls (`TKCode.Arc.Mobile`, `UseArcMobile()`), the DataGrid
 (`TKCode.Arc.AdvancedCharts`, `UseArcAdvancedCharts()`), the workflow canvas (`TKCode.Arc.Workflow`, `UseArcWorkflow()`),
-the dock layout (`TKCode.Arc.Dock`, `UseArcDock()`), the ribbon (`TKCode.Arc.Ribbon`, `UseArcRibbon()`) and QR codes (`TKCode.Arc.QrCode`, `UseArcQrCode()`) are separate packages, registered in the same `UseArc` callback. Full steps:
+the dock layout (`TKCode.Arc.Dock`, `UseArcDock()`), the ribbon (`TKCode.Arc.Ribbon`, `UseArcRibbon()`), QR codes (`TKCode.Arc.QrCode`, `UseArcQrCode()`) and mesh gradients (`TKCode.Arc.GradientMesh`, `UseArcGradientMesh()`) are separate packages, registered in the same `UseArc` callback. Full steps:
 {{base}}/docs/installation.md.
 
 Icons: Arc's built-in glyphs are `{x:Static arc:ArcIcons.Name}`. Any other Lucide icon comes from

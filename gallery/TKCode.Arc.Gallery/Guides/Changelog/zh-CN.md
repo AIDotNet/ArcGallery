@@ -1,13 +1,221 @@
 ---
 title: 更新日志
-source-hash: 58fada3e2333
+source-hash: 2dcef75fc034
 ---
 
 # 更新日志
 
 TKCode.Arc 的所有重要变更，最新的在前。版本遵循[语义化版本](https://semver.org/)。从 1.0.0 起，破坏性 API 变更只在新的主版本中出现；更早的 `-preview` 版本在各发布版本之间可能变更 API。同样的列表也保存在仓库的 `CHANGELOG.md` 中。
 
-每次发布附带的 NuGet 包：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）、`TKCode.Arc.QrCode`（1.3.2-preview.8 起）。此外还有跟随主版本发布的预览包：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
+每次发布附带的 NuGet 包：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）、`TKCode.Arc.QrCode`（1.3.2-preview.8 起）、`TKCode.Arc.Monarch`、`TKCode.Arc.DataGrid`、`TKCode.Arc.RichTextEditor`、`TKCode.Arc.Special.Ai`、`TKCode.Arc.Blocks.Core`、`TKCode.Arc.Blocks.App`、`TKCode.Arc.Blocks.Ai`、`TKCode.Arc.Blocks.Analytics`、`TKCode.Arc.Blocks.Screens` 和 `TKCode.Arc.Blocks.Marketing`（1.3.3-preview.11 起）、`TKCode.Arc.GradientMesh`（1.3.3-preview.12 起）。此外还有跟随主版本发布的预览包：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
+
+## 1.3.3-preview.12（2026-12-07）
+
+引入 17 个全新 uiarc.dev 组件与独立包 `TKCode.Arc.GradientMesh`（`UseArcGradientMesh()`）的补丁预览版，同时新增 `SearchBox`、`SplashScreen`、`FullScreenPanel`、`ArcSmoothScroll`、日历日期装饰（内置农历与二十四节气）、`TreeView` / `Tabs` 选中色属性（[#249](https://github.com/AIDotNet/TKCode.Arc/issues/249)），修复 `ReorderableList` 拖拽预览阴影与圆角裁剪（[#250](https://github.com/AIDotNet/TKCode.Arc/issues/250)），并带来热点渲染与导出性能优化。现有公开 API 无破坏性变更。安装时使用 `--version 1.3.3-preview.12`（或 `--prerelease`）。
+
+### 新增
+
+- **全新独立包 `TKCode.Arc.GradientMesh`**（`UseArcGradientMesh()`）：
+  - `GradientMesh`：实时交互式网格渐变编辑器与全幅动态背景渲染器，支持线性光平滑步进（smoothstep）色点混合、8 条整数频率 Lissajous 漂移轨道（20 秒无缝循环）、确定性胶片颗粒、可拖拽与键盘操控的色点手柄（滚轮/键盘调节扩散半径、双击新增）、浮动毛玻璃检视器（9 组精选色板 + HSV/Hex 取色、颗粒、漂移开关与随机平滑变形）、CSS 导出（`radial-gradient` + `@property`/`@keyframes` + SVG 噪点）以及纯托管 RFC 2083 2400×1600 PNG 导出（`ExportPngBytes`、`SavePngAsync`）。
+- **核心组件（`TKCode.Arc` 与 `TKCode.Arc.Core`）**：
+  - `WaveText`（`TextEffects`）：按字素弹簧传播的波浪文本动效，支持 `Wave`、`Bounce`、`Scatter` 变体、`Both`/`Hover`/`InView`/`Manual` 触发器、`Play()` 以及 OKLab 抬升着色。
+  - `LensRange`（`Sliders`）：双滑块鱼眼放大刻度范围滑块，带高斯 Dock 隆起、磁吸预设档位、靠近时自动融合为单胶囊的弹簧数值气泡以及完整键盘与无障碍支持。
+  - `SearchBox`（`TextFields`）：带锚定自定义弹出面板且不抢占输入框焦点的搜索框（`PopupContent`、`PopupContentTemplate`、`IsPopupOpen`、`OpenOnFocus`、`OpenOnInput`、`MatchAnchorWidth`、`CloseOnEscape`、`CloseOnOutsidePress`）。
+  - `SplashScreen`（`Overlays`）：应用启动遮罩，支持品牌内容、标题、副标题、实时状态文本、确定/不确定进度、`MinimumDuration`、`AutoCloseAfter`、`DismissWhenAsync` 以及遵循动效级别的 `SplashTransition`（`None`、`Fade`、`ScaleFade`、`SlideUp`）。
+  - `FullScreenPanel`（`Layout`）与窗口全屏（`ArcWindow`、`TitleBar`、`WindowCaptionButtons`）：无需重建视觉子树即可将任意面板、图表或编辑器展开至 `Content`、`Window` 或 `System` 全屏模式，并新增 `ArcWindow.ToggleFullScreen()`、`TitleBar.ShowFullScreenButton` / `ToggleFullScreen()` 及多语言全屏标题栏按钮。
+  - `ArcSmoothScroll`（`TKCode.Arc.Core`）：面向 `ScrollViewer` 的统一平滑滚轮滚动（`UseArcSmoothScrolling()`、`ArcSmoothScroll.DefaultEnabled` 以及附加属性 `IsEnabled`、`Duration`、`StepSize`），保留原生触控板惯性并遵循 `ArcMotionLevel`。
+  - `Calendar` 与 `DatePicker`：新增 `DayDecorationProvider`、`RefreshDays()`、`CalendarDayDecoration`、`CalendarDayTone` 以及内置 `CalendarDayProviders`（含二十四节气的 `ChineseLunar`、`WorkdaysAndHolidays` 与 `Compose`）。
+  - `Tabs` 与 `TreeView`：新增 `SelectedItemBackground` 与 `SelectedItemForeground` 画刷属性，便于自定义选中页签和树行配色（[#249](https://github.com/AIDotNet/TKCode.Arc/issues/249)）。
+  - `Popover`：新增 `FocusPolicy`（`MoveIntoSurface` / `KeepAnchor`）与 `MatchAnchorWidth`。
+  - `Select`、`Combobox`、`MultiSelect`、`MorphSelect`、`Cascader` 与 `ChipGroup`：新增 `RefreshItems()` 并支持 `INotifyPropertyChanged` 与 `ArcLanguage` 变化时自动刷新选项。
+- **高级图表（`TKCode.Arc.AdvancedCharts`）**：
+  - `ChordDiagram`：圆形流量和弦图，支持平面双边三次贝塞尔丝带、首屏圆环绘制与丝带倾泻、弹簧数据集/周期变形、分组隔离、环内滑行双向提示、响应式图例与键盘导航。
+  - `Beeswarm`：无重叠圆填充散点图，支持弹簧指标/分组切换、线性/对数坐标、尺寸编码、带拖拽手柄与实时摘要的水平范围刷选、参考/中位线以及分类图例过滤。
+- **特色动效组件（`TKCode.Arc.Special`）**：
+  - `PadlockToggle`（`Loaders`）：拟物拉丝不锈钢挂锁隐私开关，内置 240 Hz 锁梁按压/弹扣/旋转物理、锁体回弹、钥匙孔强调光晕与冲击波闪光、滚动 Public/Private 标签、拖拽/键盘控制及只读晃动反馈。
+  - `DotMatrixLoader`（`Loaders`）：6 种点阵动画图案（`Wave`、`Spiral`、`Rain`、`Ripple`、`Snake`、`Scan`）、按图案顺序推进的确定进度填充及像素点勾/叉完成态。
+  - `GooeyMenu`（`DocksTabs`）：基于解析相切连续元球桥接的液态浮动菜单按钮，在 `Up`/`Down`/`Left`/`Right` 方向流畅拉伸、收缩并融合，附带浮动标签胶囊与快捷键提示。
+  - `SpoilerDust`（`Playful`）：面向文本与媒体的闪烁漂浮粒子剧透遮罩，支持点击位置径向冲击波揭开、指针拨开及可切换的重新遮挡。
+  - `GestureOnboarding`（`Cursor`）：4 页交互式手势引导轮播（`Swipe`、`PressAndHold`、`DoubleTap`、`PullToRefresh`），内置真实迷你界面、同步半透明手势教练层、完成摘要及完整键盘替代操作。
+  - `InfiniteMoodboard`（`Galleries`）：无边界环面 2D 照片画布，支持零重叠平铺视觉对象池、`DragTracker`/`VelocityTracker` 惯性抛掷、速度视差/倾角与弹簧全屏展开变形。
+- **营销区块（`TKCode.Arc.Blocks.Marketing` 与 `BlockCatalog`）**：
+  - `OfficesMap`（`Content`）：基于 Natural Earth 罗宾逊投影的点阵世界地图，实时计算太阳昼夜晨昏线，带脉冲办公点信标、实时当地时间、连接弧线与滑行城市详情卡。
+  - `ManifestoScroll`（`Content`）：大号展示字体滚动宣言，支持逐词阅读头点亮、`*emphasis*`/`Highlight`/`EmphasisWords` 强调、错峰句锁、粘性滚动跟踪与按弧长渐进绘制的手写签名。
+  - `ZoomIntoUi`（`Features`）：滚动驱动的对数缩放镜头，以逆缩放无漂移焦点从矢量产品仪表盘（或自定义内容）平滑推近至单个数据点，并同步字幕与标注。
+  - `AuroraHero`（`Heroes`）：全屏极光首屏区块，含多层上升极光幕布、与极光相位锁定的毛玻璃窗口边缘高光、逐词标题浮现及实时两阶段自动工单分流演示。
+  - `LogoField`（`SocialProof`）：品牌配色客户 Logo 墙，指针经过时以阻尼弹簧磁力避让并在离开后回弹，支持展开内联/覆盖案例卡片与网格键盘漫游导航。
+  - `FooterMarquee`（`HeadersFooters`）：编辑风格页脚，超大连续品牌字标跑马灯与页面滚动速度耦合，随弹簧倾斜变形，支持拖拽惯性搓动与悬停缓速。
+
+### 性能
+
+- `GradientMesh`（`TKCode.Arc.GradientMesh`）：按行提升色斑裁剪、SIMD `Vector<float>` 平滑步进像素光栅化（256×170 提速 4.1×）、基于 `ArrayPool<byte>` 的并行分带 PNG 编码（2400×1600 提速 2.1×、内存分配降低 43%）以及后台线程 `SavePngAsync`，避免导出阻塞 UI 线程。
+- `OfficesMap` 与 `InfiniteMoodboard`：将约 1,600 个陆地圆点与画布网格点合批为缓存的 `StreamGeometry` 路径，避免逐点绘制调用。
+- `DotMatrixLoader`、`ManifestoScroll`、`ChordDiagram`、`Beeswarm`、`GestureOnboarding` 与 `AuroraHero`：消除逐元素及整帧 `PushOpacity` 离屏保存层，缓存静态轨道几何与平铺噪点画刷，预排序 `BeeswarmLayout` 行顺序，并将可变 `Pen` 替换为 `ImmutablePen`。
+- `PadlockToggle`：跨实例共享确定性拉丝金属噪点纹理，脱离视觉树时释放 `WriteableBitmap`，空闲帧跳过 240 Hz 子步进，并缓存令牌度量。
+- `SpoilerDust`、`GooeyMenu`、`LogoField` 与 `LensRange`：复用可变 `RadialGradientBrush` 遮罩、使用正弦查找表与泰勒旋度近似、缓存令牌与品牌画刷，并对超 5σ 远端刻度提前短路。
+
+### 修复
+
+- `ReorderableList`（`TKCode.Arc`）：拖拽预览的 `VisualBrush` 不再捕获行抬升阴影，并将预览四角精确裁剪至条目圆角（[#250](https://github.com/AIDotNet/TKCode.Arc/issues/250)）。
+
+## 1.3.3-preview.11（2026-12-06）
+
+功能预览版：引入模块化分包（新增 10 个聚焦独立包）、源码生成的裁剪安全按需注册与自动注册（`<ArcAutoRegister>true</ArcAutoRegister>` / `UseArcAuto()`）、C# 15 / .NET 11 体积与性能优化，以及 Graphics3D 的零回读浏览器 Skia GL 呈现。安装时使用 `--version 1.3.3-preview.11`（或 `--prerelease`）。
+
+### 新增
+
+- **源码生成的按需注册（`TKCode.Arc.Foundation` 与 `TKCode.Arc.Foundation.Generators`）**：
+  - `[ArcComponentRegistry]` 生成无反射、裁剪安全的单组件（`Use<Component>()`）与分类（`Use<Category>()`）注册方法，并支持同程序集与跨包语义级 XAML/C# 依赖解析，无需引用 `ArcGeneratedAssets`，使 ILLink 与 NativeAOT 可剥离未使用的控件、设计令牌、本地化目录与编译 XAML 主题。
+  - `ArcBuilder.ConfigurePackage` 以叠加方式合并重复与跨包的选择性注册（按包去重令牌、主题与语言目录）。
+  - 已在 `TKCode.Arc`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.DataGrid`、`TKCode.Arc.RichTextEditor`、`TKCode.Arc.Mobile`、`TKCode.Arc.Special`、`TKCode.Arc.Special.Ai` 及全部五个 `TKCode.Arc.Blocks.*` 领域包上启用。
+  - 应用端自动注册：设置 `<ArcAutoRegister>true</ArcAutoRegister>`（可选 `<ArcComponent Include="..." />`）扫描应用的 `.axaml` 与 `.cs` 源码并生成 `arc.UseArcAuto()`，实测裁剪后 Arc DLL 体积减少 90%–94%，NativeAOT 可执行文件减少 61%–77%。
+- **全新拆分包**（保持既有 `TKCode.Arc` 命名空间与令牌标识）：
+  - `TKCode.Arc.Monarch`：从 `TKCode.Arc.Editor` 拆出的纯 .NET Monarch 词法器与 90 种内置语言定义；`TKCode.Arc.Highlighting` 现依赖 `TKCode.Arc.Monarch` 而非 `TKCode.Arc.Editor`。
+  - `TKCode.Arc.DataGrid`：从 `TKCode.Arc.AdvancedCharts` 拆出的独立电子表格 `DataGrid` 包（`UseArcDataGrid()`）。
+  - `TKCode.Arc.RichTextEditor`：从 `TKCode.Arc` 拆出的独立块式富文本编辑器 `RichTextEditor` 包（`UseArcRichTextEditor()`）。
+  - `TKCode.Arc.Special.Ai`：从 `TKCode.Arc.Special` 拆出的 52 个 AI 特色组件独立包（`UseArcSpecialAi()`）。
+  - `TKCode.Arc.Blocks.Core`、`TKCode.Arc.Blocks.App`、`TKCode.Arc.Blocks.Ai`、`TKCode.Arc.Blocks.Analytics`、`TKCode.Arc.Blocks.Screens`、`TKCode.Arc.Blocks.Marketing`：按领域拆分的区块包，`TKCode.Arc.Blocks` 保留为聚合引用全部五个包的伞包。
+
+### 性能与体积（C# 15 / .NET 11）
+
+- 在所有库包的 `net11.0` 目标上启用 `runtime-async=on`（可通过 `<ArcRuntimeAsync>false</ArcRuntimeAsync>` 关闭），`net11.0` Release 程序集体积最高减少 5.1%。
+- `TKCode.Arc.Foundation.Generators` 改用紧凑的 `ArcTokenDescriptor.Create(...)` 发射方式，消除约 450 个生成的令牌描述符子类，节省约 195 KB。
+- `TKCode.Arc.Graphics3D` 在 `net11.0` 上使用原生 `System.IO.Compression.ZstandardDecoder` 解码 KTX2；采用 C# 15 `closed class` AST 层次与集合容量表达式；`TKCode.Arc.Graphics3D.Browser` 新增零回读 `BrowserSkiaGlPresenter`。
+
+### 变更与迁移
+
+- 使用 `DataGrid`、`RichTextEditor` 或 AI 特色组件的应用需分别引用 `TKCode.Arc.DataGrid`（`UseArcDataGrid()`）、`TKCode.Arc.RichTextEditor`（`UseArcRichTextEditor()`）或 `TKCode.Arc.Special.Ai`（`UseArcSpecialAi()`）；`TKCode.Arc.Blocks` 用户可继续使用聚合包，或按需切换为单个 `TKCode.Arc.Blocks.*` 包。
+
+## 1.3.3-preview.10（2026-12-04）
+
+补丁预览版：优化 WebAssembly 与位图呈现模式下 `Viewport3D` 的性能（零拷贝 GPU 垂直翻转回读、紧凑立方体贴图 IBL 预滤波与查找表加速 `StudioEnvironment`）。安装时使用 `--version 1.3.3-preview.10`（或 `--prerelease`）。
+
+### 变更
+
+- `TKCode.Arc.Graphics3D.Controls`：单线程 / 浏览器 `BitmapPresenter` 通过 `OffscreenFramebuffer.ReadInto` 直接将 OpenGL/WebGL 帧缓冲读入锁定的 `WriteableBitmap`，并在 `Draw()` 中由 GPU 执行垂直翻转。
+- `TKCode.Arc.Graphics3D`：`Renderer` 不再在 IBL 预滤波前将紧凑程序化 `CubeTexture` 放大到 `512×512`，浏览器 WebAssembly 使用 `64×64` / 32 采样 GGX 预滤波，`StudioEnvironment.Create` 采用预计算 sRGB 查找表加速。
+
+## 1.3.3-preview.9（2026-12-04）
+
+补丁预览版：为 `TKCode.Arc.Graphics3D` / `Viewport3D` 新增倒角 PBR 卡片几何体、程序化摄影棚柔光箱环境立方体贴图及 HiDPI 渲染缩放上限控制。安装时使用 `--version 1.3.3-preview.9`（或 `--prerelease`）。
+
+### 新增
+
+- `TKCode.Arc.Graphics3D`：新增 `RoundedCardGeometry`（带正面、水平镜像背面、平滑金属边缘与切线帧的倒角圆角卡片几何体）以及 `StudioEnvironment.CreateSoftbox(...)`。
+- `Viewport3D`（`TKCode.Arc.Graphics3D.Controls`）：新增 `MaxRenderScale`（`double`，默认 `0` 表示不限制），用于在高 DPI 屏幕上限制内部渲染缩放倍率。
+
+### 变更
+
+- `TKCode.Arc.Graphics3D.Controls`：`BitmapPresenter` 改用固定内存的 `Buffer.MemoryCopy` 翻转渲染行，消除逐行 `Marshal.Copy` 分配。
+
+## 1.3.3-preview.8（2026-12-03）
+
+补丁预览版：改进 `CodeEditor` 的 LSP 语义高亮，使已连接的语言服务器开箱即为类、接口、方法、只读变量和已弃用符号正确着色。安装时使用 `--version 1.3.3-preview.8`（或 `--prerelease`）。
+
+### 新增
+
+- `CodeEditor`（`TKCode.Arc.Editor.Controls`）：新增 `SemanticHighlighting`（`bool`，默认 `true`），对应 Monaco 的 `semanticHighlighting.enabled` 选项。
+
+### 修复
+
+- `TKCode.Arc.Editor` 与 `TKCode.Arc.Editor.Controls`：`StandaloneSemanticTokensTheme` 仅匹配显式规则，按图例顺序无关解析修饰符并沿标准 LSP 上级类型回退；内置 `arc` 明暗主题补齐完整的 VS Code Light+/Dark+ 语义令牌规则，并将延迟空闲计时器安全封送至 UI 线程。
+
+## 1.3.3-preview.7（2026-12-03）
+
+依赖更新预览版：升级至 Avalonia 12.2.1、Mermaider 0.19.0 及 Svg 5.2.4 托管包，无 Arc API 变更。安装时使用 `--version 1.3.3-preview.7`（或 `--prerelease`）。
+
+### 变更
+
+- Avalonia 12.2.0 → 12.2.1（所有包依赖范围更新为 `[12.2.1, 13.0.0)`）；`TKCode.Arc.StreamMark.Mermaid` 将 Mermaider 由 0.18.0 升级至 0.19.0，并将 `Svg.Model`、`Svg.Custom`、`ShimSkiaSharp` 与 `Svg.SceneGraph` 由 5.2.3 升级至 5.2.4。
+
+## 1.3.3-preview.6（2026-12-03）
+
+预览版：将代码高亮全面迁移至 Arc 自研 Monarch 词法器（移除 TextMate：流式高亮平均提速 7.7×、内存分配降至约十分之一、首个代码块提速 6× 且零原生库依赖），补齐 TextMate 覆盖的全部语言文法，并优化 `CodeEditor` 大文档编辑性能。安装时使用 `--version 1.3.3-preview.6`（或 `--prerelease`）。
+
+### 变更
+
+- `TKCode.Arc.Highlighting`：`UseArcHighlighting()` 改为使用纯 .NET Monarch 词法器替代 TextMate，覆盖 TextMate 原有全部语言（新增 JSON、JSX/TSX、Makefile、TOML、LaTeX、BibTeX、AsciiDoc、Typst、Groovy、HLSL、ShaderLab、x86 汇编、日志与忽略文件文法，并修补 C#、Python、Shell、YAML 与 TypeScript 文法）。
+- `CodeEditor` 与 `TKCode.Arc.Editor`：超过 16K 字符合并 `Text` 重建、延后自动换行、共享断行计算器、按行括号配对着色、空闲分片后台词法化与预编译正则搜索。
+
+### 移除
+
+- **破坏性变更（维护者决定）**：从 `TKCode.Arc.Highlighting` 移除依赖 TextMateSharp 的 `ArcHighlighting.SharedHighlighter` 以及 `ArcHighlightLanguages` 构建属性。需直接使用 TextMate 的应用可引用 `TKCode.Arc.StreamMark.TextMate`。
+
+## 1.3.3-preview.5（2026-12-02）
+
+补丁预览版：为 `Countdown` 新增单位标签显隐与格式化选项，并移除折叠 `Sidebar` 首节顶部的空白占位。安装时使用 `--version 1.3.3-preview.5`（或 `--prerelease`）。
+
+### 新增
+
+- `Countdown`（`TKCode.Arc`）：新增 `AreUnitLabelsVisible`（`bool`，默认 `true`）与 `UnitLabelFormatter`（`Func<CountdownUnits, string?>?`）（[#242](https://github.com/AIDotNet/TKCode.Arc/issues/242)）。
+
+### 修复
+
+- `Sidebar`（`TKCode.Arc.Blocks`）：折叠为图标轨时隐藏首个可见分组顶部的空白标题占位，并忽略空标题分组（[#243](https://github.com/AIDotNet/TKCode.Arc/issues/243)）。
+
+## 1.3.3-preview.4（2026-12-02）
+
+补丁预览版：修复五项反馈问题（`ThemeSwitcher` HiDPI 过渡重影、`NumberField` 紧凑高度、`SignaturePad` 裁剪与边界、`Dock` 自动隐藏切换按钮以及跨包圆角/像素预设容错），无公开 API 变更。安装时使用 `--version 1.3.3-preview.4`（或 `--prerelease`）。
+
+### 变更
+
+- `DockGroupView`（`TKCode.Arc.Dock`）：停靠工具分组在允许自动隐藏时于溢出/菜单按钮旁直接显示自动隐藏切换按钮（`PART_AutoHide`）（[#240](https://github.com/AIDotNet/TKCode.Arc/issues/240)）。
+
+### 修复
+
+- `ThemeSwitcher`（`TKCode.Arc`）：在 HiDPI 屏幕上通过 `VisualBrush` 按物理像素尺寸采集 96 DPI 快照，避免 Skia 二次缩放重影（[#232](https://github.com/AIDotNet/TKCode.Arc/issues/232)）。
+- `NumberField`（`TKCode.Arc`）：实现 `NumberFieldToken.ApplyCompact` 以对齐紧凑密度 `ControlSize` 高度（[#238](https://github.com/AIDotNet/TKCode.Arc/issues/238)）。
+- `SignaturePad`（`TKCode.Arc`）：将笔迹与清屏擦除裁剪到内圆角边界内，并约束超出画板边界的拖拽轨迹（[#239](https://github.com/AIDotNet/TKCode.Arc/issues/239)）。
+- `TKCode.Arc.Foundation` / `TKCode.Arc.Themes.Corners` / `TKCode.Arc.Themes.Pixel`：内置跨包预设在搭配较新主题包与较旧控件包时自动跳过未知令牌名（[#241](https://github.com/AIDotNet/TKCode.Arc/issues/241)）。
+
+## 1.3.3-preview.3（2026-12-01）
+
+预览版：为 `CodeEditor` 增加光标、选区、撤销/重做与查找 API，为选择控件新增 `Ghost` 变体，新增直角标题栏按钮、公开 `SegmentedItem`、`ToggleGroup` / `SegmentedControl` 选中色与缩略图尺寸的 Markdown 图片（`MarkdownServices.ImageMaxSize`），并修复选择触发器状态与代码编辑器悬浮卡片阴影。安装时使用 `--version 1.3.3-preview.3`（或 `--prerelease`）。
+
+### 新增
+
+- `CodeEditor`（`TKCode.Arc.Editor.Controls`）：光标与选区 API（`GetPosition`、`SetPosition`、`GetSelection`、`SetSelection`、`RevealLine`/`RevealPosition`/`RevealRange`、`CursorPositionChanged`、`CursorSelectionChanged`，#228）、代码驱动的撤销/重做（`CanUndo`、`CanRedo`、`Undo`、`Redo`、`PushUndoStop`、`UndoRedoStateChanged`，#233）以及 `ShowFind()` / `ShowFindReplace()` / `CloseFind()`（#233）。
+- `ToggleGroup` 与 `SegmentedControl`（`TKCode.Arc`）：新增 `SelectedItemBackground` 与 `SelectedItemForeground`（#227）；公开 `SegmentedItem` 并配套 `SegmentedItemToken`（#231）。
+- `ArcWindow` / `TitleBar` / `WindowCaptionButtons`：新增 `CaptionButtonVariant`（`Round` | `Rectangle`，#230）。
+- `Select`、`Combobox`、`MultiSelect` 与 `DropdownMenu`：新增 `FieldVariant`（`Outline` | `Ghost`）与 `DropdownMenu.Size`（[#229](https://github.com/AIDotNet/TKCode.Arc/issues/229)）。
+- `MarkdownServices.ImageMaxSize` 与本地文件头尺寸探测（`TKCode.Arc.StreamMark`）：按缩略图上限解码与渲染 Markdown 图片，点击后仍在查看器中打开原图。
+
+### 修复
+
+- `Select`、`Combobox` 与 `MultiSelect`：将触发器静止态画刷与内边距移至样式 Setter，使悬停、按下、打开、聚焦与 `:has-selection` 状态正确覆盖生效。
+- `CodeEditor`（`TKCode.Arc.Editor.Controls`）：悬浮提示、参数提示与问题卡片不再在圆角处裁切阴影。
+
+## 1.3.3-preview.2（2026-12-01）
+
+修复 `HoverCard` 误触发打开的补丁预览版，无公开 API 变更。安装时使用 `--version 1.3.3-preview.2`（或 `--prerelease`）。
+
+### 修复
+
+- `HoverCard`（`TKCode.Arc`）：触发器在静止指针下出现或位移时不再自动弹出；打开延时仅在触发器内产生真实指针移动后开始计时，等待期间移动超过 24 px 会重新计时。
+
+## 1.3.3-preview.1（2026-11-30）
+
+聚焦 `TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 与 `TKCode.Arc.Editor.Lsp` 的性能、内存、视觉树生命周期清理与 C# 13 / 14 / 15 语法现代化的补丁预览版，无公开 API 变更。安装时使用 `--version 1.3.3-preview.1`（或 `--prerelease`）。
+
+### 变更
+
+- `TKCode.Arc.Editor`：PieceTree 内联 `Piece` 结构体与 `string.Create` 切片提取（4 万行按键延迟降低 67.2%）、Monarch `FrozenSet` / `ReadOnlySpan<char>` / 对象池收集器（分配降低 98.2%）、基于竞技场数组的 `MyersDiffAlgorithm`（提速 5.4×–7.0×）、SIMD 括号配对与换行快路径以及 C# 15 `closed` 类层次。
+- `TKCode.Arc.Editor.Controls` 与 `TKCode.Arc.Editor.Lsp`：消除每帧冗余视口查询（热滚动分配降低 39.7%），LSP 帧编解码改用 `ValueTask` 与 `Utf8Parser`/`Utf8Formatter`（耗时降低 43.4%、分配降低 58.0%）。
+
+### 修复
+
+- `CodeEditorMinimap` 与 `CodeEditorView`：脱离视觉树时立即释放缩略图 `WriteableBitmap` 与瞬态渲染缓存。
+
+## 1.3.2（2026-11-30）
+
+1.3.2 稳定版，汇总 `1.3.2-preview.1` 至 `1.3.2-preview.8`，并包含 `TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.StreamMark`、`TKCode.Arc.Blocks`、`TKCode.Arc.Mobile`、`TKCode.Arc.Workflow`、`TKCode.Arc.Pdf`、`TKCode.Arc.Video` 与 `TKCode.Arc.Audio.Native` 的稳定性、性能与内存管理修复。
+
+### 亮点
+
+- **新包**：`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls`、`TKCode.Arc.Editor.Lsp` 与 `TKCode.Arc.QrCode`。
+- **移动端**：12 个新触控控件、`TabbarItem` 徽标、Android 返回键协调、软键盘避让与跨平台 `Haptics`。
+- **控件与基础层**：文本输入与 `SelectableTextBlock` 的 `TextContextMenu` 默认右键菜单、选择菜单 `FontWeight` 透传与 `ArcViewport` 宽度上限、JSON 语言文件支持以及 `WorkflowNode.PortLayout`。
+- **稳定性与性能**：视觉树脱离清理、StreamMark 缓存与生命周期修复、`MotionValue` 分配优化以及 `WorkflowCardShadow` 性能提升。
 
 ## 1.3.2-preview.8（2026-11-29）
 
