@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.BeeswarmPreviewDemo">
+    <StackPanel Spacing="16">
+        <WrapPanel ItemSpacing="12" LineSpacing="10">
+            <arc:SegmentedControl x:Name="MetricPicker"
+                                  AutomationProperties.Name="X-axis metric"
+                                  SelectionChanged="OnMetricChanged">
+                <arc:SegmentedOption Value="mrr" Label="MRR (log)" />
+                <arc:SegmentedOption Value="seats" Label="Seats" />
+                <arc:SegmentedOption Value="health" Label="Health" />
+            </arc:SegmentedControl>
+            <arc:SegmentedControl x:Name="GroupPicker"
+                                  AutomationProperties.Name="Row grouping"
+                                  SelectionChanged="OnGroupChanged">
+                <arc:SegmentedOption Value="none" Label="All" />
+                <arc:SegmentedOption Value="region" Label="By region" />
+                <arc:SegmentedOption Value="billing" Label="By billing" />
+            </arc:SegmentedControl>
+            <arc:Button x:Name="ClearBrushButton"
+                        Content="Clear brush"
+                        Variant="Ghost"
+                        Size="Small"
+                        VerticalAlignment="Center"
+                        IsEnabled="False"
+                        Click="OnClearBrushClick" />
+        </WrapPanel>
+        <arc:Beeswarm x:Name="Chart"
+                      Label="Customer accounts distribution"
+                      PlotHeight="300"
+                      BrushChanged="OnBrushChanged"
+                      ItemInvoked="OnItemInvoked" />
+        <TextBlock x:Name="Status"
+                   Text="Drag horizontally across the plot to brush a range, click a dot to inspect, or toggle categories below."
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   FontFeatures="tnum"
+                   TextWrapping="Wrap"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+    </StackPanel>
+</UserControl>

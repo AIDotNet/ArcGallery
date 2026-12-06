@@ -30,7 +30,8 @@ public static class GalleryBuilderExtensions
         }
         return builder.UsePackage(ArcGeneratedAssets.PackageId, static package => DependsOnAllButSpecial(package)
             .DependsOn(static b => b.UseArcSpecial())
-            .DependsOn(static b => b.UseArcSpecialAi()));
+            .DependsOn(static b => b.UseArcSpecialAi())
+            .DependsOn(static b => b.UseArcGradientMesh()));
     }
 
     private static ArcPackageBuilder DependsOnAllButSpecial(ArcPackageBuilder package)

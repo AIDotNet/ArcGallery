@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.DotMatrixLoaderSizesDemo">
+    <!-- Named size presets (32, 48, 64, 96 px), plus a 9x9 matrix with a right-aligned inline status label. -->
+    <StackPanel Spacing="20" HorizontalAlignment="Center">
+        <WrapPanel HorizontalAlignment="Center" ItemsAlignment="End" ItemSpacing="24" LineSpacing="16">
+            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <arc:DotMatrixLoader SizePreset="Small" Variant="Ripple" IsDecorative="True" HorizontalAlignment="Center" />
+                <TextBlock Text="Small (32)" FontSize="{arc:ArcDesignTokenResource TypeXS}" Foreground="{arc:ArcDesignTokenResource TextSecondary}" HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <arc:DotMatrixLoader SizePreset="Medium" Variant="Ripple" IsDecorative="True" HorizontalAlignment="Center" />
+                <TextBlock Text="Medium (48)" FontSize="{arc:ArcDesignTokenResource TypeXS}" Foreground="{arc:ArcDesignTokenResource TextSecondary}" HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <arc:DotMatrixLoader SizePreset="Large" Variant="Ripple" IsDecorative="True" HorizontalAlignment="Center" />
+                <TextBlock Text="Large (64)" FontSize="{arc:ArcDesignTokenResource TypeXS}" Foreground="{arc:ArcDesignTokenResource TextSecondary}" HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <arc:DotMatrixLoader SizePreset="ExtraLarge" Variant="Ripple" IsDecorative="True" HorizontalAlignment="Center" />
+                <TextBlock Text="ExtraLarge (96)" FontSize="{arc:ArcDesignTokenResource TypeXS}" Foreground="{arc:ArcDesignTokenResource TextSecondary}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </WrapPanel>
+
+        <Border Padding="14,10"
+                HorizontalAlignment="Center"
+                Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusPill}">
+            <arc:DotMatrixLoader Variant="Scan"
+                                 GridSize="9"
+                                 Size="36"
+                                 ShowLabel="True"
+                                 LabelPlacement="Right"
+                                 Label="Indexing repository…" />
+        </Border>
+    </StackPanel>
+</UserControl>

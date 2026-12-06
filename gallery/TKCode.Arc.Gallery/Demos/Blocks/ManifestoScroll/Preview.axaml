@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.ManifestoScrollPreviewDemo">
+    <StackPanel Spacing="16">
+        <arc:ManifestoScroll x:Name="Manifesto"
+                             TracksScroll="False"
+                             Progress="0.32" />
+        <Grid ColumnDefinitions="*,Auto"
+              ColumnSpacing="16"
+              MaxWidth="520"
+              HorizontalAlignment="Center">
+            <arc:Slider x:Name="Scrub"
+                        Label="Reading progress"
+                        Minimum="0"
+                        Maximum="100"
+                        Value="32"
+                        Width="360"
+                        VerticalAlignment="Center" />
+            <arc:Button x:Name="ReplayButton"
+                        Grid.Column="1"
+                        Content="Replay"
+                        Variant="Secondary"
+                        Size="Small"
+                        VerticalAlignment="Bottom" />
+        </Grid>
+        <TextBlock x:Name="Status"
+                   HorizontalAlignment="Center"
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+    </StackPanel>
+</UserControl>

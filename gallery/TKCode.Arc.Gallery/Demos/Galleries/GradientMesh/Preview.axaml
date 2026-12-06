@@ -1,0 +1,8 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.GradientMeshPreviewDemo">
+    <!-- Drag points to sculpt the blend, double-click the canvas to add one, scroll over a handle to adjust spread, or use the floating glass inspector. -->
+    <arc:GradientMesh MaxWidth="780"
+                      Label="Interactive gradient mesh" />
+</UserControl>

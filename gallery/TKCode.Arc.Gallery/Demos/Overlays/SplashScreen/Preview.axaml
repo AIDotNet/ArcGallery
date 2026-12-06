@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.SplashScreenPreviewDemo">
+    <Border Width="420"
+            Height="260"
+            HorizontalAlignment="Center"
+            BorderBrush="{arc:ArcDesignTokenResource Border}"
+            BorderThickness="1"
+            CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+            ClipToBounds="True">
+        <Grid>
+            <StackPanel Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Main workspace ready"
+                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                           HorizontalAlignment="Center" />
+                <arc:Button x:Name="ReplayButton"
+                            Variant="Secondary"
+                            Content="Replay splash"
+                            HorizontalAlignment="Center" />
+            </StackPanel>
+            <arc:SplashScreen x:Name="Splash"
+                              IsOpen="False"
+                              Title="Arc Studio"
+                              Subtitle="Component workspace"
+                              StatusText="Loading workspace..."
+                              Footer="v1.3"
+                              AutoCloseAfter="0:0:1.2">
+                <arc:ArcGlyph Data="{x:Static arc:ArcIcons.Sparkles}" Size="28" Foreground="{arc:ArcDesignTokenResource Accent}" />
+            </arc:SplashScreen>
+        </Grid>
+    </Border>
+</UserControl>

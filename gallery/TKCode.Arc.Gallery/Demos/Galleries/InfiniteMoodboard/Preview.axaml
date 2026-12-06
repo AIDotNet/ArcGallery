@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.InfiniteMoodboardPreviewDemo">
+    <!-- Drag or flick in any direction to roam the endless board. Click any card to grow it full frame; click, pull down or press Escape to return. -->
+    <StackPanel Spacing="{arc:ArcDesignTokenResource Space3}" MaxWidth="780">
+        <arc:InfiniteMoodboard x:Name="Board"
+                               Height="420"
+                               CellWidth="188"
+                               CellHeight="208"
+                               Gap="18"
+                               Label="Studio reference board" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{arc:ArcDesignTokenResource Space3}">
+            <TextBlock x:Name="StatusText"
+                       Grid.Column="0"
+                       Text="Drag or flick to roam the endless canvas. Click any study to expand it full frame."
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap" />
+            <arc:Button x:Name="ResetButton"
+                        Grid.Column="1"
+                        Content="Reset view"
+                        Variant="Ghost"
+                        Size="Small"
+                        Click="OnResetView" />
+        </Grid>
+    </StackPanel>
+</UserControl>

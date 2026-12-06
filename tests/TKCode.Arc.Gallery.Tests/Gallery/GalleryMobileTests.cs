@@ -26,7 +26,7 @@ public class GalleryMobileTests
         Mobile.AllEntries.Select(e => e.ClassName).ShouldBe(MobileCatalog.Components.Select(c => c.ClassName));
         Mobile.AllEntries.Select(e => e.ClassName).ShouldBe(["MobilePage", "MobileNavbar", "MobileToolbar", "MobileTabbar", "MobileNavigationStack", "MobileSideDrawer", "MobileSheet", "MobileActionSheet", "MobileModalPage", "MobileDialog", "MobileToast", "MobileBannerNotification", "MobileListGroup", "MobileSwipeableRow", "MobilePullToRefresh", "MobileInfiniteScroll", "MobileCarouselPager", "MobileButton", "MobileIconButton", "MobileSwitch", "MobileCheckbox", "MobileRadio", "MobileRadioCards", "MobileSegmented", "MobilePicker", "MobileWheelPicker", "MobileDateWheelPicker", "MobileNumberStepper", "MobileTouchSlider", "MobileTextField", "MobileTextArea", "MobileSearchbar", "MobilePinInput"]);
         Mobile.AllEntries.ShouldAllBe(e => !e.IsArc && e.ArcUrl == null);
-        GalleryCatalog.Count.ShouldBe(130);
+        GalleryCatalog.Count.ShouldBe(134);
         GalleryCatalog.AllCategories.ShouldNotContain(Mobile);
         GalleryCatalog.AllEntries.Select(e => e.ClassName).ShouldBeUnique();
         // The desktop Button and Switch keep their own entries: the mobile ones carry a prefix.

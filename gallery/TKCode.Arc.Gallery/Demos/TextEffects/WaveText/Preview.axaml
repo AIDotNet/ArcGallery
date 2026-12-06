@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.WaveTextPreviewDemo">
+    <StackPanel Spacing="20" HorizontalAlignment="Center" Margin="0,12">
+        <arc:WaveText x:Name="Headline"
+                      Text="Motion that answers every gesture"
+                      Level="H1"
+                      HorizontalAlignment="Center" />
+        <TextBlock Text="Hover or drag across the letters, or switch the physics style below."
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   HorizontalAlignment="Center"
+                   TextWrapping="Wrap"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        <WrapPanel HorizontalAlignment="Center" ItemSpacing="12" LineSpacing="12">
+            <arc:SegmentedControl x:Name="VariantPicker"
+                                  AutomationProperties.Name="Wave physics variant"
+                                  SelectionChanged="OnVariantChanged">
+                <arc:SegmentedOption Value="Wave" Label="Wave" />
+                <arc:SegmentedOption Value="Bounce" Label="Bounce" />
+                <arc:SegmentedOption Value="Scatter" Label="Scatter" />
+            </arc:SegmentedControl>
+            <arc:Button Content="Replay"
+                        Variant="Secondary"
+                        VerticalAlignment="Center"
+                        Click="OnReplayClick" />
+        </WrapPanel>
+    </StackPanel>
+</UserControl>

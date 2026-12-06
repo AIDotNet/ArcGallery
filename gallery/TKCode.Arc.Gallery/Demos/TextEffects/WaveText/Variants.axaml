@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.WaveTextVariantsDemo">
+    <StackPanel Spacing="24" HorizontalAlignment="Left" Margin="0,8">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Wave — travelling spring with directional tilt"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+            <arc:WaveText Text="Smooth spring along the baseline"
+                          Level="H2"
+                          Variant="Wave"
+                          Trigger="Hover" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+            <TextBlock Text="Bounce — gravity hop with flight stretch and landing squash"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+            <arc:WaveText Text="Quick hop that squashes onto the floor"
+                          Level="H2"
+                          Variant="Bounce"
+                          Trigger="Hover" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+            <TextBlock Text="Scatter — playful upward impulse that springs back home"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+            <arc:WaveText Text="Playful scatter that settles back in line"
+                          Level="H2"
+                          Variant="Scatter"
+                          Trigger="Hover" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

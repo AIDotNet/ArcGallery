@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.OfficesMapCustomOfficesDemo">
+    <StackPanel Spacing="12">
+        <arc:OfficesMap x:Name="Map"
+                        Heading="Where we build"
+                        Subtitle="Four studios across three time zones, shown at 14:30 UTC."
+                        ShowArcs="True"
+                        ShowDaylight="True" />
+        <TextBlock x:Name="Status"
+                   Text="Select a studio or press its action link to inspect events."
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                   HorizontalAlignment="Center" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.GestureOnboardingPreviewDemo">
+    <!-- Practice each gesture on the live 10:9 stage—swipe left, press and hold, double tap, and pull to refresh—or navigate with the step list and keyboard. -->
+    <arc:GestureOnboarding MaxWidth="820"
+                           Margin="8"
+                           HorizontalAlignment="Stretch" />
+</UserControl>

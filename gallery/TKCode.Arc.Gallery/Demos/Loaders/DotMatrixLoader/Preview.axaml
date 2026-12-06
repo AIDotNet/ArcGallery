@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.DotMatrixLoaderPreviewDemo">
+    <UserControl.Styles>
+        <Style Selector="arc|Button.pattern-tile">
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinWidth" Value="76" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="{arc:ArcDesignTokenResource RadiusControl}" />
+            <Setter Property="BorderThickness" Value="{arc:ArcDesignTokenResource EdgeThickness}" />
+        </Style>
+        <Style Selector="arc|Button.pattern-tile.chosen">
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Accent}" />
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource AccentSubtle}" />
+        </Style>
+        <Style Selector="arc|Button.pattern-tile TextBlock">
+            <Setter Property="FontSize" Value="{arc:ArcDesignTokenResource TypeXS}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="arc|Button.pattern-tile.chosen TextBlock">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Foreground}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- All six patterns run live below; click any pattern tile, switch status, or drag the progress slider. -->
+    <StackPanel Spacing="16" MaxWidth="560" HorizontalAlignment="Center">
+        <Border Padding="24,28"
+                Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                BorderBrush="{arc:ArcDesignTokenResource Border}"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusSurface}">
+            <StackPanel Spacing="12" HorizontalAlignment="Center">
+                <arc:DotMatrixLoader x:Name="Loader"
+                                     Variant="Wave"
+                                     Size="84"
+                                     ShowLabel="True"
+                                     Label="Syncing"
+                                     SuccessLabel="Synced"
+                                     ErrorLabel="Sync failed"
+                                     IdleLabel="Idle"
+                                     HorizontalAlignment="Center" />
+                <TextBlock x:Name="Readout"
+                           Text="Wave · Indeterminate"
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <WrapPanel x:Name="PatternTiles"
+                   HorizontalAlignment="Center"
+                   ItemSpacing="8"
+                   LineSpacing="8">
+            <arc:Button Classes="pattern-tile chosen" Variant="Secondary" Tag="{x:Static arc:DotMatrixLoaderVariant.Wave}" Click="OnPatternClick">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <arc:DotMatrixLoader Variant="Wave" Size="32" IsDecorative="True" HorizontalAlignment="Center" />
+                    <TextBlock Text="Wave" />
+                </StackPanel>
+            </arc:Button>
+            <arc:Button Classes="pattern-tile" Variant="Secondary" Tag="{x:Static arc:DotMatrixLoaderVariant.Spiral}" Click="OnPatternClick">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <arc:DotMatrixLoader Variant="Spiral" Size="32" IsDecorative="True" HorizontalAlignment="Center" />
+                    <TextBlock Text="Spiral" />
+                </StackPanel>
+            </arc:Button>
+            <arc:Button Classes="pattern-tile" Variant="Secondary" Tag="{x:Static arc:DotMatrixLoaderVariant.Rain}" Click="OnPatternClick">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <arc:DotMatrixLoader Variant="Rain" Size="32" IsDecorative="True" HorizontalAlignment="Center" />
+                    <TextBlock Text="Rain" />
+                </StackPanel>
+            </arc:Button>
+            <arc:Button Classes="pattern-tile" Variant="Secondary" Tag="{x:Static arc:DotMatrixLoaderVariant.Ripple}" Click="OnPatternClick">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <arc:DotMatrixLoader Variant="Ripple" Size="32" IsDecorative="True" HorizontalAlignment="Center" />
+                    <TextBlock Text="Ripple" />
+                </StackPanel>
+            </arc:Button>
+            <arc:Button Classes="pattern-tile" Variant="Secondary" Tag="{x:Static arc:DotMatrixLoaderVariant.Snake}" Click="OnPatternClick">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <arc:DotMatrixLoader Variant="Snake" Size="32" IsDecorative="True" HorizontalAlignment="Center" />
+                    <TextBlock Text="Snake" />
+                </StackPanel>
+            </arc:Button>
+            <arc:Button Classes="pattern-tile" Variant="Secondary" Tag="{x:Static arc:DotMatrixLoaderVariant.Scan}" Click="OnPatternClick">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                    <arc:DotMatrixLoader Variant="Scan" Size="32" IsDecorative="True" HorizontalAlignment="Center" />
+                    <TextBlock Text="Scan" />
+                </StackPanel>
+            </arc:Button>
+        </WrapPanel>
+
+        <Border Padding="16"
+                Background="{arc:ArcDesignTokenResource Surface}"
+                BorderBrush="{arc:ArcDesignTokenResource Border}"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+            <StackPanel Spacing="14">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <arc:SegmentedControl x:Name="StatusPicker"
+                                          AutomationProperties.Name="Loader status"
+                                          SelectedValue="loading"
+                                          HorizontalAlignment="Left">
+                        <arc:SegmentedOption Value="loading" Label="Loading" />
+                        <arc:SegmentedOption Value="success" Label="Success" />
+                        <arc:SegmentedOption Value="error" Label="Error" />
+                        <arc:SegmentedOption Value="idle" Label="Idle" />
+                    </arc:SegmentedControl>
+                    <arc:Switch x:Name="DeterminateSwitch"
+                                Grid.Column="1"
+                                Content="Determinate"
+                                VerticalAlignment="Center" />
+                </Grid>
+                <arc:Slider x:Name="ProgressSlider"
+                            Label="Progress"
+                            Minimum="0"
+                            Maximum="100"
+                            SmallChange="1"
+                            Value="64"
+                            HorizontalAlignment="Stretch" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.SearchBoxPreviewDemo">
+    <arc:SearchBox x:Name="Box"
+                   Width="360"
+                   HorizontalAlignment="Center"
+                   Label="Workspace search"
+                   PlaceholderText="Search files, commands or people..."
+                   OpenOnFocus="True"
+                   MatchAnchorWidth="True">
+        <arc:SearchBox.PopupContent>
+            <StackPanel Spacing="10">
+                <TextBlock x:Name="Heading"
+                           Text="Recent items"
+                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                <ItemsControl x:Name="Results">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border Padding="8,6" CornerRadius="{arc:ArcDesignTokenResource RadiusControl}">
+                                <TextBlock Text="{Binding}" FontSize="{arc:ArcDesignTokenResource TypeSM}" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </arc:SearchBox.PopupContent>
+    </arc:SearchBox>
+</UserControl>

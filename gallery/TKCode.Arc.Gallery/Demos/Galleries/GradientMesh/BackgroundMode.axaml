@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.GradientMeshBackgroundModeDemo">
+    <!-- Mode="Background" fills its container edge to edge with no chrome, ignores pointer input, and morphs smoothly when you switch palettes. -->
+    <Border MaxWidth="780"
+            MinHeight="360"
+            CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+            BorderBrush="{arc:ArcDesignTokenResource Border}"
+            BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+            BoxShadow="{arc:ArcDesignTokenResource ShadowResting}"
+            ClipToBounds="True">
+        <Grid>
+            <arc:GradientMesh x:Name="Backdrop"
+                              Mode="Background"
+                              Grain="0.26"
+                              IsAnimated="True"
+                              Speed="0.7" />
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        MaxWidth="560"
+                        Margin="28,36"
+                        Spacing="{arc:ArcDesignTokenResource Space4}">
+                <Border HorizontalAlignment="Center"
+                        Padding="12,5"
+                        CornerRadius="{arc:ArcDesignTokenResource RadiusPill}"
+                        Background="{arc:ArcDesignTokenResource SurfaceRaised}"
+                        BorderBrush="{arc:ArcDesignTokenResource Border}"
+                        BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                        Opacity="0.92">
+                    <TextBlock Text="Background mode"
+                               FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                               FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                               Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                </Border>
+                <TextBlock Text="Atmosphere that moves with your layout."
+                           FontFamily="{arc:ArcDesignTokenResource DisplayFontFamily}"
+                           FontSize="{arc:ArcDesignTokenResource Type3XL}"
+                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                           Foreground="{arc:ArcDesignTokenResource Foreground}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="GradientMesh drops its handles, border, and inspector in Background mode, ignores pointer input, and smoothly blends live palette updates behind ordinary controls."
+                           FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+                <WrapPanel HorizontalAlignment="Center"
+                           ItemSpacing="{arc:ArcDesignTokenResource Space2}"
+                           LineSpacing="{arc:ArcDesignTokenResource Space2}">
+                    <arc:Button x:Name="DawnButton"
+                                Content="Warm dawn"
+                                Variant="Primary"
+                                Size="Small"
+                                Click="OnDawnClick" />
+                    <arc:Button x:Name="AuroraButton"
+                                Content="Aurora drift"
+                                Variant="Secondary"
+                                Size="Small"
+                                Click="OnAuroraClick" />
+                    <arc:Button x:Name="BotanicalButton"
+                                Content="Botanical mist"
+                                Variant="Secondary"
+                                Size="Small"
+                                Click="OnBotanicalClick" />
+                </WrapPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

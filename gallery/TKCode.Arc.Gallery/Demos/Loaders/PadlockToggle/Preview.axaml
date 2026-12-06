@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.PadlockTogglePreviewDemo">
+    <UserControl.Styles>
+        <Style Selector="Border.status-pill">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource SurfaceMuted}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource BorderSubtle}" />
+        </Style>
+        <Style Selector="Border.status-pill.locked">
+            <Setter Property="Background" Value="{arc:ArcDesignTokenResource AccentSubtle}" />
+            <Setter Property="BorderBrush" Value="{arc:ArcDesignTokenResource Accent}" />
+        </Style>
+        <Style Selector="Border.status-pill TextBlock">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="Border.status-pill arc|ArcGlyph">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource TextSecondary}" />
+        </Style>
+        <Style Selector="Border.status-pill.locked TextBlock">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Accent}" />
+        </Style>
+        <Style Selector="Border.status-pill.locked arc|ArcGlyph">
+            <Setter Property="Foreground" Value="{arc:ArcDesignTokenResource Accent}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Click, press Space or Enter, use ArrowDown/ArrowUp, or drag the shackle down to lock and up to unlock. -->
+    <Border MaxWidth="460"
+            Padding="24"
+            HorizontalAlignment="Center"
+            Background="{arc:ArcDesignTokenResource Surface}"
+            BorderBrush="{arc:ArcDesignTokenResource Border}"
+            BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+            CornerRadius="{arc:ArcDesignTokenResource RadiusSurface}"
+            BoxShadow="{arc:ArcDesignTokenResource ShadowResting}">
+        <StackPanel Spacing="18">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="Q4 design roadmap"
+                               FontFamily="{arc:ArcDesignTokenResource DisplayFontFamily}"
+                               FontSize="{arc:ArcDesignTokenResource TypeBase}"
+                               FontWeight="SemiBold"
+                               Foreground="{arc:ArcDesignTokenResource Foreground}" />
+                    <TextBlock Text="Document link visibility"
+                               FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                               Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                </StackPanel>
+                <Border x:Name="StatusPill"
+                        Grid.Column="1"
+                        Classes="status-pill"
+                        Padding="10,5"
+                        VerticalAlignment="Center"
+                        BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                        CornerRadius="{arc:ArcDesignTokenResource RadiusPill}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <arc:ArcGlyph x:Name="StatusGlyph"
+                                      Data="{x:Static arc:ArcIcons.LockOpen}"
+                                      Size="13"
+                                      VerticalAlignment="Center" />
+                        <TextBlock x:Name="StatusText"
+                                   Text="Public link"
+                                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                                   FontWeight="Medium"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Padding="24,20,24,18"
+                    Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                    BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}"
+                    BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                    CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+                <arc:PadlockToggle x:Name="Padlock"
+                                   Size="132"
+                                   HorizontalAlignment="Center" />
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock x:Name="SnapNote"
+                           Text="Click, press Space, or drag the shackle down to lock."
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center" />
+                <arc:Button x:Name="ToggleButton"
+                            Grid.Column="1"
+                            Variant="Secondary"
+                            Size="Small"
+                            Content="Lock" />
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.ChordDiagramPreviewDemo">
+    <StackPanel Spacing="16">
+        <WrapPanel HorizontalAlignment="Center" ItemSpacing="12" LineSpacing="12">
+            <arc:SegmentedControl x:Name="PeriodPicker"
+                                  AutomationProperties.Name="Reporting quarter"
+                                  SelectionChanged="OnPeriodChanged">
+                <arc:SegmentedOption Value="q1" Label="Q1 · Redesign" />
+                <arc:SegmentedOption Value="q2" Label="Q2 · Launch" />
+            </arc:SegmentedControl>
+            <arc:Button x:Name="ClearButton"
+                        Content="Clear isolation"
+                        Variant="Ghost"
+                        Size="Small"
+                        VerticalAlignment="Center"
+                        IsEnabled="False"
+                        Click="OnClearClick" />
+        </WrapPanel>
+        <arc:ChordDiagram x:Name="Chart"
+                          Label="Product team handoffs"
+                          RingSize="340"
+                          ActiveGroupChanged="OnActiveGroupChanged" />
+        <TextBlock x:Name="Status"
+                   Text="Switch quarters to morph handoffs, or click an arc, ribbon, or legend row to isolate a team."
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+    </StackPanel>
+</UserControl>

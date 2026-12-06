@@ -107,6 +107,7 @@ public static partial class GalleryCatalog
         ("2026-11-14", ["MonthCalendar"]),
         ("2026-11-18", ["CodeReview"]),
         ("2026-11-26", ["MobileSwipeableRow", "MobileModalPage", "MobileTextArea", "MobileWheelPicker", "MobileDateWheelPicker", "MobileNumberStepper", "MobileTouchSlider", "MobileInfiniteScroll", "MobilePinInput", "MobileSideDrawer", "MobileBannerNotification", "MobileCarouselPager"]),
+        ("2026-12-06", ["AuroraHero", "ZoomIntoUi", "LogoField", "ManifestoScroll", "OfficesMap", "FooterMarquee"]),
     }.SelectMany(g => g.Classes.Select(c => (c, g.Date))).ToDictionary(e => e.c, e => e.Date);
 
     private static string? AddedOnOf(string className) => s_addedOn.GetValueOrDefault(className);
@@ -143,6 +144,12 @@ public static partial class GalleryCatalog
             new("WindRoseChart", "Wind rose chart", "wind-rose-chart", 0,
                 "Show how often the wind blows from each direction and how hard: petals stacked by speed on a percent or count axis, with the calm share in the centre.",
                 IsArc: false, AddedOn: "2026-11-13"),
+            new("Beeswarm", "Beeswarm", "beeswarm", 0,
+                "Every item as a dot packed without overlap along a scale, flowing smoothly to new positions when the metric or rows change, with a range brush to select a window.",
+                IsArc: false, AddedOn: "2026-12-06"),
+            new("ChordDiagram", "Chord diagram", "chord-diagram", 0,
+                "Flows between groups as ribbons around a ring: hover or focus a group to isolate its chords, read both directions, and switch datasets to morph every arc and ribbon.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ], IsArc: false),
         new("Workflow", "Workflow", "工作流",
         [
@@ -218,6 +225,9 @@ public static partial class GalleryCatalog
             new("BackToTop", "Back to top", "back-to-top", 0,
                 "A round button that appears once a long list, log or feed has scrolled past a threshold and smoothly scrolls it back to the top.",
                 IsArc: false, AddedOn: "2026-11-10"),
+            new("FullScreenPanel", "Full-screen panel", "full-screen-panel", 0,
+                "Expand any panel, chart or page into the content area, window or full screen without recreating its visual tree or losing state.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ], IsArc: false),
         new("Content", "Extras", "扩展",
         [
@@ -301,6 +311,9 @@ public static partial class GalleryCatalog
             new("MagnifyDock", "Magnify dock", "magnify-dock", 0,
                 "An app dock whose icons swell like a lens under the pointer, push their neighbours aside, show their names and bounce when launched.",
                 IsArc: false, AddedOn: "2026-11-09"),
+            new("GooeyMenu", "Gooey menu", "gooey-menu", 0,
+                "A floating action button whose actions bud off like liquid droplets with organic metaball bridges and merge back in.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ], IsArc: false),
         new("Glass", "Glass", "玻璃",
         [
@@ -352,6 +365,12 @@ public static partial class GalleryCatalog
             new("CoverFlow", "Cover flow", "cover-flow", 0,
                 "A row of album or book covers in perspective: the centred cover faces you, the rest turn toward it, and a flick coasts and snaps to a cover.",
                 IsArc: false, AddedOn: "2026-11-09"),
+            new("InfiniteMoodboard", "Infinite moodboard", "infinite-moodboard", 0,
+                "An endless 2D canvas of photos you can throw around with momentum, where a click smoothly grows any photo to fill the frame.",
+                IsArc: false, AddedOn: "2026-12-06"),
+            new("GradientMesh", "Gradient mesh", "gradient-mesh", 0,
+                "A live mesh gradient editor and background renderer: drag colour points, tune spread and grain, drift seamlessly, and export as CSS or a 2400px PNG.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ], IsArc: false),
         new("AudioVideo", "Audio and video", "音频与视频",
         [
@@ -425,6 +444,12 @@ public static partial class GalleryCatalog
             new("ArmingSwitch", "Arming switch", "arming-switch", 0,
                 "A cockpit-style guarded switch for risky actions: lift the translucent cover, throw the chrome toggle until it snaps over and the lamp lights, then hold the lamp to run the action.",
                 IsArc: false, AddedOn: "2026-11-19"),
+            new("PadlockToggle", "Padlock toggle", "padlock-toggle", 0,
+                "A brushed-steel padlock privacy switch: push the shackle down or tap to snap it locked, ignite the accent keyhole and roll the label from Public to Private.",
+                IsArc: false, AddedOn: "2026-12-06"),
+            new("DotMatrixLoader", "Dot matrix loader", "dot-matrix-loader", 0,
+                "Six dot-grid loaders that play an animated pattern while waiting, fill in pattern order as progress arrives, and resolve into a dot-drawn check or cross.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ], IsArc: false),
         new("Playful", "Playful", "趣味",
         [
@@ -443,6 +468,9 @@ public static partial class GalleryCatalog
             new("PrizeWheel", "Prize wheel", "prize-wheel", 0,
                 "A prize wheel you flick or wind up from its hub, with real momentum, a pointer that bends against every peg, weighted prizes, and the won slice lifting into a reward card with a code to copy.",
                 IsArc: false, AddedOn: "2026-11-09"),
+            new("SpoilerDust", "Spoiler dust", "spoiler-dust", 0,
+                "Hidden text and media sit under shimmering drifting particle dust: a tap blows the dust radially away from the touch point to reveal the content, and tapping again hides it.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ], IsArc: false),
         new("Cursor", "Cursor", "光标",
         [
@@ -461,6 +489,9 @@ public static partial class GalleryCatalog
             new("CursorTrailDraw", "Cursor trail draw", "cursor-trail-draw", 0,
                 "A sketching board: ink that thins with speed or pen pressure, a laser pointer whose trail fades by itself, and rough boxes, circles, triangles and lines that spring into clean shapes when the pen lifts.",
                 IsArc: false, AddedOn: "2026-11-14"),
+            new("GestureOnboarding", "Gesture onboarding", "gesture-onboarding", 0,
+                "An interactive onboarding carousel teaching swipe, press and hold, double tap and pull to refresh over live mini-interfaces with an animated hand coach.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ], IsArc: false),
         new("Ai", "AI", "AI",
         [

@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.ZoomIntoUiCustomScreenDemo">
+    <arc:ZoomIntoUi x:Name="Tour"
+                    Heading="Zoom into any custom view"
+                    Subtitle="Pass your own Avalonia layout to CustomScreenContent and pick normalized focus coordinates for each stop."
+                    TracksScroll="False">
+        <arc:ZoomIntoUi.CustomScreenContent>
+            <Border Background="{arc:ArcDesignTokenResource Surface}"
+                    Padding="28">
+                <Grid RowDefinitions="Auto,*" ColumnDefinitions="2*,3*" RowSpacing="20" ColumnSpacing="20">
+                    <Border Grid.ColumnSpan="2"
+                            Background="{arc:ArcDesignTokenResource SurfaceRaised}"
+                            BorderBrush="{arc:ArcDesignTokenResource Border}"
+                            BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                            CornerRadius="{arc:ArcDesignTokenResource RadiusStep12}"
+                            Padding="18,14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="Release pipeline · v2.8"
+                                           FontFamily="{arc:ArcDesignTokenResource DisplayFontFamily}"
+                                           FontSize="{arc:ArcDesignTokenResource TypeLG}"
+                                           FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                                           Foreground="{arc:ArcDesignTokenResource Foreground}" />
+                                <TextBlock Text="All 6 regional clusters healthy"
+                                           FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                                           Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                            </StackPanel>
+                            <arc:Badge Grid.Column="1"
+                                       Content="99.98% SLA"
+                                       Tone="Success"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Grid.Column="0"
+                            Background="{arc:ArcDesignTokenResource SurfaceRaised}"
+                            BorderBrush="{arc:ArcDesignTokenResource Border}"
+                            BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                            CornerRadius="{arc:ArcDesignTokenResource RadiusStep12}"
+                            Padding="20">
+                        <StackPanel Spacing="10" VerticalAlignment="Center">
+                            <TextBlock Text="Canary rollout"
+                                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                                       FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                                       Foreground="{arc:ArcDesignTokenResource AccentStrong}" />
+                            <TextBlock Text="14 ms"
+                                       FontFamily="{arc:ArcDesignTokenResource DisplayFontFamily}"
+                                       FontSize="{arc:ArcDesignTokenResource Type3XL}"
+                                       FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                                       Foreground="{arc:ArcDesignTokenResource Foreground}" />
+                            <TextBlock Text="Median edge p95 after compression patch"
+                                       TextWrapping="Wrap"
+                                       FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Grid.Column="1"
+                            Background="{arc:ArcDesignTokenResource SurfaceRaised}"
+                            BorderBrush="{arc:ArcDesignTokenResource Border}"
+                            BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                            CornerRadius="{arc:ArcDesignTokenResource RadiusStep12}"
+                            Padding="20">
+                        <StackPanel Spacing="12" VerticalAlignment="Center">
+                            <TextBlock Text="Verification checks"
+                                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                                       FontFamily="{arc:ArcDesignTokenResource MonoFontFamily}"
+                                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                            <TextBlock Text="412 / 412 integration suites passed"
+                                       FontSize="{arc:ArcDesignTokenResource TypeLG}"
+                                       FontWeight="{arc:ArcDesignTokenResource WeightMedium}"
+                                       Foreground="{arc:ArcDesignTokenResource Foreground}" />
+                            <TextBlock Text="Zero schema drift detected across eu-central, us-east and ap-northeast replicas."
+                                       TextWrapping="Wrap"
+                                       FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                                       Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </arc:ZoomIntoUi.CustomScreenContent>
+    </arc:ZoomIntoUi>
+</UserControl>

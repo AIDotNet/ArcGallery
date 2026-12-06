@@ -28,6 +28,7 @@
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.DataGrid/TKCode.Arc.DataGrid.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Special/TKCode.Arc.Special.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Special.Ai/TKCode.Arc.Special.Ai.csproj" />
+        <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.GradientMesh/TKCode.Arc.GradientMesh.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Workflow/TKCode.Arc.Workflow.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.Dock/TKCode.Arc.Dock.csproj" />
         <ProjectReference Include="$(ArcRoot)src/TKCode.Arc.QrCode/TKCode.Arc.QrCode.csproj" />

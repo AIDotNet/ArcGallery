@@ -16,13 +16,13 @@ public class GallerySmokeTests
     [AvaloniaFact]
     public void Catalog_Lists_All_Components()
     {
-        GalleryCatalog.Count.ShouldBe(130);
+        GalleryCatalog.Count.ShouldBe(134);
         GalleryCatalog.Categories.Length.ShouldBe(22);
         // PageViewer sits in Arc's Media group but has no Arc original to link to (design/components/pdf/pdf.md, section 1).
         // AvatarUpload sits in the Editors group but is an independent implementation of a Pro-like component, so it does not
         // link to an Arc page (design/decisions/0043, design/components/editors/avatar-upload.md).
-        // The seven Pro-like components filed in Arc's groups as on uiarc.dev (design/decisions/0047) and ProgressRing do not link either.
-        string[] unlinked = ["PageViewer", "AvatarUpload", "EmojiPicker", "MegaMenuMorph", "TocProgress", "ShareAccess", "ConfirmPopover", "UndoToast", "WindowRange", "ProgressRing"];
+        // The seven Pro-like components filed in Arc's groups as on uiarc.dev (design/decisions/0047), ProgressRing, SearchBox and SplashScreen do not link either.
+        string[] unlinked = ["PageViewer", "AvatarUpload", "EmojiPicker", "MegaMenuMorph", "TocProgress", "ShareAccess", "ConfirmPopover", "UndoToast", "WindowRange", "LensRange", "ProgressRing", "SearchBox", "SplashScreen"];
         GalleryCatalog.Categories.ShouldAllBe(c => c.IsArc && c.Entries.Where(e => !unlinked.Contains(e.ClassName)).All(e => e.IsArc && e.ArcUrl != null));
         GalleryCatalog.Categories.SelectMany(c => c.Entries).Where(e => unlinked.Contains(e.ClassName)).ShouldAllBe(e => !e.IsArc && e.ArcUrl == null);
         GalleryCatalog.AllEntries.First(e => e.ClassName == "PageViewer").ArcUrl.ShouldBeNull();
@@ -37,7 +37,7 @@ public class GallerySmokeTests
             + GalleryCatalog.Blocks.AllEntries.Count() + GalleryCatalog.Screens.AllEntries.Count() + GalleryCatalog.Special.Sum(c => c.Entries.Length) + GalleryCatalog.Mobile.AllEntries.Count());
         GalleryCatalog.AllEntries.Select(e => e.ClassName).ShouldBeUnique();
         // The sidebar footer counts the whole Components section, extras included.
-        GalleryCatalog.ComponentCount.ShouldBe(GalleryCatalog.Count + 40);
+        GalleryCatalog.ComponentCount.ShouldBe(GalleryCatalog.Count + 43);
         GalleryCatalog.ComponentEntries.Count().ShouldBe(GalleryCatalog.ComponentCount);
     }
 

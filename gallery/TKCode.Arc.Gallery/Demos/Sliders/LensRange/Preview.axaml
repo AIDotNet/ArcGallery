@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.LensRangePreviewDemo">
+    <Border MaxWidth="520"
+            Padding="20"
+            BorderThickness="1"
+            Background="{arc:ArcDesignTokenResource Surface}"
+            BorderBrush="{arc:ArcDesignTokenResource Border}"
+            CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+        <StackPanel Spacing="16">
+            <arc:LensRange x:Name="Salary"
+                           Label="Annual salary"
+                           Minimum="30000"
+                           Maximum="180000"
+                           Step="2500"
+                           RangeStart="55000"
+                           RangeEnd="115000"
+                           MinStepsBetweenThumbs="2"
+                           ValueChanged="OnSalaryChanged"
+                           ValueCommitted="OnSalaryCommitted" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock x:Name="Status"
+                           VerticalAlignment="Center"
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           FontFeatures="tnum"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                <arc:Button Grid.Column="1"
+                            Content="Reset band"
+                            Variant="Ghost"
+                            Size="Small"
+                            Click="OnResetClick" />
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

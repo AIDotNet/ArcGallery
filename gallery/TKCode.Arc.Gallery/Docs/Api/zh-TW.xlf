@@ -44732,6 +44732,1546 @@
         <source>Raised whenever `Matrix` or `EncodeError` is recomputed.</source>
         <target>每當重新計算 `Matrix` 或 `EncodeError` 時引發。</target>
       </trans-unit>
+      <trans-unit id="Calendar.DayDecorationProvider">
+        <source>Optional provider that supplies a `CalendarDayDecoration` (subtext such as lunar date or solar term, corner badge such as workday/holiday, dot indicator) for any date. Use `CalendarDayProviders` for built-in Chinese lunar, workday/holiday and composition helpers, and call `RefreshDays` when backing data updates asynchronously.</source>
+        <target>可選的日期裝飾提供者，為任意日期提供 `CalendarDayDecoration`（如農曆日期或節氣副文字、工作日/假期角標、圓點標記）。可使用 `CalendarDayProviders` 內建的農曆、假期/工作日與組合輔助方法，在資料非同步更新後呼叫 `RefreshDays` 重新整理。</target>
+      </trans-unit>
+      <trans-unit id="DatePicker.DayDecorationProvider">
+        <source>Optional per-day decoration provider (lunar dates, solar terms, holiday/workday badges), passed to the calendar.</source>
+        <target>可選的按日裝飾提供者（農曆日期、節氣、假期/工作日角標），透傳給內部日曆。</target>
+      </trans-unit>
+      <trans-unit id="FullScreenPanel">
+        <source>A container that can expand any panel, chart, editor or page to fill the content area, the window or the entire screen without recreating its visual content or breaking bindings and state. While expanded, the content stage is temporarily hosted in the target overlay layer and a same-size placeholder holds its place in the surrounding layout.</source>
+        <target>可將任意面板、圖表、編輯器或頁面局部放大至內容區、整個視窗或系統全螢幕的容器，不重建視覺內容也不破壞資料繫結與狀態。展開時舞台暫時託管於目標覆蓋層中，原位置保留等尺寸佔位。</target>
+      </trans-unit>
+      <trans-unit id="FullScreenPanel.ExitOnEscape">
+        <source>When true (default), pressing Escape exits full screen if no inner control handled the key.</source>
+        <target>為 true（預設）時，若內部控制項未消費 Escape 鍵，則按 Escape 離開全螢幕。</target>
+      </trans-unit>
+      <trans-unit id="FullScreenPanel.FullScreenBackground">
+        <source>Backdrop brush painted behind the content while expanded (defaults to the theme's `Background` token).</source>
+        <target>展開全螢幕時繪製於內容後方的背景筆刷（預設取主題的 `Background` 權杖）。</target>
+      </trans-unit>
+      <trans-unit id="FullScreenPanel.FullScreenChanged">
+        <source>Raised when the panel enters or exits full screen.</source>
+        <target>面板進入或離開全螢幕時引發。</target>
+      </trans-unit>
+      <trans-unit id="FullScreenPanel.FullScreenPadding">
+        <source>Padding around the content while expanded.</source>
+        <target>展開全螢幕時內容四周的內邊距。</target>
+      </trans-unit>
+      <trans-unit id="FullScreenPanel.IsFullScreen">
+        <source>Whether this panel is currently expanded to full screen (two-way).</source>
+        <target>該面板目前是否處於全螢幕展開狀態（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="FullScreenPanel.Mode">
+        <source>Which area is covered while `IsFullScreen` is true (default `Content`).</source>
+        <target>`IsFullScreen` 為 true 時覆蓋的區域範圍（預設 `Content`）。</target>
+      </trans-unit>
+      <trans-unit id="Popover.FocusPolicy">
+        <source>Controls whether opening the popover moves keyboard focus into the floating surface (`MoveIntoSurface`, the default) or keeps focus on the anchor (`KeepAnchor`).</source>
+        <target>控制開啟彈出層時將鍵盤焦點移入浮層表面（`MoveIntoSurface`，預設）還是保留在錨點控制項上（`KeepAnchor`）。</target>
+      </trans-unit>
+      <trans-unit id="Popover.MatchAnchorWidth">
+        <source>When true, the floating surface's minimum width tracks the anchor's rendered width (default false).</source>
+        <target>為 true 時，浮層表面的最小寬度跟隨錨點控制項的實際算繪寬度（預設 false）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox">
+        <source>A search input with an anchored custom popup panel that never steals keyboard focus from the text input when opened. Suitable for workspace search, global search, grouped results with custom empty states, recent history, and inline filter controls. Pressing Escape closes the open popup first without clearing `Text`; pressing Escape again clears the field.</source>
+        <target>帶有自訂錨定彈出面板的搜尋輸入框，開啟彈層時不搶占輸入框鍵盤焦點。適用於工作區搜尋、全域搜尋、分組結果與空狀態展示及內嵌篩選。按一次 Escape 先關閉彈層並保留 `Text`，再按一次清除輸入框。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.CloseOnEscape">
+        <source>When true (default), pressing Escape closes the popup without clearing `Text`.</source>
+        <target>為 true（預設）時，按 Escape 關閉彈層且不清除 `Text`。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.CloseOnOutsidePress">
+        <source>When true (default), pressing outside the search field and popup closes the popup.</source>
+        <target>為 true（預設）時，點選搜尋框與彈層外部區域會關閉彈層。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.HasPopupShadow">
+        <source>Whether the popup draws the floating shadow (default true).</source>
+        <target>彈層是否繪製浮動陰影（預設 true）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.IsPopupOpen">
+        <source>Whether the anchored popup panel is open (two-way).</source>
+        <target>錨定彈出面板目前是否開啟（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.MatchAnchorWidth">
+        <source>When true (default), the popup surface is at least as wide as the search field.</source>
+        <target>為 true（預設）時，彈層表面至少與搜尋框等寬。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.OpenOnFocus">
+        <source>When true, focusing or clicking the search field opens the popup automatically (default false).</source>
+        <target>為 true 時，聚焦或點選搜尋框會自動開啟彈層（預設 false）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.OpenOnInput">
+        <source>When true, typing non-empty text opens the popup automatically (default false).</source>
+        <target>為 true 時，輸入非空文字會自動開啟彈層（預設 false）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupAlignment">
+        <source>Alignment of the popup along the search field edge (default Start).</source>
+        <target>彈層沿搜尋框邊緣的對齊方式（預設 Start）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupClosed">
+        <source>Raised when the popup panel closes (the exit animation may still be playing).</source>
+        <target>彈出面板關閉時引發（退場動畫可能仍在進行）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupContent">
+        <source>Custom content displayed inside the anchored popup panel.</source>
+        <target>顯示在錨定彈出面板中的自訂內容。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupContentTemplate">
+        <source>Optional data template used to render `PopupContent`.</source>
+        <target>用於算繪 `PopupContent` 的可選資料範本。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupMaxHeight">
+        <source>Maximum height of the popup surface (default unlimited).</source>
+        <target>彈層表面的最大高度（預設不限制）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupMaxWidth">
+        <source>Maximum width of the popup surface (default unlimited).</source>
+        <target>彈層表面的最大寬度（預設不限制）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupMinWidth">
+        <source>Minimum width of the popup surface (NaN uses the field width when `MatchAnchorWidth` is true).</source>
+        <target>彈層表面的最小寬度（NaN 且 `MatchAnchorWidth` 為 true 時使用搜尋框寬度）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupOffset">
+        <source>Gap in pixels between the search field and the popup panel (default 6).</source>
+        <target>搜尋框與彈出面板之間的像素間距（預設 6）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupOpened">
+        <source>Raised when the popup panel opens.</source>
+        <target>彈出面板開啟時引發。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupPadding">
+        <source>Inner padding of the popup surface.</source>
+        <target>彈層表面的內邊距。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupPlacement">
+        <source>Preferred side of the search field where the popup opens (flips automatically if needed).</source>
+        <target>彈層相對於搜尋框的首選展開方向（空間不足時自動翻轉）。</target>
+      </trans-unit>
+      <trans-unit id="SearchBox.PopupWidth">
+        <source>Explicit width of the popup surface (NaN lets content and `MatchAnchorWidth` decide).</source>
+        <target>彈層表面的明確寬度（NaN 時由內容與 `MatchAnchorWidth` 決定）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen">
+        <source>A launch screen overlay shown while an application initializes, supporting brand content, title, subtitle, live status text, determinate or indeterminate progress, minimum display duration, optional auto-close timer, and configurable enter/exit transitions that honor `ArcMotionLevel`. Place it above the main content inside a root `Panel` (or beside `ArcOverlayHost`) for a cross-platform, flicker-free launch reveal across desktop, mobile and browser.</source>
+        <target>應用程式初始化期間顯示的啟動畫面遮罩，支援品牌內容、標題、副標題、即時狀態文案、確定或不定態進度、最短顯示時間、可選自動關閉計時以及尊重 `ArcMotionLevel` 的進出場轉場動畫。置於根 `Panel` 頂層（或 `ArcOverlayHost` 旁）即可在桌面、行動裝置與瀏覽器獲得無閃爍啟動體驗。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.AutoCloseAfter">
+        <source>Optional duration after which the splash screen closes automatically (null disables auto-close).</source>
+        <target>可選的自動關閉延遲（null 表示不自動關閉）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.BlocksInput">
+        <source>When true (default), blocks pointer hit-testing to underlying content while open; immediately releases input once closing begins so the revealed application feels responsive.</source>
+        <target>為 true（預設）時，開啟期間攔截到底層內容的指標命中測試；開始關閉時立即釋放輸入，讓主介面即時回應。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.Closed">
+        <source>Raised after the exit transition finishes and the splash screen is hidden.</source>
+        <target>退場轉場結束且啟動畫面完全隱藏後引發。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.Closing">
+        <source>Raised when the splash screen begins closing.</source>
+        <target>啟動畫面開始關閉時引發。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.EnterDuration">
+        <source>Duration of the entrance transition (default 240 ms).</source>
+        <target>入場轉場動畫時長（預設 240 ms）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.EnterTransition">
+        <source>Transition used when the splash screen enters (default `Fade`).</source>
+        <target>啟動畫面入場使用的轉場效果（預設 `Fade`）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.ExitDuration">
+        <source>Duration of the exit transition (default 320 ms).</source>
+        <target>退場轉場動畫時長（預設 320 ms）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.ExitTransition">
+        <source>Transition used when the splash screen exits (default `ScaleFade`).</source>
+        <target>啟動畫面退場使用的轉場效果（預設 `ScaleFade`）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.Footer">
+        <source>Optional footer anchored at the bottom of the splash screen (version, copyright).</source>
+        <target>固定顯示在啟動畫面底部的可選頁尾內容（如版本號、版權資訊）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.IsOpen">
+        <source>Whether the splash screen is open (two-way, default true).</source>
+        <target>啟動畫面目前是否開啟（雙向繫結，預設 true）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.MinimumDuration">
+        <source>Minimum time the splash screen remains open before playing its exit transition (default 0). Prevents a brief flash when startup completes almost instantaneously.</source>
+        <target>播放退場轉場前啟動畫面保持顯示的最短時間（預設 0），避免初始化極快時一閃而過。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.Opened">
+        <source>Raised when the splash screen becomes open.</source>
+        <target>啟動畫面變為開啟狀態時引發。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.Progress">
+        <source>Optional completion percentage in the range 0–100. Null (default) shows an indeterminate spinner when `ShowProgress` is true.</source>
+        <target>可選的 0–100 完成百分比；為 null（預設）且 `ShowProgress` 為 true 時顯示不定態載入圈。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.ShowProgress">
+        <source>Whether the progress indicator (spinner or ring) is visible (default true).</source>
+        <target>是否顯示進度指示器（載入圈或進度環，預設 true）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.StatusText">
+        <source>Live loading status text (for example "Loading workspace...").</source>
+        <target>即時載入狀態提示文案（例如 "Loading workspace..."）。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.Subtitle">
+        <source>Secondary tagline shown beneath `Title`.</source>
+        <target>顯示在 `Title` 下方的副標題或標語。</target>
+      </trans-unit>
+      <trans-unit id="SplashScreen.Title">
+        <source>Primary product or application title shown beneath `Content`.</source>
+        <target>顯示在 `Content` 下方的主產品或應用程式標題。</target>
+      </trans-unit>
+      <trans-unit id="TitleBar.ShowFullScreenButton">
+        <source>Shows the full-screen toggle button when the bar draws the caption buttons. False by default.</source>
+        <target>標題列自繪視窗按鈕時是否顯示全螢幕切換按鈕（預設 false）。</target>
+      </trans-unit>
+      <trans-unit id="WindowCaptionButtons.ShowFullScreenButton">
+        <source>Shows the full-screen toggle button before minimize. False by default.</source>
+        <target>是否在最小化按鈕前顯示全螢幕切換按鈕（預設 false）。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero">
+        <source>A cinematic full-screen hero block where slow rising aurora light ribbons illuminate behind the headline and catch the translucent rim of a frosted glass product window whose live triage inbox routes incoming issues to teams automatically as you watch. Dark mode renders a deep midnight aurora atmosphere; light mode swaps to a luminous dawn palette.</source>
+        <target>電影感全螢幕主視覺區塊，緩緩升起的極光光帶在主標題後方綻放光芒，並映照在霧面玻璃產品視窗的半透明邊緣上；視窗內的即時分類收件匣會自動將湧入的議題分派至對應團隊。深色模式呈現深邃午夜極光氛圍，淺色模式則切換為明亮晨曦色調。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.AuroraIntensity">
+        <source>Luminous intensity of the aurora curtains and frosted glass rim catch, clamped to 0..1.</source>
+        <target>極光光幕與霧面玻璃邊緣反光的發光強度，限制在 0..1 範圍內。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.BadgeText">
+        <source>Optional frosted eyebrow pill shown above the headline; null or empty hides it.</source>
+        <target>顯示於主標題上方的選用霧面眉標膠囊；為 null 或空字串時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.Description">
+        <source>One supporting sentence displayed under the headline; null hides it.</source>
+        <target>顯示於主標題下方的輔助說明句；為 null 時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.Footnote">
+        <source>Quiet helper line shown under the actions; replaced in place by confirmation once the primary action runs.</source>
+        <target>顯示於操作按鈕下方的低調輔助說明；執行主要動作後會原地替換為確認文字。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.IsAuroraAnimated">
+        <source>Whether the rising aurora light ribbons and specular rim highlight animate continuously.</source>
+        <target>是否持續播放緩升的極光光帶與邊緣高光動畫。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.IsPrimaryCompleted">
+        <source>True once the primary action button has settled into its completed confirmation state (read-only).</source>
+        <target>主要動作按鈕進入完成確認狀態後為 true（唯讀）。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.IsTriageLive">
+        <source>Whether incoming triage reports arrive and route automatically on `TriageInterval`.</source>
+        <target>是否依 `TriageInterval` 自動接收並分派新的分類回報。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.IsTriagePaused">
+        <source>True while the live automatic triage loop is paused (read-only).</source>
+        <target>即時自動分類迴圈暫停時為 true（唯讀）。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.Label">
+        <source>Accessible name of the hero landmark when `Title` is not set.</source>
+        <target>未設定 `Title` 時主視覺地標的無障礙名稱。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.PrimaryActionCommand">
+        <source>Command executed when the primary call-to-action button is pressed.</source>
+        <target>按下主要行動呼籲按鈕時執行的命令。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.PrimaryActionInvoked">
+        <source>Raised when the primary call-to-action button is pressed.</source>
+        <target>按下主要行動呼籲按鈕時觸發。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.PrimaryActionLabel">
+        <source>Label of the primary call-to-action button.</source>
+        <target>主要行動呼籲按鈕的標籤文字。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.PrimaryDoneLabel">
+        <source>Label the primary action button settles into, with a check glyph, after invocation.</source>
+        <target>主要動作按鈕在執行後切換顯示的確認標籤（附帶勾選圖示）。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.RouteDelay">
+        <source>Time a newly filed report spends in the shimmering analysis state before routing to its team.</source>
+        <target>新提交回報在分派至所屬團隊前，停留於微光分析狀態的時間。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.RoutedCount">
+        <source>Current cumulative count of routed issues shown in the product window header (read-only).</source>
+        <target>產品視窗標頭顯示的累計已分派議題數（唯讀）。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.RoutedToday">
+        <source>Starting count for the product window's routed-today animated counter.</source>
+        <target>產品視窗中「今日已分派」動態計數器的起始數值。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.SecondaryActionCommand">
+        <source>Command executed when the secondary action is pressed or invoked via `ShortcutKey`.</source>
+        <target>按下次要動作按鈕或透過 `ShortcutKey` 觸發時執行的命令。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.SecondaryActionInvoked">
+        <source>Raised when the secondary action button is pressed or triggered by `ShortcutKey`.</source>
+        <target>按下次要動作按鈕或透過 `ShortcutKey` 觸發時引發。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.SecondaryActionLabel">
+        <source>Label of the secondary action button that files a sample report into the live triage inbox.</source>
+        <target>用於將範例回報提交至即時分類收件匣的次要動作按鈕標籤。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.SelectedItem">
+        <source>Currently selected triage item displayed in the product window detail pane (read-only).</source>
+        <target>產品視窗詳細資訊窗格目前選取的分類項目（唯讀）。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.ShortcutKey">
+        <source>Single shortcut key that files a test issue while the hero is visible and focus is not inside a text field. Set to null or empty to disable the shortcut and hide the keycap hint.</source>
+        <target>當主視覺可見且焦點不在文字輸入框內時，用來提交測試議題的單一快捷鍵；設為 null 或空字串可停用快捷鍵並隱藏鍵帽提示。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.Title">
+        <source>Headline displayed above the aurora horizon; reveals word by word on load.</source>
+        <target>顯示於極光地平線上方的標題；載入時逐字浮現。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.TriageInterval">
+        <source>Delay between automatic incoming triage arrivals when `IsTriageLive` is enabled.</source>
+        <target>啟用 `IsTriageLive` 時，自動接收新分類回報之間的間隔時間。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.TriageItemRouted">
+        <source>Raised whenever an incoming triage report finishes routing to its destination team.</source>
+        <target>每當有新的分類回報完成分派至目標團隊時觸發。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.TriageItems">
+        <source>Custom triage items for the live product window. Items with `IsRouted` true populate the inbox immediately; items with `IsRouted` false form the incoming report queue. When null or empty, flagship sample issues and incoming reports are used.</source>
+        <target>即時產品視窗的自訂分類項目。`IsRouted` 為 true 的項目會立即填入收件匣，`IsRouted` 為 false 的項目則組成待處理回報佇列；為 null 或空集合時使用內建代表性範例議題與回報。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.WindowTitle">
+        <source>Product title shown in the frosted glass window chrome and exposed as the window's accessible name.</source>
+        <target>顯示於霧面玻璃視窗標題列並作為視窗無障礙名稱的產品標題。</target>
+      </trans-unit>
+      <trans-unit id="AuroraHero.WorkspaceName">
+        <source>Workspace name shown at the top of the product window sidebar.</source>
+        <target>顯示於產品視窗側邊欄頂端的工作區名稱。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm">
+        <source>A beeswarm distribution chart: every item plotted as a dot at its exact value along the x axis, packed without overlap around each row's centerline. Switching the metric, grouping rows, or filtering categories sends every dot along its own spring in a left-to-right wave. Drag horizontally on the plot to brush a value range.</source>
+        <target>蜂群分佈圖：每個項目皆依其在 X 軸上的精確數值繪製為圓點，並沿各列中線無重疊緊密排列。切換指標、依群組分列或篩選分類時，所有圓點會各自沿彈簧軌跡由左至右如波浪般移動；在繪圖區水平拖曳即可刷選數值範圍。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.ActiveItemChanged">
+        <source>Raised when the active (hovered or keyboard-focused) dot changes, or clears.</source>
+        <target>作用中（滑鼠懸停或鍵盤聚焦）的圓點變更或清除時觸發。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Brush">
+        <source>Active brushed range in active metric units (two-way), or null when no range is selected.</source>
+        <target>以目前指標單位表示的作用中刷選範圍（雙向繫結）；未選取範圍時為 null。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.BrushChanged">
+        <source>Raised while dragging or changing the horizontal range brush, and with a null range when cleared.</source>
+        <target>拖曳或變更水平範圍刷選時觸發，清除刷選時附帶 null 範圍。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.BrushEnd">
+        <source>Upper bound of the brushed range in active metric units (two-way), synchronized with `Brush`.</source>
+        <target>以目前指標單位表示的刷選範圍上限（雙向繫結），與 `Brush` 同步。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.BrushStart">
+        <source>Lower bound of the brushed range in active metric units (two-way), synchronized with `Brush`.</source>
+        <target>以目前指標單位表示的刷選範圍下限（雙向繫結），與 `Brush` 同步。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Categories">
+        <source>Category definitions controlling legend order and dot colors. Colors follow category order, never rank.</source>
+        <target>決定圖例順序與圓點顏色的分類定義。顏色始終依分類順序分配，不隨排名變動。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.EmptyLabel">
+        <source>Message shown when there are no visible items or every category is hidden (default "Nothing to show").</source>
+        <target>沒有可見項目或所有分類皆被隱藏時顯示的提示訊息（預設為 "Nothing to show"）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.GroupBy">
+        <source>Attribute key in `Groups` used to split the swarm into horizontal rows, or null for a single row.</source>
+        <target>用於在 `Groups` 中將蜂群拆分為多個水平列的屬性鍵；為 null 時顯示單一列。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.GroupOrder">
+        <source>Optional row order per `GroupBy` attribute; unlisted row values follow in order of appearance.</source>
+        <target>依 `GroupBy` 屬性指定的選用列順序；未列出的列值會依出現順序接續排列。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.HiddenCategories">
+        <source>Category keys currently hidden from the plot (two-way). Hidden dots shrink away while the rest re-pack.</source>
+        <target>目前在繪圖區隱藏的分類鍵集合（雙向繫結）。隱藏的圓點會縮小消失，其餘圓點則重新排列。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.HiddenCategoriesChanged">
+        <source>Raised when a category is hidden or shown via the legend or `ToggleCategory`.</source>
+        <target>透過圖例或 `ToggleCategory` 隱藏或顯示分類時觸發。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.IsLegendVisible">
+        <source>Shows the interactive category legend toggles below the x axis (default true).</source>
+        <target>是否在 X 軸下方顯示可互動的分類圖例切換列（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.IsSummaryVisible">
+        <source>Shows the live summary readout above the plot (default true).</source>
+        <target>是否在繪圖區上方顯示即時摘要讀數（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.ItemInvoked">
+        <source>Raised when the user invokes a dot by clicking it or pressing Enter or Space.</source>
+        <target>使用者點選圓點或按下 Enter／Space 啟用圓點時觸發。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Items">
+        <source>The items to plot, one dot per item. Stable `Id` values let dots flow between layouts.</source>
+        <target>要繪製的項目集合，每個項目對應一個圓點。穩定的 `Id` 值可讓圓點在切換版面配置時順暢過渡。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Label">
+        <source>Names the chart for assistive technology, such as "Customers by MRR".</source>
+        <target>提供給輔助技術的圖表名稱（例如 "Customers by MRR"）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Metric">
+        <source>Key of the active measure in `Metrics` on the x axis. Changing the metric clears any active brush.</source>
+        <target>X 軸上目前顯示之 `Metrics` 量測指標的鍵值。切換指標時會清除作用中的刷選範圍。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Metrics">
+        <source>The measures the x axis can show. Optional when items provide `Value` directly.</source>
+        <target>X 軸可顯示的量測指標清單。當項目直接提供 `Value` 時為選用。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.PlotHeight">
+        <source>Plot height in pixels shared across all rows (default 340).</source>
+        <target>所有列共用的繪圖區高度，單位為像素（預設值為 340）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.ReferenceLabel">
+        <source>Optional caption for the vertical reference line (defaults to "Median" when displaying the computed median).</source>
+        <target>垂直參考線的選用標題（顯示計算出的中位數時預設為 "Median"）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.ReferenceValue">
+        <source>Explicit value for the vertical reference line in active metric units; null uses the median of visible items.</source>
+        <target>以目前指標單位指定的垂直參考線數值；為 null 時使用可見項目的中位數。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Scale">
+        <source>Fallback x-axis scale used when no `BeeswarmMetric` matches `Metric` (default `Linear`).</source>
+        <target>當沒有 `BeeswarmMetric` 符合 `Metric` 時使用的備用 X 軸比例尺（預設值為 `Linear`）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.ShowReferenceLine">
+        <source>Draws a vertical reference marker line across the plot (default true: shows the visible median unless `ReferenceValue` is set).</source>
+        <target>是否在繪圖區繪製垂直參考標記線（預設值為 true：未設定 `ReferenceValue` 時顯示可見項目的中位數）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Summarize">
+        <source>Custom formatter for the live summary line above the plot. Receives the brushed items (or all visible items) and whether a brush is active.</source>
+        <target>繪圖區上方即時摘要列的自訂格式化函式，接收已刷選項目（或全部可見項目）以及目前是否處於刷選狀態。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.TickFormatter">
+        <source>Fallback formatter for x-axis tick labels when the active metric defines none.</source>
+        <target>目前指標未定義刻度格式化函式時使用的 X 軸刻度標籤備用格式化函式。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.Unit">
+        <source>Unit suffix appended when formatting values without a metric-specific formatter (default empty).</source>
+        <target>未設定指標專屬格式化函式時附加於數值後的單位後綴（預設為空字串）。</target>
+      </trans-unit>
+      <trans-unit id="Beeswarm.ValueFormatter">
+        <source>Fallback formatter for tooltip, summary, and accessible values when the active metric defines none.</source>
+        <target>目前指標未定義格式化函式時，用於工具提示、摘要與無障礙讀數的備用格式化函式。</target>
+      </trans-unit>
+      <trans-unit id="BeeswarmCategory">
+        <source>One category of a `Beeswarm` chart, defining a legend toggle and dot color.</source>
+        <target>`Beeswarm` 圖表中的單一分類，定義圖例切換項目與圓點顏色。</target>
+      </trans-unit>
+      <trans-unit id="BeeswarmItem">
+        <source>One item plotted as a single dot in a `Beeswarm` chart.</source>
+        <target>`Beeswarm` 圖表中繪製為單一圓點的項目。</target>
+      </trans-unit>
+      <trans-unit id="BeeswarmMetric">
+        <source>One measure that a `Beeswarm` chart can display along its x axis.</source>
+        <target>`Beeswarm` 圖表可沿 X 軸顯示的單一量測指標。</target>
+      </trans-unit>
+      <trans-unit id="ChordCategory">
+        <source>A named category that maps families of `ChordGroup` items to a shared series hue.</source>
+        <target>具名分類，將同一類型的 `ChordGroup` 項目對應至共用的數列色相。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram">
+        <source>Flows between groups drawn as bilateral chord ribbons around a ring. Hover or focus a group to isolate its chords, inspect both directions of any ribbon in the gliding in-ring tooltip, and switch periods or datasets to morph every arc and ribbon on a single spring.</source>
+        <target>以環形雙向弦帶呈現群組之間流向的弦圖。將游標懸停或將焦點移至某個群組即可隔離其相關弦帶，透過環內滑動的工具提示檢視任一弦帶的雙向數值，並於切換期間或資料集時透過單一彈簧流暢變形所有弧段與弦帶。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.ActiveGroupChanged">
+        <source>Raised when `ActiveGroupId` changes from an arc, ribbon, legend row, keyboard, or code.</source>
+        <target>透過弧段、弦帶、圖例列、鍵盤或程式碼變更 `ActiveGroupId` 時觸發。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.ActiveGroupId">
+        <source>Id of the isolated group (two-way; null clears isolation). Unknown ids leave all chords visible.</source>
+        <target>已隔離群組的 Id（雙向繫結；設為 null 可取消隔離）。未知的 Id 會讓所有弦帶保持可見。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.Categories">
+        <source>Names and order of group categories. The first four take `Series1..4` hues and appear in the category legend.</source>
+        <target>群組分類的名稱與順序。前四項會使用 `Series1..4` 色相並顯示於分類圖例中。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.EmptyLabel">
+        <source>Message shown when every flow is zero (default "No flows yet").</source>
+        <target>所有流向皆為零時顯示的提示訊息（預設值為 "No flows yet"）。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.Groups">
+        <source>The groups around the ring, in order. Stable ids keep each arc morphing across datasets.</source>
+        <target>依序排列於外環上的群組集合。穩定的 Id 可讓各弧段在切換資料集時平滑變形。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.IsLegendVisible">
+        <source>Shows the interactive group legend with outbound totals (default true).</source>
+        <target>是否顯示包含流出總量的互動式群組圖例（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.Label">
+        <source>What flows, such as "Handoffs between teams"; names the chart for assistive technology.</source>
+        <target>描述流向主題（例如 "Handoffs between teams"），作為提供給輔助技術的圖表名稱。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.Matrix">
+        <source>Square matrix of flows: `Matrix[i][j]` is the flow from `Groups[i]` to `Groups[j]`. The diagonal is ignored.</source>
+        <target>流向方陣：`Matrix[i][j]` 表示從 `Groups[i]` 流向 `Groups[j]` 的數值，對角線元素將被忽略。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.RingSize">
+        <source>Largest diameter of the ring in pixels (default 380). Redraws at the rendered width on narrow screens.</source>
+        <target>圓環的最大直徑，單位為像素（預設值為 380）；在較窄螢幕上會依實際算繪寬度重繪。</target>
+      </trans-unit>
+      <trans-unit id="ChordDiagram.ValueFormatter">
+        <source>Formats flows and totals in tooltips, the legend, and assistive technology readings.</source>
+        <target>用於格式化工具提示、圖例與輔助技術讀數中的流向與總計數值。</target>
+      </trans-unit>
+      <trans-unit id="ChordGroup">
+        <source>One group arranged around the outer ring of a `ChordDiagram`.</source>
+        <target>排列於 `ChordDiagram` 外環上的單一群組。</target>
+      </trans-unit>
+      <trans-unit id="CodeEditor.SemanticHighlighting">
+        <source>Whether semantic tokens from language providers (such as a connected language server) are highlighted over syntax tokens, as Monaco's `semanticHighlighting.enabled` option (default true).</source>
+        <target>是否以語言提供者（例如已連線的語言伺服器）回傳的語意語彙標記覆蓋語法標記，對應 Monaco 的 `semanticHighlighting.enabled` 選項（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader">
+        <source>A dot-grid loader (7 by 7 by default) that plays one of six animated patterns while work is indeterminate, fills strictly along the active pattern's order as determinate `Progress` arrives, and resolves into a check (`Success`) or cross (`Error`) drawn in dots (Arc dot matrix loader, design reference).</source>
+        <target>點陣載入元件（預設為 7×7）：工作進度不確定時播放六種動態圖樣之一，提供確定性 `Progress` 後嚴格依目前圖樣的順序依序填滿，最終以點陣繪出勾號（`Success`）或叉號（`Error`）（Arc 點陣載入器設計參考）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.AccentBrush">
+        <source>Color of the dots while loading and idle. Defaults to the theme's `Accent` design token (falling back to `Foreground` if unset).</source>
+        <target>載入中與閒置狀態下的圓點顏色。預設使用佈景主題的 `Accent` 設計權杖（未設定時退回 `Foreground`）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.ErrorBrush">
+        <source>Color of the cross glyph when `Status` is `Error`. Defaults to the theme's `Danger` design token.</source>
+        <target>`Status` 為 `Error` 時叉號圖形的顏色。預設使用佈景主題的 `Danger` 設計權杖。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.ErrorLabel">
+        <source>Accessible name and polite live announcement when `Status` becomes `Error` ("Failed" by default).</source>
+        <target>`Status` 變為 `Error` 時的無障礙名稱與禮貌即時區域播報文字（預設為 "Failed"）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.FontFamily">
+        <source>Font family for the optional visible status label.</source>
+        <target>選用可見狀態標籤的字型系列。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.FontSize">
+        <source>Font size for the optional visible status label.</source>
+        <target>選用可見狀態標籤的字級大小。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.FontWeight">
+        <source>Font weight for the optional visible status label.</source>
+        <target>選用可見狀態標籤的字重。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.Foreground">
+        <source>Text brush for the optional visible label (and fallback dot color if `AccentBrush` is null).</source>
+        <target>選用可見標籤的文字筆刷（同時在 `AccentBrush` 為 null 時作為圓點備用顏色）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.GridSize">
+        <source>Number of dots per row and column (7 by default for a 7 by 7 = 49 dot grid; clamped to 5..15).</source>
+        <target>每列與每欄的圓點數（預設為 7，即 7×7 = 49 個圓點；限制於 5..15）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.IdleLabel">
+        <source>Accessible name when `Status` is `Idle` ("Idle" by default).</source>
+        <target>`Status` 為 `Idle` 時的無障礙名稱（預設為 "Idle"）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.InactiveBrush">
+        <source>Optional color for inactive track dots behind the active pattern. When `null` (the default), inactive dots use `AccentBrush` at subtle track opacity so the matrix stays cohesive.</source>
+        <target>作用中圖樣後方非作用中軌道圓點的選用顏色。為 `null`（預設值）時，非作用中圓點會以細微軌道不透明度使用 `AccentBrush`，維持點陣視覺一致。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.IsDecorative">
+        <source>Hides the loader from assistive technology and suppresses live status announcements, for loaders inside a control or region that already announces its own state.</source>
+        <target>將載入器對輔助技術隱藏並停用即時狀態播報，適用於已自行播報狀態的元件或區域內。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.Label">
+        <source>Accessible name while loading ("Loading" by default), and visible text when `ShowLabel` is true.</source>
+        <target>載入中的無障礙名稱（預設為 "Loading"），當 `ShowLabel` 為 true 時亦作為可見文字。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.LabelPlacement">
+        <source>Where the optional visible status label sits when `ShowLabel` is true.</source>
+        <target>當 `ShowLabel` 為 true 時，選用可見狀態標籤的顯示位置。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.Progress">
+        <source>Determinate progress from 0 to 1. Leave `null` (the default) while the total amount of work is unknown; once provided, dots hand off smoothly into the active `Variant`'s fill order.</source>
+        <target>0 到 1 之間的確定性進度值。總工作量未知時請保持 `null`（預設值）；提供數值後，圓點會流暢銜接至目前 `Variant` 的填滿順序。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.Settled">
+        <source>Raised once a resolved state (`Success` or `Error`) has finished drawing its glyph, shaking (on error) and taking its tone.</source>
+        <target>當終止狀態（`Success` 或 `Error`）完成繪製圖形、震動（錯誤時）並著色後觸發。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.ShowLabel">
+        <source>When true, renders the current status label (`Label`, `SuccessLabel`, `ErrorLabel` or `IdleLabel`) according to `LabelPlacement`. False by default so the loader stays a pure fixed-size square.</source>
+        <target>為 true 時，依 `LabelPlacement` 算繪目前狀態標籤（`Label`、`SuccessLabel`、`ErrorLabel` 或 `IdleLabel`）。預設為 false，讓載入器維持純粹的固定尺寸正方形。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.Size">
+        <source>Rendered width and height of the square dot grid in px (48 by default; 32 to 96 px read best). Setting this explicitly overrides `SizePreset`.</source>
+        <target>正方形點陣的算繪寬度與高度，單位為 px（預設值為 48；32 至 96 px 可讀性最佳）。明確設定時會覆寫 `SizePreset`。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.SizePreset">
+        <source>Named size preset (`Medium` = 48 px by default). Overridden whenever `Size` is set explicitly.</source>
+        <target>具名尺寸預設（預設值為 `Medium` = 48 px）。明確設定 `Size` 時會覆寫此屬性。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.Status">
+        <source>Current state of the loader: `Loading` (default) plays the pattern or progress fill, `Success` draws a dot check, `Error` draws a dot cross with a damped shake, and `Idle` rests quietly.</source>
+        <target>載入器目前狀態：`Loading`（預設值）播放圖樣或進度填滿、`Success` 繪製點陣勾號、`Error` 繪製點陣叉號並伴隨阻尼震動、`Idle` 靜止待機。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.StatusChanged">
+        <source>Raised whenever `Status` changes.</source>
+        <target>每當 `Status` 變更時觸發。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.SuccessBrush">
+        <source>Color of the check glyph when `Status` is `Success`. Defaults to the theme's `Success` design token.</source>
+        <target>`Status` 為 `Success` 時勾號圖形的顏色。預設使用佈景主題的 `Success` 設計權杖。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.SuccessLabel">
+        <source>Accessible name and polite live announcement when `Status` becomes `Success` ("Done" by default).</source>
+        <target>`Status` 變為 `Success` 時的無障礙名稱與禮貌即時區域播報文字（預設為 "Done"）。</target>
+      </trans-unit>
+      <trans-unit id="DotMatrixLoader.Variant">
+        <source>Pattern played while indeterminate and the fill order used once `Progress` arrives (`Wave` by default). Changing it while loading blends smoothly from the current dots.</source>
+        <target>不定態時播放的圖樣，以及提供 `Progress` 後採用的填滿順序（預設值為 `Wave`）。載入期間切換會從目前圓點平滑過渡。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee">
+        <source>A closing editorial marketing footer featuring a brand intro (small star mark, wordmark heading, tagline and optional headquarters live local clock), responsive navigation link columns, a bottom legal and utility bar (pause toggle and back-to-top button), and a full-bleed oversized wordmark marquee strip that continuously drifts, speeds up and leans dynamically with page scroll velocity, scrubs and flings under a horizontal pointer drag, and slows smoothly to a crawl on hover. Below full motion the marquee settles into a single centered upright wordmark and hides the pause control.</source>
+        <target>雜誌編排風格的行銷頁尾收尾區塊，包含品牌簡介（小型星號標誌、品牌字標標題、標語與選用總部即時當地時鐘）、響應式導覽連結欄、底部法務與工具列（暫停切換鈕與回到頂端按鈕），以及一條滿版超大品牌字標跑馬燈；跑馬燈會持續滑行、隨頁面捲動速度動態加速並傾斜、支援水平拖曳擦洗與甩動，游標懸停時則平滑減速慢行。低於完整動態設定時，跑馬燈會收斂為單一置中正立字標並隱藏暫停控制項。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.BackToTopLabel">
+        <source>Visible label of the Back to top button.</source>
+        <target>回到頂端按鈕的可見標籤文字。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.BackToTopRequested">
+        <source>Raised when the Back to top button is activated. Mark handled to override the default smooth scroll to top.</source>
+        <target>啟用回到頂端按鈕時觸發。將事件標記為已處理可覆寫預設的平滑捲動至頂端行為。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.BaseSpeed">
+        <source>Resting cruise speed of the wordmark marquee in pixels per second (default 68).</source>
+        <target>品牌字標跑馬燈的靜止巡航速度，單位為每秒像素（預設值為 68）。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Columns">
+        <source>Navigation link columns; null displays the built-in four-column editorial sample set.</source>
+        <target>導覽連結欄集合；為 null 時顯示內建的四欄編輯風格範例資料。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Company">
+        <source>Company name used when composing the default copyright line.</source>
+        <target>組合預設版權聲明時使用的公司名稱。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Copyright">
+        <source>Copyright notice shown at the start of the legal row; set to empty string or null to hide it.</source>
+        <target>顯示於法務列開頭的版權聲明；設為空字串或 null 可隱藏。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.HoverSpeedFactor">
+        <source>Cruise speed multiplier applied while a pointer hovers the marquee strip (0..1, default 0.18).</source>
+        <target>指標懸停於跑馬燈帶上時套用的巡航速度倍率（0..1，預設值為 0.18）。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.IsBackToTopVisible">
+        <source>Whether the Back to top button is shown in the bottom utility bar (default true).</source>
+        <target>是否在底部工具列顯示回到頂端按鈕（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.IsDraggable">
+        <source>Whether the user can grab, scrub and fling the marquee strip horizontally (default true).</source>
+        <target>是否允許使用者水平抓取、擦洗並甩動跑馬燈帶（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.IsPaused">
+        <source>Whether continuous marquee cruise motion is paused (two-way binding, default false).</source>
+        <target>是否暫停跑馬燈的持續巡航動畫（雙向繫結，預設值為 false）。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Label">
+        <source>Accessible landmark name of the footer (`ContentInfo`).</source>
+        <target>頁尾（`ContentInfo`）的無障礙地標名稱。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.LegalLabel">
+        <source>Accessible name of the legal links group.</source>
+        <target>法務連結群組的無障礙名稱。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.LegalLinks">
+        <source>Legal links displayed beside the copyright; null displays the built-in legal sample links.</source>
+        <target>顯示於版權聲明旁的法務連結；為 null 時顯示內建的範例法務連結。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.LinkCommand">
+        <source>Optional command executed after `LinkInvoked` for any activated link; receives the event arguments.</source>
+        <target>任一連結啟用並於 `LinkInvoked` 之後執行的選用命令，會接收該事件參數。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.LinkInvoked">
+        <source>Raised when a column link or legal link is activated. Mark handled to suppress launching `Href`.</source>
+        <target>啟用欄位連結或法務連結時觸發。將事件標記為已處理可取消自動開啟 `Href`。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Location">
+        <source>Headquarters city and time zone shown with a live local clock; set to null to hide it.</source>
+        <target>搭配即時當地時鐘顯示的總部城市與時區；設為 null 可隱藏。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.MaxSkewDegrees">
+        <source>Maximum horizontal skew angle in degrees when leaning with scroll or fling speed (default 12).</source>
+        <target>隨捲動或甩動速度傾斜時的最大水平斜切角度，單位為度（預設值為 12）。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.NavigationLabel">
+        <source>Accessible name of the link columns navigation group.</source>
+        <target>連結欄導覽群組的無障礙名稱。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.PauseActionName">
+        <source>Accessible name of the motion toggle while running.</source>
+        <target>跑馬燈運行中時動態切換鈕的無障礙名稱。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.PauseLabel">
+        <source>Visible label of the motion toggle while the marquee is running.</source>
+        <target>跑馬燈運行中時動態切換鈕的可見標籤文字。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.PausedAnnouncement">
+        <source>Polite screen-reader announcement made when the marquee is paused.</source>
+        <target>跑馬燈暫停時向螢幕閱讀器發出的禮貌播報文字。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.PlayActionName">
+        <source>Accessible name of the motion toggle while paused.</source>
+        <target>跑馬燈暫停時動態切換鈕的無障礙名稱。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.PlayLabel">
+        <source>Visible label of the motion toggle while the marquee is paused.</source>
+        <target>跑馬燈暫停時動態切換鈕的可見標籤文字。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.ResumedAnnouncement">
+        <source>Polite screen-reader announcement made when the marquee resumes.</source>
+        <target>跑馬燈恢復播放時向螢幕閱讀器發出的禮貌播報文字。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.ScrollBoost">
+        <source>Strength of vertical scroll-velocity coupling into marquee acceleration and skew (default 1.8; 0 disables).</source>
+        <target>垂直捲動速度耦合至跑馬燈加速與斜切的強度（預設值為 1.8；設為 0 停用）。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.ScrollContainer">
+        <source>Optional explicit `ScrollViewer` whose vertical scroll drives marquee velocity and receives Back to top scrolling. When null, the nearest ancestor `ScrollViewer` is hooked automatically on attach.</source>
+        <target>選用的明確 `ScrollViewer`，其垂直捲動會驅動跑馬燈速度並接收回到頂端捲動；為 null 時於附加後自動掛鉤最近的上層 `ScrollViewer`。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.SeparatorText">
+        <source>Separator rendered between repeated wordmark copies. The default `"✦"` draws a rotating 4-point editorial star; custom strings (such as `" · "` or `" — "`) render as cached typographic separators.</source>
+        <target>重複品牌字標之間算繪的分隔符號。預設 `"✦"` 會繪製旋轉的四芒編輯星號；自訂字串（如 `" · "` 或 `" — "`）則會作為快取排版分隔符算繪。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Tagline">
+        <source>Short positioning line rendered beneath the brand heading; null or empty hides it.</source>
+        <target>顯示於品牌標題下方的簡短定位標語；為 null 或空字串時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Wordmark">
+        <source>The brand wordmark displayed beside the small brand star and across the giant marquee strip.</source>
+        <target>顯示於小型品牌星號旁並貫穿大型跑馬燈帶的品牌字標。</target>
+      </trans-unit>
+      <trans-unit id="FooterMarquee.Year">
+        <source>Optional copyright year override; null uses the current calendar year.</source>
+        <target>選用的版權年份覆寫；為 null 時使用目前西元年份。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding">
+        <source>An interactive gesture-teaching onboarding carousel (Arc Gesture onboarding). Each slide puts a live mini-interface on a 10:9 stage (an inbox row to swipe, a photo album tile to press and hold, a media post to double tap, and an activity feed to pull to refresh) while a translucent animated hand coach demonstrates the gesture in a seamless loop. Performing the gesture physically answers the scene, checks off the step, and optionally glides to the next slide until a celebratory completion summary closes the tour.</source>
+        <target>互動式手勢教學導覽輪播（Arc 手勢導覽）。每張投影片皆在 10:9 舞台上呈現一個可實際操作的迷你介面（可滑動封存的收件匣列、可長按的相簿方塊、可雙擊按讚的媒體貼文，以及可下拉重新整理的動態串流），並由半透明動態手勢教練以無縫循環示範操作。實際完成手勢會即時觸發場景物理回饋、勾選該步驟，並可選擇自動滑動至下一張投影片，直到最後以慶祝完成摘要結束導覽。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.AccentBrush">
+        <source>Optional accent brush overriding ripples, trail, rings, archive tray, heart burst and completion marks.</source>
+        <target>選用的強調色筆刷，用以覆寫漣漪、軌跡、光環、封存匣、愛心綻放與完成標記的顏色。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.AutoAdvance">
+        <source>Whether completing a step automatically advances to the next slide after a short pause (default `true`).</source>
+        <target>完成一個步驟後，是否在短暫停頓後自動前進至下一張投影片（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.CoachDelay">
+        <source>How long the animated coach waits before reappearing after user interaction stops (default 2.4 seconds).</source>
+        <target>使用者停止互動後，動態手勢教練重新出現前的等待時間（預設值為 2.4 秒）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.Completed">
+        <source>Raised when the onboarding tour completes and the summary celebration view appears.</source>
+        <target>導覽完成並顯示完成慶祝摘要檢視時觸發。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.CurrentIndex">
+        <source>Zero-based index of the active slide within the active steps list.</source>
+        <target>目前投影片在作用中步驟清單內的零起始索引。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.IsCompleted">
+        <source>Whether the tour has reached its final completion celebration summary.</source>
+        <target>導覽是否已抵達最終完成慶祝摘要。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.IsPaused">
+        <source>Holds the animated coach in its key pose mid-gesture while keeping all interactive gestures active.</source>
+        <target>將動態手勢教練停格於手勢中途的關鍵姿勢，同時維持所有互動手勢正常運作。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.Label">
+        <source>Accessible name of the onboarding carousel (default "Gesture onboarding").</source>
+        <target>導覽輪播的無障礙名稱（預設值為 "Gesture onboarding"）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.SelectionChanged">
+        <source>Raised whenever `CurrentIndex` changes.</source>
+        <target>每當 `CurrentIndex` 變更時觸發。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.ShowProgress">
+        <source>Whether the step list / progress dots and completion ring are shown (default `true`).</source>
+        <target>是否顯示步驟清單／進度圓點與完成進度環（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.ShowSkip">
+        <source>Whether the Skip control is shown on incomplete slides (default `true`).</source>
+        <target>是否在未完成的投影片上顯示略過控制項（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.Skipped">
+        <source>Raised when the user skips a step via the Skip button or Escape key.</source>
+        <target>使用者透過略過按鈕或 Escape 鍵略過步驟時觸發。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.Speed">
+        <source>Speed multiplier of the animated coach hint; 0 holds the coach in its canonical key pose.</source>
+        <target>動態手勢教練提示的速度倍率；設為 0 時教練將停留於標準關鍵姿勢。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.StepCompleted">
+        <source>Raised once when a step's gesture is performed or completed.</source>
+        <target>當某個步驟的手勢被執行或完成時觸發一次。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboarding.Steps">
+        <source>The onboarding slides in order. When `null` or empty, the control uses the four default slides created by `CreateDefaultSteps`.</source>
+        <target>依序排列的導覽投影片集合。為 `null` 或空集合時，元件會使用 `CreateDefaultSteps` 建立的四張預設投影片。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep">
+        <source>One slide of a `GestureOnboarding` carousel: identifies the gesture to practice, the copy shown beside the live stage, the prompt and completion labels, and the step's state.</source>
+        <target>`GestureOnboarding` 輪播中的單一投影片，定義要練習的手勢、顯示於即時舞台旁的文案、提示與完成標籤，以及步驟狀態。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.CompletedLabel">
+        <source>Success label shown once the gesture is completed (for example, "Archived").</source>
+        <target>手勢完成後顯示的成功標籤（例如 "Archived"）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.Description">
+        <source>Supporting explanation shown beneath `Title`.</source>
+        <target>顯示於 `Title` 下方的輔助說明文字。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.Gesture">
+        <source>The interactive gesture demonstrated and practiced on this slide.</source>
+        <target>此投影片所示範與練習的互動手勢。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.Hint">
+        <source>Action prompt shown until the gesture is performed (for example, "Swipe left to archive").</source>
+        <target>在完成手勢前顯示的操作提示（例如 "Swipe left to archive"）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.Id">
+        <source>A stable identifier for the step, useful for analytics or persisting learned gestures.</source>
+        <target>步驟的穩定識別碼，適用於事件分析或持久化已學會的手勢。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.IsCompleted">
+        <source>Whether the user has completed this step's gesture.</source>
+        <target>使用者是否已完成此步驟的手勢。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.IsEnabled">
+        <source>Whether this step can be selected and practiced (default `true`).</source>
+        <target>此步驟是否可被選取並練習（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.IsVisible">
+        <source>Whether this step is shown in the carousel (default `true`).</source>
+        <target>此步驟是否顯示於輪播中（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.Label">
+        <source>Short step label shown in the step list and assistive names; falls back to `Title` when empty.</source>
+        <target>顯示於步驟清單並作為無障礙名稱的簡短步驟標籤；為空時退回使用 `Title`。</target>
+      </trans-unit>
+      <trans-unit id="GestureOnboardingStep.Title">
+        <source>Heading shown for this step.</source>
+        <target>此步驟顯示的主標題。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu">
+        <source>A floating action button whose actions bud off it like liquid droplets with analytical metaball bridges, pinch off cleanly as surface tension breaks, and merge back in as one pull on close. Labels fade in beside vertical menus and appear above the hovered or focused bubble on horizontal menus.</source>
+        <target>浮動操作按鈕，其操作泡泡會如液滴般以解析融球（metaball）橋接從主按鈕延伸分離，表面張力斷開時俐落彈出，關閉時則一併拉回融合。垂直選單的標籤會於側邊淡入，水平選單的標籤則會浮現於懸停或聚焦的泡泡上方。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.CloseOnInvoke">
+        <source>Whether invoking an action closes the menu automatically (default `true`).</source>
+        <target>啟用某個動作後是否自動關閉選單（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.CloseOnOutsideClick">
+        <source>Whether pressing outside the menu closes it when open (default `true`).</source>
+        <target>選單開啟時，按壓選單外部是否自動關閉（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.Direction">
+        <source>Direction in which action bubbles bud out from the trigger (default `Up`).</source>
+        <target>動作泡泡從觸發按鈕展開的方向（預設值為 `Up`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.Gap">
+        <source>Edge-to-edge gap between resting bubbles in px (default 14).</source>
+        <target>靜止狀態下相鄰泡泡邊緣對邊緣的間距，單位為 px（預設值為 14）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.IsOpen">
+        <source>Whether the menu is open (two-way).</source>
+        <target>選單目前是否開啟（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.IsOpenChanged">
+        <source>Raised whenever `IsOpen` changes. Bubbles.</source>
+        <target>每當 `IsOpen` 變更時觸發。會冒泡。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.ItemInvoked">
+        <source>Raised when an action is invoked by pointer, keyboard, shortcut or assistive technology. Bubbles.</source>
+        <target>透過指標、鍵盤、快捷鍵或輔助技術啟用某個動作時觸發。會冒泡。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.ItemsSource">
+        <source>Actions bound from a view model; when non-null, replaces `Items`.</source>
+        <target>從 ViewModel 繫結的動作集合；不為 null 時取代 `Items`。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.Label">
+        <source>Accessible name of the trigger button and menu (default `"Create"`).</source>
+        <target>觸發按鈕與選單的無障礙名稱（預設值為 `"Create"`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.LabelSide">
+        <source>Side on which floating labels appear for vertical menus (`Up` or `Down`); default `Start`.</source>
+        <target>垂直選單（`Up` 或 `Down`）中浮動標籤顯示於哪一側（預設值為 `Start`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.LiquidBrush">
+        <source>Fill brush of the liquid trigger, action bubbles and metaball bridges (defaults to the theme accent).</source>
+        <target>液態觸發按鈕、動作泡泡與融球橋接的填滿筆刷（預設使用佈景主題強調色）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.LiquidForeground">
+        <source>Stroke brush of icons drawn inside the liquid bubbles (defaults to the theme accent foreground).</source>
+        <target>繪製於液態泡泡內圖示的描邊筆刷（預設使用佈景主題強調色前景）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.Size">
+        <source>Diameter of the trigger button in px (default 56). Action bubbles are 80% of this size.</source>
+        <target>觸發按鈕的直徑，單位為 px（預設值為 56）。動作泡泡為此尺寸的 80%。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenu.TriggerGlyph">
+        <source>Optional 24 × 24 stroked glyph drawn on the trigger button; defaults to `Plus` and turns 45 degrees when open so a plus becomes a close mark.</source>
+        <target>繪製於觸發按鈕上的選用 24 × 24 描邊圖示；預設為 `Plus`，開啟時旋轉 45 度化為關閉符號。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem">
+        <source>One action bubble of a `GooeyMenu`: a stroked glyph, a label pill (also its accessible name), an optional shortcut key and command. Set `IsVisible` to `false` to remove it from layout and navigation; set `IsEnabled` to `false` to keep its slot but make it inert.</source>
+        <target>`GooeyMenu` 中的單一動作泡泡，包含描邊圖示、標籤膠囊（同時作為無障礙名稱），以及選用的快捷鍵與命令。將 `IsVisible` 設為 `false` 可將其移出版面配置與導覽；將 `IsEnabled` 設為 `false` 則保留其位置但使其無法互動。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.Command">
+        <source>Command executed when the action is invoked.</source>
+        <target>啟用此動作時執行的命令。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.CommandParameter">
+        <source>Parameter passed to `Command`.</source>
+        <target>傳遞給 `Command` 的參數。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.Glyph">
+        <source>A 24 × 24 stroked Lucide glyph drawn inside the bubble (for example `ArcIcons.FileText`).</source>
+        <target>繪製於泡泡內的 24 × 24 描邊 Lucide 圖示（例如 `ArcIcons.FileText`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.Id">
+        <source>Application-defined identifier for this action; the menu does not read it.</source>
+        <target>由應用程式自訂的動作識別碼；選單本身不會讀取此值。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.IsDanger">
+        <source>Marks a destructive action (delete, remove): once emerged, its bubble takes the theme's danger color.</source>
+        <target>標記破壞性動作（如刪除、移除）：完全展開後其泡泡會套用佈景主題的危險色。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.IsEnabled">
+        <source>Whether the action can be invoked and focused by keyboard (default `true`).</source>
+        <target>此動作是否可被啟用與鍵盤聚焦（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.IsVisible">
+        <source>Whether the action occupies a bubble slot (default `true`); hidden items take no slot.</source>
+        <target>此動作是否佔用泡泡位置（預設值為 `true`）；隱藏項目不佔用位置。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.Label">
+        <source>Visible label shown in the floating pill and used as the action's accessible name.</source>
+        <target>顯示於浮動膠囊中並作為該動作無障礙名稱的可見標籤。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.Shortcut">
+        <source>Optional single-character keyboard shortcut shown beside the label and active while the menu is open (for example `"N"`).</source>
+        <target>顯示於標籤旁且在選單開啟期間生效的選用單字元鍵盤快捷鍵（例如 `"N"`）。</target>
+      </trans-unit>
+      <trans-unit id="GooeyMenuItem.Tag">
+        <source>Arbitrary data attached to the action; the menu does not read it.</source>
+        <target>附加於此動作的任意資料；選單本身不會讀取此值。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh">
+        <source>Interactive mesh gradient editor and live background renderer. Color points blend smoothly on a live canvas with film grain and a seamless 20-second Lissajous drift loop. In `Editor` mode, users drag points, double-click to add new points, scroll to adjust spread, recolor points or the base from a floating frosted-glass inspector, randomize with animated morphing, and export matching CSS or a 2400px PNG. In `Background` mode, renders edge-to-edge without chrome, ignores pointer input, hides from assistive technology, and smoothly blends live property updates.</source>
+        <target>互動式網格漸層編輯器與即時背景算繪元件。色彩節點在即時畫布上柔順融合，並結合底片顆粒質感與 20 秒無縫李薩如（Lissajous）漂移循環。於 `Editor` 模式中，使用者可拖曳節點、雙擊新增節點、滾輪調整擴散範圍、透過浮動霧面玻璃檢視器為節點或底色重新配色、以流暢變形動畫隨機生成配色，並匯出對應 CSS 或 2400px PNG。於 `Background` 模式中則無外框滿版算繪、忽略指標輸入、對輔助技術隱藏，並平滑融合即時屬性更新。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.AccentBrush">
+        <source>Brush used for the selection ring on active point handles and palette swatches (defaults to the theme accent).</source>
+        <target>作用中節點控制點與調色盤色票上選取外環使用的筆刷（預設使用佈景主題強調色）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.BaseColor">
+        <source>Base background color painted behind all gradient points (default `#F8EFE4`).</source>
+        <target>繪製於所有漸層節點後方的底層背景色（預設值為 `#F8EFE4`）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Changed">
+        <source>Raised after every saved design change (point drop, keyboard edit, color change, add/remove, grain, drift, or randomize).</source>
+        <target>每次完成並儲存設計變更（放下節點、鍵盤編輯、變更顏色、新增／移除節點、調整顆粒、漂移或隨機生成）後觸發。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Exported">
+        <source>Raised after Copy CSS or Save PNG produces its export payload.</source>
+        <target>執行複製 CSS 或儲存 PNG 並產生匯出資料後觸發。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Grain">
+        <source>Film grain intensity from 0 (none) to 1 (strongest; default 0.3).</source>
+        <target>底片顆粒強度，範圍為 0（無）至 1（最強；預設值為 0.3）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Hint">
+        <source>Help text displayed over the canvas until the first edit; set to an empty string to hide it.</source>
+        <target>在首次編輯前顯示於畫布上的提示文字；設為空字串可隱藏。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.IsAnimated">
+        <source>Whether the seamless 20-second Lissajous drift loop is enabled (default true).</source>
+        <target>是否啟用 20 秒無縫李薩如漂移循環動畫（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.IsPaused">
+        <source>Holds the drift loop on its current frame while keeping editing active (default false).</source>
+        <target>將漂移循環停格於目前影格，同時維持編輯功能啟用（預設值為 false）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Label">
+        <source>Accessible name of the mesh gradient editor group (default `"Gradient mesh"`).</source>
+        <target>網格漸層編輯器群組的無障礙名稱（預設值為 `"Gradient mesh"`）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.MaxPoints">
+        <source>Maximum number of points allowed in the mesh, clamped between 2 and 8 (default 8).</source>
+        <target>網格允許的最大節點數量，限制於 2 至 8 之間（預設值為 8）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Mode">
+        <source>Display mode: `Editor` (default) or `Background`.</source>
+        <target>顯示模式：`Editor`（預設值）或 `Background`。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Palette">
+        <source>Named swatches displayed in the floating glass inspector (defaults to nine swatches from Vermillion to Cream).</source>
+        <target>顯示於浮動玻璃檢視器中的具名色票集合（預設為從 Vermillion 到 Cream 的九個色票）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Points">
+        <source>Ordered color points painted from bottom to top. Defaults to five curated points (Ink, Iris, Vermillion, Apricot, Rose). Each point carries a color, normalized `X`/`Y` coordinates (0..1), and `Spread` (0.15..1.2).</source>
+        <target>由底至頂依序繪製的色彩節點集合，預設包含五個精選節點（Ink、Iris、Vermillion、Apricot、Rose）。每個節點包含顏色、正規化 `X`/`Y` 座標（0..1）與擴散值 `Spread`（0.15..1.2）。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.SelectedPointIndex">
+        <source>Index of the currently selected point (`0..Points.Count-1`), or `-1` when the base color is selected.</source>
+        <target>目前選取節點的索引（`0..Points.Count-1`）；選取底色時為 `-1`。</target>
+      </trans-unit>
+      <trans-unit id="GradientMesh.Speed">
+        <source>Multiplier for the drift loop speed (one loop takes 20 seconds at 1; 0 holds still; default 1).</source>
+        <target>漂移循環的速度倍率（設為 1 時每循環 20 秒；設為 0 時靜止；預設值為 1）。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard">
+        <source>An endless two-dimensional photo moodboard that pans infinitely in every direction with momentum physics, depth-driven parallax trailing, subtle velocity tilt, and a smooth shared-element spring morph that expands any photo to fill the frame and flies it back to its exact live slot on close.</source>
+        <target>無邊界的二維相片靈感牆，可朝任意方向無限平移並具動量物理慣性、深度驅動的視差拖曳感、細微速度傾斜，以及流暢的共用元素彈簧變形——點選任一相片即可展開填滿畫面，關閉時再精準飛回其原本的即時位置。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.CellHeight">
+        <source>Height of one cell slot in the infinite tiling grid, in pixels (default 220).</source>
+        <target>無限平鋪格線中單一儲存格的高度，單位為像素（預設值為 220）。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.CellWidth">
+        <source>Width of one cell slot in the infinite tiling grid, in pixels (default 200).</source>
+        <target>無限平鋪格線中單一儲存格的寬度，單位為像素（預設值為 200）。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.Friction">
+        <source>Per-60Hz-frame momentum retention factor while coasting after a drag fling (default 0.94; clamped to 0.5–0.995). Higher values glide farther before coming to rest.</source>
+        <target>拖曳甩動後滑行時每 60Hz 影格的動量保留係數（預設值為 0.94；限制於 0.5–0.995）。數值越高，停下前滑行得越遠。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.Gap">
+        <source>Minimum spacing between adjacent cells in both axes, in pixels (default 18).</source>
+        <target>相鄰儲存格在兩軸方向上的最小間距，單位為像素（預設值為 18）。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.IsZoomEnabled">
+        <source>Whether clicking or activating a photo expands it to fill the frame (default true).</source>
+        <target>點選或啟用相片時是否將其展開填滿畫面（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.ItemInvoked">
+        <source>Raised when the user activates an enabled photo tile via click, tap, Enter or Space.</source>
+        <target>使用者透過按一下、輕觸、Enter 或 Space 啟用已啟用的相片方塊時觸發。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.Items">
+        <source>The collection of `MoodboardItem` entries tiled infinitely across the canvas.</source>
+        <target>無限平鋪於畫布上的 `MoodboardItem` 項目集合。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.Label">
+        <source>Accessible name of the moodboard region (default "Moodboard").</source>
+        <target>靈感牆區域的無障礙名稱（預設值為 "Moodboard"）。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.SelectedItem">
+        <source>The currently expanded item, or null when viewing the board. Supports two-way binding.</source>
+        <target>目前展開檢視的項目；瀏覽整個看板時為 null。支援雙向繫結。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.SelectionChanged">
+        <source>Raised whenever `SelectedItem` changes, whether opened, switched or closed.</source>
+        <target>每當 `SelectedItem` 變更（無論開啟、切換或關閉）時觸發。</target>
+      </trans-unit>
+      <trans-unit id="InfiniteMoodboard.ShowCaptions">
+        <source>Whether the title and caption bar is displayed for the expanded photo (default true).</source>
+        <target>展開的相片是否顯示標題與圖說列（預設值為 true）。</target>
+      </trans-unit>
+      <trans-unit id="LensRange">
+        <source>A dual-thumb range input on a fine tick scale that magnifies like a dock under each thumb, with magnetic preset detents and floating value bubbles that trail on springs and fuse into one pill when they meet.</source>
+        <target>附帶精細刻度的雙滑塊範圍輸入元件：滑塊下方刻度會如 Dock 般放大，具備磁性預設停靠點，以及沿彈簧跟隨並在相遇時融合成單一膠囊的浮動數值氣泡。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.AccentBrush">
+        <source>Identifies the `AccentBrush` styled property.</source>
+        <target>識別 `AccentBrush` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.Label">
+        <source>Identifies the `Label` styled property.</source>
+        <target>識別 `Label` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.LargeStep">
+        <source>Identifies the `LargeStep` styled property.</source>
+        <target>識別 `LargeStep` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.MagnetRadius">
+        <source>Identifies the `MagnetRadius` styled property.</source>
+        <target>識別 `MagnetRadius` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.MaxThumbLabel">
+        <source>Identifies the `MaxThumbLabel` styled property.</source>
+        <target>識別 `MaxThumbLabel` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.Maximum">
+        <source>Identifies the `Maximum` styled property.</source>
+        <target>識別 `Maximum` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.MinStepsBetweenThumbs">
+        <source>Identifies the `MinStepsBetweenThumbs` styled property.</source>
+        <target>識別 `MinStepsBetweenThumbs` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.MinThumbLabel">
+        <source>Identifies the `MinThumbLabel` styled property.</source>
+        <target>識別 `MinThumbLabel` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.Minimum">
+        <source>Identifies the `Minimum` styled property.</source>
+        <target>識別 `Minimum` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.Presets">
+        <source>Identifies the `Presets` styled property.</source>
+        <target>識別 `Presets` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.RangeEnd">
+        <source>Identifies the `RangeEnd` styled property.</source>
+        <target>識別 `RangeEnd` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.RangeStart">
+        <source>Identifies the `RangeStart` styled property.</source>
+        <target>識別 `RangeStart` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.Step">
+        <source>Identifies the `Step` styled property.</source>
+        <target>識別 `Step` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.ValueChanged">
+        <source>Identifies the `ValueChanged` routed event.</source>
+        <target>識別 `ValueChanged` 路由事件。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.ValueCommitted">
+        <source>Identifies the `ValueCommitted` routed event.</source>
+        <target>識別 `ValueCommitted` 路由事件。</target>
+      </trans-unit>
+      <trans-unit id="LensRange.ValueFormatter">
+        <source>Identifies the `ValueFormatter` styled property.</source>
+        <target>識別 `ValueFormatter` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRangePreset">
+        <source>A named reference stop on a `LensRange` scale. A dragged thumb is magnetically drawn into the preset within `MagnetRadius` and takes its `Value` exactly (even when it sits between `Step` increments). Clicking or activating its label under the scale moves the nearest thumb directly to the preset.</source>
+        <target>`LensRange` 刻度上的具名參考停靠點。拖曳中的滑塊進入 `MagnetRadius` 範圍時會受磁力吸附並精確套用其 `Value`（即使位於 `Step` 步距之間）。點選或啟用刻度下方的標籤會將最近的滑塊直接移至該預設值。</target>
+      </trans-unit>
+      <trans-unit id="LensRangePreset.Label">
+        <source>Identifies the `Label` styled property.</source>
+        <target>識別 `Label` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LensRangePreset.Value">
+        <source>Identifies the `Value` styled property.</source>
+        <target>識別 `Value` 樣式屬性。</target>
+      </trans-unit>
+      <trans-unit id="LogoField">
+        <source>A customer logo wall in crisp brand colors that responds to the pointer like a magnetic field: logos smoothly part around the pointer (or keyboard focus) on damped springs, spring organically back into alignment when the pointer leaves, and open an inline overlay case study card from any selected logo.</source>
+        <target>呈現鮮明品牌色彩的客戶標誌牆，能如磁場般回應游標：標誌會沿阻尼彈簧在指標（或鍵盤焦點）周圍流暢分開，指標離開後自然彈回對齊位置，點選任一標誌即可原地展開內嵌案例研究卡片。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.CaseStudyClosed">
+        <source>Raised when an open case study card closes.</source>
+        <target>已開啟的案例研究卡片關閉時觸發。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.Columns">
+        <source>Fixed column count override, or `null` for responsive columns (6 on wide viewports, 4 below 760 px, 3 below 480 px).</source>
+        <target>固定欄數覆寫；設為 `null` 時採用響應式欄數（寬檢視區 6 欄、小於 760 px 為 4 欄、小於 480 px 為 3 欄）。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.Heading">
+        <source>Section display heading shown above the logo wall; `null` hides it.</source>
+        <target>顯示於標誌牆上方的區塊大標題；為 `null` 時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.IsCaseStudyOpen">
+        <source>Whether a case study card is currently open (read-only).</source>
+        <target>目前是否有開啟的案例研究卡片（唯讀）。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.ItemInvoked">
+        <source>Raised when a user activates a logo tile (click, tap, Enter or Space). Set `Cancel` to `true` to suppress opening the built-in card.</source>
+        <target>使用者啟用標誌方塊（按一下、輕觸、Enter 或 Space）時觸發。將 `Cancel` 設為 `true` 可取消開啟內建卡片。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.Items">
+        <source>The customer logos to display. When `null`, a curated set of fictional sample companies is shown.</source>
+        <target>要顯示的客戶標誌集合。為 `null` 時顯示精選虛構範例企業。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.Label">
+        <source>Accessible region name announced for the logo wall (default `"Customer logos"`).</source>
+        <target>標誌牆播報用的無障礙區域名稱（預設值為 `"Customer logos"`）。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.RepelRadius">
+        <source>Radius in pixels around the pointer within which neighboring logos magnetically part (default 220).</source>
+        <target>指標周圍讓鄰近標誌產生磁力排斥分開的半徑，單位為像素（預設值為 220）。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.RepelStrength">
+        <source>Maximum radial push distance in pixels at full proximity before pointer speed boost (default 34).</source>
+        <target>在計入指標速度加成前，最近距離下的最大徑向推開距離，單位為像素（預設值為 34）。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.SelectedItem">
+        <source>The currently selected brand whose case study card is open (two-way). Set to `null` to close.</source>
+        <target>目前開啟案例研究卡片的選取品牌（雙向繫結）；設為 `null` 可關閉卡片。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.SelectionChanged">
+        <source>Raised whenever `SelectedItem` changes (through user interaction or code).</source>
+        <target>每當 `SelectedItem` 變更（無論透過使用者互動或程式碼）時觸發。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.ShowBrandColors">
+        <source>Whether each logo renders in its own `BrandColor` (default `true`) or adapts to monochrome theme ink (`false`).</source>
+        <target>各標誌是否以自身的 `BrandColor` 算繪（預設值為 `true`），或改為單色佈景主題墨色（`false`）。</target>
+      </trans-unit>
+      <trans-unit id="LogoField.Subtitle">
+        <source>Supporting subtitle shown beneath `Heading`; `null` hides it.</source>
+        <target>顯示於 `Heading` 下方的輔助副標題；為 `null` 時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll">
+        <source>A large-type editorial manifesto whose words glide into place and illuminate sentence by sentence as the user scrolls or scrubs `Progress`, locking completed sentences into crisp ink while preserving marked accent phrases, and culminating in a calligraphic handwritten signature that draws itself along its stroke length. Place inside an ancestor `ScrollViewer` with `TracksScroll` enabled to drive progress automatically from scroll position (pinning the stage smoothly when the block is taller than the viewport), or use standalone with mouse wheel, keyboard arrows, interactive progress rail scrubbing, or two-way `Progress` binding.</source>
+        <target>大字體編輯宣言區塊：隨著使用者捲動或拖拉 `Progress`，文字會逐句滑入定位並點亮，將已閱讀完成的句子鎖定為清晰墨色並保留標記的強調詞組，最終以沿筆畫路徑自行繪出的手寫簽名作結。置於上層 `ScrollViewer` 並啟用 `TracksScroll` 時會自動隨捲動位置推進進度（當區塊高於檢視區時平滑釘選舞台）；亦可獨立搭配滑鼠滾輪、鍵盤方向鍵、互動式進度軌拖拉或雙向 `Progress` 繫結使用。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.ActiveSentenceChanged">
+        <source>Raised when `ActiveSentenceIndex` changes as the reader advances or jumps between sentences.</source>
+        <target>當讀者推進或跳轉句子導致 `ActiveSentenceIndex` 變更時觸發。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.ActiveSentenceIndex">
+        <source>The zero-based index of the currently active visible sentence, or `-1` when no sentences are visible.</source>
+        <target>目前作用中可見句子的零起始索引；無可見句子時為 `-1`。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.AuthorName">
+        <source>The signatory's name displayed beneath the drawn signature.</source>
+        <target>顯示於手繪簽名下方的簽署者姓名。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.AuthorRole">
+        <source>The signatory's role or organization displayed beneath `AuthorName`.</source>
+        <target>顯示於 `AuthorName` 下方的簽署者職稱或所屬組織。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.IsSignatureComplete">
+        <source>Whether the handwritten signature stroke has finished drawing.</source>
+        <target>手寫簽名筆畫是否已繪製完成。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.Label">
+        <source>Optional eyebrow label shown above the manifesto (default `"Manifesto"`); null or empty hides it.</source>
+        <target>顯示於宣言上方的選用眉標文字（預設值為 `"Manifesto"`）；為 null 或空字串時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.LockedSentenceCount">
+        <source>The number of visible sentences currently locked at full contrast.</source>
+        <target>目前已鎖定為完整對比度的可見句子數量。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.Progress">
+        <source>Reading progress from `0` (beginning) to `1` (all sentences locked and signature fully drawn). Supports two-way binding and can be driven either automatically by an ancestor `ScrollViewer` or controlled directly in previews, sliders and tests.</source>
+        <target>從 `0`（起點）到 `1`（所有句子皆已鎖定且簽名完整繪製）的閱讀進度。支援雙向繫結，可由上層 `ScrollViewer` 自動驅動，或於預覽、滑桿與測試中直接控制。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.Sentences">
+        <source>The sentences of the manifesto in reading order. When `null`, built-in sample editorial sentences are shown; an explicitly empty list renders an empty state.</source>
+        <target>依閱讀順序排列的宣言句子集合。為 `null` 時顯示內建範例編輯宣言；明確傳入空清單時則顯示空白狀態。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.ShowProgressRail">
+        <source>Whether the interactive vertical sentence progress rail is shown on the trailing edge (default `true`).</source>
+        <target>是否在尾端邊緣顯示互動式垂直句子進度軌（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.SignatureCompleted">
+        <source>Raised when the handwritten signature completes drawing (`IsSignatureComplete` becomes `true`).</source>
+        <target>手寫簽名繪製完成（`IsSignatureComplete` 變為 `true`）時觸發。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.SignaturePath">
+        <source>SVG path data (`M`, `L`, `C`, `S`, `Q`, `T`, `A`, `Z`) for the handwritten signature that draws progressively once the final sentence locks.</source>
+        <target>手寫簽名的 SVG 路徑資料（`M`、`L`、`C`、`S`、`Q`、`T`、`A`、`Z`），於最後一句鎖定後循序繪製。</target>
+      </trans-unit>
+      <trans-unit id="ManifestoScroll.TracksScroll">
+        <source>Whether an ancestor `ScrollViewer`'s scroll offset automatically drives `Progress` (default `true`). Set to `false` to drive `Progress` strictly via binding, rail or keyboard.</source>
+        <target>是否由上層 `ScrollViewer` 的捲動偏移自動驅動 `Progress`（預設值為 `true`）。設為 `false` 則僅透過繫結、進度軌或鍵盤控制 `Progress`。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap">
+        <source>A marketing block showing a company's global offices on a dotted world map shaded by real astronomical solar daylight, with pulsing beacons on open offices, live local clocks, curved arcs between cities, and a detail card that glides on a velocity-preserving spring from office to office.</source>
+        <target>在點陣世界地圖上呈現企業全球據點的行銷區塊，依真實天文日照繪製晝夜明暗，於營業中據點顯示脈動信標、即時當地時鐘與城市間的弧線，並附帶一張隨速度保留彈簧在各據點之間滑動的詳細資訊卡。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.AutoCycle">
+        <source>Whether the block automatically cycles selection across offices while idle under full motion (default `false`).</source>
+        <target>在完整動態模式下閒置時，是否自動於各據點間輪流切換選取（預設值為 `false`）。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.Heading">
+        <source>Section heading displayed above the map; null or empty hides it.</source>
+        <target>顯示於地圖上方的區塊標題；為 null 或空字串時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.OfficeInvoked">
+        <source>Raised when the user activates an office (action link, Enter/Space, or clicking the selected beacon).</source>
+        <target>使用者啟用據點（操作連結、Enter／Space 或點選已選取的信標）時觸發。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.Offices">
+        <source>The offices plotted on the map. When null, built-in global sample offices are displayed.</source>
+        <target>標記於地圖上的據點清單。為 null 時顯示內建的全球範例據點。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.OpenHourEnd">
+        <source>Local weekday hour (1–24, exclusive) when offices close (default `18`).</source>
+        <target>據點平日結束營業的當地小時（1–24，不含邊界；預設值為 `18`）。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.OpenHourStart">
+        <source>Local weekday hour (0–23, inclusive) when offices open (default `9`).</source>
+        <target>據點平日開始營業的當地小時（0–23，含邊界；預設值為 `9`）。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.OpenOfficeCount">
+        <source>Number of visible offices currently within weekday open hours.</source>
+        <target>目前處於平日營業時間內的可見據點數量。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.OpenSummaryText">
+        <source>Formatted live summary of open offices and team headcount shown in the header badge.</source>
+        <target>顯示於標頭徽章中的營業中據點與團隊人數即時格式化摘要。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.ReferenceTimeUtc">
+        <source>Optional fixed UTC timestamp used for solar daylight shading, local clocks, and open-hours status. Leave null to track the live UTC clock.</source>
+        <target>用於日照晝夜明暗、當地時鐘與營業狀態的選用固定 UTC 時間戳記；留空（null）則追蹤即時 UTC 時鐘。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.SelectedOffice">
+        <source>The currently selected visible office, or null when no office is selected.</source>
+        <target>目前選取的可見據點；未選取任何據點時為 null。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.SelectedOfficeId">
+        <source>Identifier of the currently selected office whose detail card is open (two-way); null closes the card.</source>
+        <target>目前開啟詳細資訊卡的選取據點識別碼（雙向繫結）；設為 null 可關閉卡片。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.SelectionChanged">
+        <source>Raised whenever the selected office changes (by user interaction or programmatically).</source>
+        <target>每當選取的據點變更（無論透過使用者互動或程式碼）時觸發。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.ShowArcs">
+        <source>Whether curved arcs connect the active office to sibling offices and animate between open cities (default `true`).</source>
+        <target>是否以弧線連接作用中據點與其他據點，並在營業中城市間播放動畫（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.ShowDaylight">
+        <source>Whether land dots are shaded by the real-time solar daylight terminator (default `true`).</source>
+        <target>是否依即時太陽日照晨昏線為陸地點陣著色明暗（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.ShowLocalTime">
+        <source>Whether live local times are shown on desktop markers and the detail card (default `true`).</source>
+        <target>是否在桌面標記與詳細資訊卡上顯示即時當地時間（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.Subtitle">
+        <source>Supporting subtitle displayed beneath `Heading`; null or empty hides it.</source>
+        <target>顯示於 `Heading` 下方的輔助副標題；為 null 或空字串時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="OfficesMap.TotalHeadcount">
+        <source>Sum of `Headcount` across visible offices.</source>
+        <target>所有可見據點的 `Headcount` 總和。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle">
+        <source>A skeuomorphic brushed-steel privacy switch drawn as a polished padlock (Arc Padlock toggle, design reference). Click, tap, press Space or Enter, use ArrowDown/ArrowUp, or drag the shackle vertically: locking swings the open shackle back into alignment with its hole until the latch catches and slams it into the body, bouncing and squashing the steel block, igniting the keyhole in the accent (or clear sapphire blue when the theme accent is neutral), sending an accent ring and metallic glint across the face, and rolling the label from `UnlockedLabel` ("Public") to `LockedLabel` ("Private"). Unlocking releases the spring so the shackle pops against its collar and swivels open on its long leg.</source>
+        <target>繪製為拋光髮絲紋精鋼掛鎖的擬物隱私切換開關（Arc 掛鎖開關設計參考）。支援點選、輕觸、按 Space 或 Enter、使用 ArrowDown／ArrowUp 或垂直拖曳鎖環：上鎖時敞開的鎖環會轉回對準鎖孔，卡榫咬合後重壓入鎖體並使鋼體微彈壓縮，鑰匙孔隨之點亮強調色（若佈景主題強調色為中性色則呈澄澈寶藍色），鎖面擴散強調光環與金屬反光，下方標籤由 `UnlockedLabel`（"Public"）捲動切換為 `LockedLabel`（"Private"）；解鎖時彈簧釋放，鎖環彈擊頸環並沿長腳旋轉開啟。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.AccentBrush">
+        <source>Color of the illuminated keyhole light and lock-impact ring. When null, uses the theme's accent (or a clear blue when the accent is neutral).</source>
+        <target>點亮鑰匙孔光暈與上鎖衝擊光環的顏色。為 null 時使用佈景主題強調色（若強調色為中性色則改用澄澈藍色）。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.IsLocked">
+        <source>Whether the padlock is currently locked (`true` = Private, `false` = Public). Two-way bindable.</source>
+        <target>掛鎖目前是否處於上鎖狀態（`true` = Private，`false` = Public）。支援雙向繫結。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.IsReadOnly">
+        <source>Prevents user interaction from changing `IsLocked` while keeping the control focusable; attempts rattle the padlock.</source>
+        <target>禁止使用者互動更改 `IsLocked` 同時保持元件可聚焦；嘗試操作時掛鎖會輕微晃動。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.Label">
+        <source>The accessible name of the switch. When null or empty, defaults to `LockedLabel` so screen readers announce it as "Private, switch, on/off".</source>
+        <target>開關的無障礙名稱。為 null 或空字串時預設採用 `LockedLabel`，讓螢幕閱讀器播報為「Private，開關，開啟／關閉」。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.LockedChanged">
+        <source>Raised whenever `IsLocked` changes.</source>
+        <target>每當 `IsLocked` 變更時觸發。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.LockedDescription">
+        <source>The description line shown under `LockedLabel` while locked. Set to an empty string to hide it.</source>
+        <target>上鎖狀態下顯示於 `LockedLabel` 下方的說明文字；設為空字串可隱藏。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.LockedLabel">
+        <source>The state word shown under the padlock while locked (default `"Private"`).</source>
+        <target>上鎖狀態下顯示於掛鎖下方的狀態字詞（預設值為 `"Private"`）。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.ShowLabel">
+        <source>Whether the rolling state word and description line are displayed below the padlock (default `true`).</source>
+        <target>是否在掛鎖下方顯示捲動狀態字詞與說明文字（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.Size">
+        <source>Width of the padlock body in pixels (default 132, clamped to 48..360). Automatically shrinks to at most 56% of narrow containers.</source>
+        <target>掛鎖本體的寬度，單位為像素（預設值為 132，限制於 48..360）。在狹窄容器中會自動縮至不超過容器寬度的 56%。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.Snapped">
+        <source>Raised at the physical snap moment: when the shackle lands inside the body (`IsLocked = true`) or strikes its collar on the way out (`IsLocked = false`). Ideal for synchronizing click audio or haptics.</source>
+        <target>於物理卡合瞬間觸發：鎖環落入鎖體內（`IsLocked = true`）或彈出撞擊頸環（`IsLocked = false`）時，非常適合同步點擊音效或觸覺回饋。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.UnlockedDescription">
+        <source>The description line shown under `UnlockedLabel` while unlocked. Set to an empty string to hide it.</source>
+        <target>解鎖狀態下顯示於 `UnlockedLabel` 下方的說明文字；設為空字串可隱藏。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.UnlockedLabel">
+        <source>The state word shown under the padlock while unlocked (default `"Public"`).</source>
+        <target>解鎖狀態下顯示於掛鎖下方的狀態字詞（預設值為 `"Public"`）。</target>
+      </trans-unit>
+      <trans-unit id="PadlockToggle.ValueChanged">
+        <source>Raised whenever `IsLocked` changes (Arc standard value-change event).</source>
+        <target>每當 `IsLocked` 變更時觸發（Arc 標準值變更事件）。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust">
+        <source>Shimmering, drifting particle dust that conceals text or media until tapped or activated (Arc Spoiler dust, design reference). While concealed, hundreds of fine motes drift and twinkle inside the rounded bounds and part around a mouse or pen pointer like sand. Tapping launches a radial shockwave from the touch point that blows the dust away as the content uncovers; tapping again settles fresh dust back over it.</source>
+        <target>以閃爍漂浮的微粒星塵遮蔽文字或媒體，點擊或啟用後即可揭曉內容（Arc 防雷星塵設計參考）。遮蔽時數百顆細微光塵在圓角範圍內飄移閃爍，並如細沙般在滑鼠或觸控筆游標周圍分開；輕觸後會自觸碰點發出徑向衝擊波吹散塵粒並顯露內容，再次點擊則重新覆上星塵。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.BlurRadius">
+        <source>Blur radius in pixels applied to concealed `Media` content and peak unblur radius during `Text` reveals (10 by default).</source>
+        <target>套用於已遮蔽 `Media` 內容的模糊半徑（單位為像素），亦為 `Text` 揭曉時的峰值去模糊半徑（預設值為 10）。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.Density">
+        <source>Multiplies how many dust grains cover the spoiler (effective range 0.25 to 2.0, about 0.4 to 1.6 recommended; 1.0 by default).</source>
+        <target>覆蓋防雷區域的塵粒數量倍率（有效範圍 0.25 至 2.0，建議約 0.4 至 1.6；預設值為 1.0）。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.Hint">
+        <source>Optional quiet hint caption (for example `"Tap to reveal"`) shown as a frosted pill over concealed dust and exposed as assistive help text. `null` by default for pure dust.</source>
+        <target>以霧面膠囊浮現於遮蔽星塵上方並作為輔助說明文字的選用低調提示（例如 `"Tap to reveal"`）。預設為 `null`，呈現純粹星塵效果。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.IsPaused">
+        <source>Freezes idle drift and twinkle while concealed (`false` by default). Reveals, hides and mouse/pen pointer stirring still animate the dust.</source>
+        <target>遮蔽時凍結待機飄移與閃爍動畫（預設值為 `false`）。揭曉、隱藏以及滑鼠／觸控筆攪動仍會帶動塵粒動畫。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.IsRevealed">
+        <source>Whether the spoiler content is revealed (`true`) or concealed under shimmering dust (`false`). Changing it from code plays the reveal or hide wave from the center under full motion. Two-way.</source>
+        <target>防雷內容目前為已揭曉（`true`）或遮蔽於閃爍星塵下（`false`）。於完整動態模式下由程式碼變更時，會自中心播放揭曉或遮蔽波動。支援雙向繫結。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.IsToggleable">
+        <source>Whether clicking, tapping or pressing Enter/Space on a revealed spoiler hides it again (`true` by default). When `false`, user activation only reveals the spoiler and leaves revealed content interactive; calling `Hide` still conceals it programmatically.</source>
+        <target>對已揭曉的防雷內容按一下、輕觸或按 Enter／Space 時是否再次隱藏（預設值為 `true`）。設為 `false` 時，使用者操作僅會揭曉內容並保留內部互動性；仍可透過呼叫 `Hide` 以程式碼隱藏。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.Label">
+        <source>Short description of what is hidden (for example `"door code"` or `"ending"`), used as `"Reveal &lt;label&gt;"` for the concealed accessible name and in polite live-region announcements.</source>
+        <target>隱藏內容的簡短描述（例如 `"door code"` 或 `"ending"`），用於遮蔽時的無障礙名稱 `"Reveal &lt;label&gt;"` 以及禮貌即時區域播報。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.MaskTint">
+        <source>Background tint (`Text`) or frosted veil fill (`Media`) covering concealed content. When `null`, uses the active theme's `SpoilerDust` veil tokens.</source>
+        <target>覆蓋遮蔽內容的背景著色（`Text`）或霧面紗層填滿色（`Media`）。為 `null` 時使用目前佈景主題的 `SpoilerDust` 紗層權杖。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.Mode">
+        <source>How the spoiler conceals its content: `Text` for inline or block words, or `Media` for photos and cards under a frosted veil.</source>
+        <target>防雷元件遮蔽內容的模式：`Text` 用於行內或區塊文字，`Media` 用於加上霧面紗層的相片與卡片。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.ParticleColor">
+        <source>Brush of the shimmering dust grains. When `null`, `Text` follows `Foreground` and `Media` uses luminous frost-contrast particles from the theme.</source>
+        <target>閃爍塵粒的筆刷。為 `null` 時，`Text` 跟隨 `Foreground`，`Media` 則使用佈景主題的微光霧面高對比微粒色。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.RevealedChanged">
+        <source>Raised whenever `IsRevealed` changes.</source>
+        <target>每當 `IsRevealed` 變更時觸發。</target>
+      </trans-unit>
+      <trans-unit id="SpoilerDust.Speed">
+        <source>Multiplies how fast the dust drifts and twinkles while concealed (0 freezes idle motion; 1.0 by default).</source>
+        <target>遮蔽時塵粒飄移與閃爍的速度倍率（設為 0 凍結待機動畫；預設值為 1.0）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText">
+        <source>Text whose letters ride a springy travelling wave on hover, viewport entry, or programmatic playback (Arc WaveText). Supports three physics variants: `Wave` (smooth travelling spring with directional tilt), `Bounce` (gravity hop with flight stretch and landing squash), and `Scatter` (deterministic upward scatter and spring return). Entering the text ripples across the whole line from the pointer letter; moving along it sends a short swell that follows the pointer or touch drag. Letters in flight tint in OKLab toward `WaveForeground` and settle back to `Foreground`. Drawn directly in one control with cached per-grapheme `TextLayout` instances and zero per-frame allocations on a Core `LiveLoop`. Screen readers receive the full plain `Text` once; reduced motion and motion off disable all wave motion and show static text at rest.</source>
+        <target>讓字元在滑鼠懸停、進入檢視區或程式觸發播放時乘著彈性行進波浪律動的文字元件（Arc WaveText）。支援三種物理變體：`Wave`（帶方向性傾斜的平滑行進彈簧波）、`Bounce`（具升空拉伸與落地壓縮的重力彈跳）與 `Scatter`（確定性向上散開並以彈簧歸位）。游標進入文字時會從該字元觸發橫跨整行的漣漪，沿文字移動則會跟隨指標或觸控拖曳掀起短波。躍起中的字元會在 OKLab 色彩空間漸變至 `WaveForeground`，落地後回復為 `Foreground`。單一元件直接繪製，快取逐字素的 `TextLayout` 執行個體，並在 Core `LiveLoop` 上達成每影格零配置。螢幕閱讀器僅會接收一次完整純文字 `Text`；減少動態與關閉動態時停用所有波浪動畫並顯示靜態文字。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Amplitude">
+        <source>Peak lift of a letter as a fraction of `FontSize` (Arc default: 0.4 em).</source>
+        <target>字元躍起的峰值高度，以 `FontSize` 的比例表示（Arc 預設值：0.4 em）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Delay">
+        <source>Wait before the in-view entrance sweep starts.</source>
+        <target>進入檢視區的入場掃過動畫開始前的等待時間。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.FontFamily">
+        <source>Font family of the text (from TextElement).</source>
+        <target>文字的字型系列（繼承自 TextElement）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.FontSize">
+        <source>Font size of the text in device-independent pixels (from TextElement).</source>
+        <target>文字的字級，單位為與裝置無關的像素（繼承自 TextElement）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.FontWeight">
+        <source>Font weight of the text (from TextElement).</source>
+        <target>文字的字重（繼承自 TextElement）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Foreground">
+        <source>Resting brush that paints the text (from TextElement).</source>
+        <target>繪製文字的靜止筆刷（繼承自 TextElement）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.IsPlaying">
+        <source>Defines the `IsPlaying` property.</source>
+        <target>定義 `IsPlaying` 屬性。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Leading">
+        <source>Line height as a multiple of `FontSize`.</source>
+        <target>以 `FontSize` 倍數表示的行高。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Level">
+        <source>Typography and heading level (Arc `as`, default `H2`).</source>
+        <target>排版與標題層級（對應 Arc `as`，預設值為 `H2`）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.MaxWidthInChars">
+        <source>Line length limit in "0" glyph widths; 0 disables the limit.</source>
+        <target>以「0」字形寬度計算的行長上限；設為 0 停用限制。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Stagger">
+        <source>Delay between neighbouring letters as the wave travels (Arc default: 32 ms).</source>
+        <target>波浪行進時相鄰字元之間的延遲時間（Arc 預設值：32 ms）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Text">
+        <source>The text to display and animate; words wrap as whole words and `\n` forces a line break.</source>
+        <target>要顯示並套用動畫的文字；單字以整字換行，`\n` 會強制換行。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Tracking">
+        <source>Letter spacing in em (display tracking for headings).</source>
+        <target>以 em 為單位的字距（用於標題的展示字距）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Trigger">
+        <source>What starts the wave motion (default `Both`: in-view sweep plus hover ripple).</source>
+        <target>觸發波浪動畫的條件（預設值為 `Both`：進入檢視區掃過加上懸停漣漪）。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.Variant">
+        <source>Physics style of the letter wave: `Wave`, `Bounce`, or `Scatter`.</source>
+        <target>字元波浪的物理風格：`Wave`、`Bounce` 或 `Scatter`。</target>
+      </trans-unit>
+      <trans-unit id="WaveText.WaveForeground">
+        <source>Brush a letter tints toward in OKLab at the peak of its travel, fading back to `Foreground` as it settles (Arc `color`, accent by default). Set to `null` or the same brush as `Foreground` to keep one color.</source>
+        <target>字元於躍起頂點時在 OKLab 中漸變趨近的筆刷，穩定後淡回 `Foreground`（對應 Arc `color`，預設為強調色）。設為 `null` 或與 `Foreground` 相同的筆刷可維持單一顏色。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi">
+        <source>A scroll-driven product tour section that flies a smooth logarithmic camera into a live product screen—from the full workspace overview into a chart panel, down to a single breakout data point, and across to the linked thread— with synchronized directional captions, a spotlight vignette, and clickable zoom-level pills at every stop.</source>
+        <target>由捲動驅動的產品導覽區塊，透過平滑對數攝影機運鏡飛入即時產品畫面——從完整工作區概覽拉近至圖表面板、深入單一突出的資料點，再平移至關聯討論串——每個停靠點皆搭配同步方向性圖說、聚光燈暈影與可點選的縮放層級膠囊按鈕。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.ActiveStop">
+        <source>Read-only reference to the currently active `ZoomIntoUiStop`, or `null` when none are visible.</source>
+        <target>目前作用中 `ZoomIntoUiStop` 的唯讀參照；無可見停靠點時為 `null`。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.ActiveStopChanged">
+        <source>Raised when the active zoom stop changes.</source>
+        <target>作用中的縮放停靠點變更時觸發。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.ActiveStopIndex">
+        <source>Read-only index of the currently active visible zoom stop.</source>
+        <target>目前作用中可見縮放停靠點的唯讀索引。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.CompactWidth">
+        <source>Width threshold below which the step pills move above the caption and stretch across (default `560`).</source>
+        <target>低於此寬度門檻時，步驟膠囊會移至圖說上方並橫向延展（預設值為 `560`）。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.CustomScreenContent">
+        <source>Optional custom UI surface to fly into instead of the built-in vector product dashboard.</source>
+        <target>用來取代內建向量產品儀表板的選用自訂 UI 畫面。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.Heading">
+        <source>Optional section heading displayed above the interactive stage; null or empty hides it.</source>
+        <target>顯示於互動舞台上方的選用區塊標題；為 null 或空字串時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.Label">
+        <source>Accessible label of the section and its focusable interactive stage region.</source>
+        <target>區塊與其可聚焦互動舞台區域的無障礙標籤。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.Progress">
+        <source>Normalized tour progress from `0` (first stop) to `1` (last stop), two-way bindable and driven automatically when `TracksScroll` is true.</source>
+        <target>從 `0`（首個停靠點）到 `1`（最後一個停靠點）的正規化導覽進度，支援雙向繫結，且在 `TracksScroll` 為 true 時自動由捲動驅動。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.SelectedIndex">
+        <source>Two-way index of the currently selected visible zoom stop.</source>
+        <target>目前選取的可見縮放停靠點索引（雙向繫結）。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.SelectionChanged">
+        <source>Raised when `SelectedIndex` changes to another zoom stop.</source>
+        <target>`SelectedIndex` 切換至其他縮放停靠點時觸發。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.ShowStepControls">
+        <source>Whether the clickable zoom-level step pills are shown (default `true`).</source>
+        <target>是否顯示可點選的縮放層級步驟膠囊按鈕（預設值為 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.Stops">
+        <source>The ordered zoom stops in the tour; when null or empty, curated sample stops are shown.</source>
+        <target>導覽中依序排列的縮放停靠點集合；為 null 或空集合時顯示精選範例停靠點。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.Subtitle">
+        <source>Optional supporting subtitle displayed beneath `Heading`; null or empty hides it.</source>
+        <target>顯示於 `Heading` 下方的選用輔助副標題；為 null 或空字串時隱藏。</target>
+      </trans-unit>
+      <trans-unit id="ZoomIntoUi.TracksScroll">
+        <source>Whether ancestor `ScrollViewer` scrolling and standalone wheel input automatically drive `Progress` (default `true`).</source>
+        <target>上層 `ScrollViewer` 捲動與獨立滑鼠滾輪輸入是否自動驅動 `Progress`（預設值為 `true`）。</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

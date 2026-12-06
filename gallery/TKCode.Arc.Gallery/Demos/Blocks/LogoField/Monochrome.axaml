@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.LogoFieldMonochromeDemo">
+    <arc:LogoField ShowBrandColors="False"
+                   Columns="4"
+                   Heading="Built for calm product teams"
+                   Subtitle="Monochrome marks follow the active theme ink while keeping magnetic parting and inline case studies." />
+</UserControl>

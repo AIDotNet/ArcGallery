@@ -40,6 +40,7 @@ public static partial class GalleryCatalog
             new("PasswordField", "Password field", "password-field", 3, "Capture sensitive text with a visible reveal control."),
             new("PasswordStrength", "Password strength", "password-strength", 6, "Show how strong a new password is while it is typed."),
             new("SearchField", "Search field", "search-field", 3, "A recognizable search entry point with clear affordances."),
+            new("SearchBox", "Search box", "search-box", 3, "A search field with a custom anchored popup panel that never steals keyboard focus while typing.", IsArc: false, AddedOn: "2026-12-06"),
             new("ExpandingSearch", "Expanding search", "expanding-search", 6, "An icon that morphs into a search field with results beneath it."),
             new("InlineEdit", "Inline edit", "inline-edit", 6, "Rename in place: the text becomes a field without moving."),
         ]),
@@ -79,6 +80,7 @@ public static partial class GalleryCatalog
             new("RangeHistogramSlider", "Range histogram slider", "range-histogram-slider", 7, "A price range over a live histogram of the data, lighting the bars inside the range and settling on bar edges.", AddedOn: "2026-11-09"),
             new("RulerSlider", "Ruler slider", "ruler-slider", 7, "A tape of ticks that slides under a fixed needle, with momentum, snapping, and a rolling readout.", AddedOn: "2026-11-09"),
             new("WindowRange", "Window range", "window-range", 7, "A movable window over a live area chart that you resize by its edges or fling to pan, with dates that roll as it moves.", IsArc: false, AddedOn: "2026-11-14"),
+            new("LensRange", "Lens range", "lens-range", 7, "A dual range on a fine scale that magnifies like a dock under each thumb, with magnetic presets and value bubbles that fuse into one pill when they meet.", IsArc: false, AddedOn: "2026-12-06"),
         ]),
         new("Pickers", "Pickers", "选取器",
         [
@@ -132,6 +134,9 @@ public static partial class GalleryCatalog
             new("ConfirmPopover", "Confirm popover", "confirm-popover", 0,
                 "A small question next to the button that asked it, for actions such as delete: focus starts on Cancel, Escape backs out, and the work can run before it closes.",
                 IsArc: false, AddedOn: "2026-11-09"),
+            new("SplashScreen", "Splash screen", "splash-screen", 0,
+                "A cross-platform launch screen overlay with brand content, status updates, progress, minimum duration, and configurable enter/exit transitions.",
+                IsArc: false, AddedOn: "2026-12-06"),
         ]),
         new("Messages", "Messages", "消息",
         [
@@ -214,6 +219,7 @@ public static partial class GalleryCatalog
             new("InViewTitle", "In-view title", "in-view-title", 3, "Bring a section title in as it scrolls into view."),
             new("TextMorph", "Text morph", "text-morph", 1, "Morph a label into its next state, letter by letter."),
             new("TextShimmer", "Text shimmer", "text-shimmer", 3, "Show ongoing work with a calm light across the words."),
+            new("WaveText", "Wave text", "wave-text", 3, "Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants.", AddedOn: "2026-12-06"),
         ]),
     ];
 }

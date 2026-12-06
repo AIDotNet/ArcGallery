@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.AuroraHeroCustomQueueDemo">
+    <StackPanel Spacing="12">
+        <Border CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                ClipToBounds="True"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                BorderBrush="{arc:ArcDesignTokenResource Border}">
+            <arc:AuroraHero x:Name="Hero"
+                            Title="Alerts routed in seconds"
+                            Description="Map production incidents to service owners automatically with zero manual dispatch."
+                            BadgeText="Incident routing · Service graph"
+                            PrimaryActionLabel="Connect repository"
+                            PrimaryDoneLabel="Repository linked"
+                            SecondaryActionLabel="Simulate incident"
+                            Footnote="Works with GitHub, GitLab and Linear."
+                            WindowTitle="Relay"
+                            WorkspaceName="Northwind"
+                            RoutedToday="12"
+                            IsTriageLive="False"
+                            AuroraIntensity="0.72" />
+        </Border>
+        <StackPanel Orientation="Horizontal"
+                    Spacing="10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+            <arc:Button x:Name="RouteButton"
+                        Content="Route next item"
+                        Variant="Secondary"
+                        Size="Small" />
+            <arc:Button x:Name="ResetButton"
+                        Content="Reset queue"
+                        Variant="Ghost"
+                        Size="Small" />
+            <TextBlock x:Name="Log"
+                       Text="Press Route next item or C to dispatch from the custom queue."
+                       VerticalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.GooeyMenuPreviewDemo">
+    <!-- Click the + trigger to bud out actions with metaball bridges; hover bubbles, press N/U/S/D, or switch direction. -->
+    <StackPanel Spacing="14" MaxWidth="600" HorizontalAlignment="Stretch">
+        <Border Height="360"
+                Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                BorderBrush="{arc:ArcDesignTokenResource Border}"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusSurface}"
+                ClipToBounds="False">
+            <Grid>
+                <Border Padding="12,8"
+                        Margin="16"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Background="{arc:ArcDesignTokenResource Surface}"
+                        BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}"
+                        BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                        CornerRadius="{arc:ArcDesignTokenResource RadiusPill}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <arc:ArcGlyph x:Name="LastGlyph"
+                                      Data="{x:Static arc:ArcIcons.Sparkles}"
+                                      Size="14"
+                                      Foreground="{arc:ArcDesignTokenResource Accent}"
+                                      VerticalAlignment="Center" />
+                        <TextBlock x:Name="LastActionText"
+                                   Text="Open the menu or press N, U, S, D"
+                                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                                   FontWeight="Medium"
+                                   Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <arc:GooeyMenu x:Name="Menu"
+                               Label="Quick actions"
+                               Direction="Up"
+                               LabelSide="Start"
+                               Size="54"
+                               Gap="14"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom"
+                               Margin="0,0,36,24">
+                    <arc:GooeyMenuItem Id="note"
+                                       Label="New note"
+                                       Glyph="{x:Static arc:ArcIcons.FilePlus}"
+                                       Shortcut="N" />
+                    <arc:GooeyMenuItem Id="upload"
+                                       Label="Upload file"
+                                       Glyph="{x:Static arc:ArcIcons.Upload}"
+                                       Shortcut="U" />
+                    <arc:GooeyMenuItem Id="share"
+                                       Label="Share link"
+                                       Glyph="{x:Static arc:ArcIcons.Share2}"
+                                       Shortcut="S" />
+                    <arc:GooeyMenuItem Id="delete"
+                                       Label="Delete draft"
+                                       Glyph="{x:Static arc:ArcIcons.Trash2}"
+                                       Shortcut="D"
+                                       IsDanger="True" />
+                </arc:GooeyMenu>
+            </Grid>
+        </Border>
+
+        <WrapPanel ItemsAlignment="Center" ItemSpacing="12" LineSpacing="10">
+            <arc:SegmentedControl x:Name="DirectionPicker"
+                                  AutomationProperties.Name="Menu direction"
+                                  SelectedValue="up">
+                <arc:SegmentedOption Value="up" Label="Up" />
+                <arc:SegmentedOption Value="down" Label="Down" />
+                <arc:SegmentedOption Value="left" Label="Left" />
+                <arc:SegmentedOption Value="right" Label="Right" />
+            </arc:SegmentedControl>
+            <arc:Button x:Name="ToggleMenuButton"
+                        Variant="Secondary"
+                        Size="Small"
+                        Content="Open menu" />
+        </WrapPanel>
+    </StackPanel>
+</UserControl>

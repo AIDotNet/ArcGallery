@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.FullScreenPanelPreviewDemo">
+    <arc:FullScreenPanel x:Name="Panel"
+                         Width="420"
+                         Height="200"
+                         HorizontalAlignment="Center">
+        <Border Background="{arc:ArcDesignTokenResource Surface}"
+                BorderBrush="{arc:ArcDesignTokenResource Border}"
+                BorderThickness="1"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                Padding="16">
+            <Grid RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                    <TextBlock Text="Analytics panel"
+                               VerticalAlignment="Center"
+                               FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                    <arc:Button x:Name="ToggleButton"
+                                Grid.Column="1"
+                                Variant="Secondary"
+                                Size="Small"
+                                Content="Expand" />
+                </Grid>
+                <Border Grid.Row="1"
+                        Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                        CornerRadius="{arc:ArcDesignTokenResource RadiusControl}"
+                        Padding="16">
+                    <TextBlock Text="Content keeps its visual state and bindings when expanded. Press Escape or click Restore to return."
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Foreground="{arc:ArcDesignTokenResource TextSecondary}" />
+                </Border>
+            </Grid>
+        </Border>
+    </arc:FullScreenPanel>
+</UserControl>

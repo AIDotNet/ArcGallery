@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.FooterMarqueeCustomBrandDemo">
+    <StackPanel Spacing="12">
+        <Border BorderBrush="{arc:ArcDesignTokenResource Border}"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                Background="{arc:ArcDesignTokenResource Background}"
+                ClipToBounds="True">
+            <arc:FooterMarquee x:Name="Footer"
+                               BorderThickness="0"
+                               Wordmark="SOLSTICE"
+                               Tagline="Design systems and runtime tools for calm desktop applications."
+                               Company="Solstice Systems"
+                               SeparatorText=" · "
+                               BaseSpeed="54"
+                               IsBackToTopVisible="False">
+                <arc:FooterMarquee.Location>
+                    <arc:FooterMarqueeLocation City="Tokyo" TimeZoneId="Asia/Tokyo" />
+                </arc:FooterMarquee.Location>
+            </arc:FooterMarquee>
+        </Border>
+        <TextBlock x:Name="Log"
+                   Text="Click any link or drag and fling the wordmark strip."
+                   HorizontalAlignment="Center"
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.LensRangeFusedBubblesDemo">
+    <Border MaxWidth="520"
+            Padding="20"
+            BorderThickness="1"
+            Background="{arc:ArcDesignTokenResource Surface}"
+            BorderBrush="{arc:ArcDesignTokenResource Border}"
+            CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+        <StackPanel Spacing="16">
+            <arc:LensRange x:Name="Band"
+                           Label="Target salary band"
+                           Minimum="40000"
+                           Maximum="160000"
+                           Step="2000"
+                           RangeStart="78000"
+                           RangeEnd="86000" />
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <arc:Button Content="Tight band (fused)"
+                            Variant="Secondary"
+                            Size="Small"
+                            Click="OnTightClick" />
+                <arc:Button Content="Wide band (split)"
+                            Variant="Secondary"
+                            Size="Small"
+                            Click="OnWideClick" />
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.PadlockToggleReadOnlyDemo">
+    <!-- A read-only padlock stays focusable and rattles when clicked or pressed; ShowLabel="False" keeps a compact footprint. -->
+    <WrapPanel HorizontalAlignment="Center"
+               ItemsAlignment="Center"
+               ItemSpacing="28"
+               LineSpacing="20">
+        <Border Padding="24,18"
+                Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+            <arc:PadlockToggle IsLocked="True"
+                               IsReadOnly="True"
+                               Size="104"
+                               LockedLabel="Org enforced"
+                               LockedDescription="Locked by workspace security policy" />
+        </Border>
+        <Border Padding="24,18"
+                Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}">
+            <StackPanel Spacing="10" HorizontalAlignment="Center">
+                <arc:PadlockToggle IsLocked="True"
+                                   ShowLabel="False"
+                                   Size="88"
+                                   Label="Vault privacy"
+                                   HorizontalAlignment="Center" />
+                <TextBlock Text="Compact (ShowLabel=False)"
+                           FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                           Foreground="{arc:ArcDesignTokenResource TextSecondary}"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </WrapPanel>
+</UserControl>

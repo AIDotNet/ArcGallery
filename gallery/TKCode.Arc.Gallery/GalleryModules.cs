@@ -33,6 +33,9 @@ public static class GalleryModules
     /// <summary>The AI Special components' assembly.</summary>
     public const string SpecialAiAssembly = "TKCode.Arc.Special.Ai";
 
+    /// <summary>The GradientMesh standalone component assembly.</summary>
+    public const string GradientMeshAssembly = "TKCode.Arc.GradientMesh";
+
     private static IGalleryAssemblyLoader? s_loader;
     private static Task<bool>? s_special;
     private static Func<Task<bool>>? s_mediaBackend;
@@ -172,7 +175,7 @@ public static class GalleryModules
 
     private static async Task<bool> LoadSpecialAsync(IGalleryAssemblyLoader loader)
     {
-        if (!await loader.LoadAsync(SpecialAssembly) || !await loader.LoadAsync(SpecialAiAssembly))
+        if (!await loader.LoadAsync(SpecialAssembly) || !await loader.LoadAsync(SpecialAiAssembly) || !await loader.LoadAsync(GradientMeshAssembly))
         {
             return false;
         }
@@ -183,5 +186,5 @@ public static class GalleryModules
     // Kept out of LoadSpecialAsync: the interpreter resolves what a method refers to when it first runs it, and the lambda here
     // calls the package registration in TKCode.Arc.Special, which may only be resolved once that assembly is loaded.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void EnableSpecial() => ArcRuntime.Current?.UsePackages(static arc => arc.UseArcSpecial().UseArcSpecialAi());
+    private static void EnableSpecial() => ArcRuntime.Current?.UsePackages(static arc => arc.UseArcSpecial().UseArcSpecialAi().UseArcGradientMesh());
 }
