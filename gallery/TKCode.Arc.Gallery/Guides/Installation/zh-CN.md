@@ -35,9 +35,9 @@ dotnet run
 ## 1. 添加包
 
 ```bash
-dotnet add package TKCode.Arc --version 1.3.2
-dotnet add package TKCode.Arc.Fonts --version 1.3.2           # 可选：Geist 与 Geist Mono
-dotnet add package TKCode.Arc.Icons.Lucide --version 1.3.2    # 可选：完整的 Lucide 图标集
+dotnet add package TKCode.Arc --version 1.3.3
+dotnet add package TKCode.Arc.Fonts --version 1.3.3           # 可选：Geist 与 Geist Mono
+dotnet add package TKCode.Arc.Icons.Lucide --version 1.3.3    # 可选：完整的 Lucide 图标集
 dotnet add package Avalonia.Fonts.Inter --version 12.2.1                 # 可选：正文使用的 Inter
 ```
 
@@ -45,9 +45,9 @@ dotnet add package Avalonia.Fonts.Inter --version 12.2.1                 # 可�
 
 ```xml
 <ItemGroup>
-    <PackageVersion Include="TKCode.Arc" Version="1.3.2" />
-    <PackageVersion Include="TKCode.Arc.Fonts" Version="1.3.2" />
-    <PackageVersion Include="TKCode.Arc.Icons.Lucide" Version="1.3.2" />
+    <PackageVersion Include="TKCode.Arc" Version="1.3.3" />
+    <PackageVersion Include="TKCode.Arc.Fonts" Version="1.3.3" />
+    <PackageVersion Include="TKCode.Arc.Icons.Lucide" Version="1.3.3" />
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.1" />
 </ItemGroup>
 ```
@@ -177,17 +177,17 @@ var save = new ArcButton { Content = "保存更改" };
 `TKCode.Arc.Blocks`（页面级区块）、`TKCode.Arc.AdvancedCharts`（`DataGrid`）和 `TKCode.Arc.Special`（AI 动画讲解）是独立的包。按需添加，并在 `UseArc(...)` 中注册：
 
 ```bash
-dotnet add package TKCode.Arc.Blocks --version 1.3.2
-dotnet add package TKCode.Arc.AdvancedCharts --version 1.3.2
-dotnet add package TKCode.Arc.Special --version 1.3.2
-dotnet add package TKCode.Arc.Workflow --version 1.3.2
-dotnet add package TKCode.Arc.Dock --version 1.3.2    # 可选：IDE 式停靠布局（UseArcDock()）
-dotnet add package TKCode.Arc.Ribbon --version 1.3.2    # 可选：Office 式功能区（UseArcRibbon()）
-dotnet add package TKCode.Arc.QrCode --version 1.3.2    # 可选：零依赖二维码（UseArcQrCode()）
-dotnet add package TKCode.Arc.GradientMesh --version 1.3.3-preview.12    # 可选：交互式网格渐变编辑器（UseArcGradientMesh()）
-dotnet add package TKCode.Arc.Themes.Pixel --version 1.3.2    # 可选：像素风主题（UseArcPixelTheme()）
-dotnet add package TKCode.Arc.Themes.Corners --version 1.3.2    # 可选：全局圆角风格（UseArcCorners()）
-dotnet add package TKCode.Arc.Mobile --version 1.3.2    # 可选：移动端控件，尚未在真机上验证（UseArcMobile()）
+dotnet add package TKCode.Arc.Blocks --version 1.3.3
+dotnet add package TKCode.Arc.AdvancedCharts --version 1.3.3
+dotnet add package TKCode.Arc.Special --version 1.3.3
+dotnet add package TKCode.Arc.Workflow --version 1.3.3
+dotnet add package TKCode.Arc.Dock --version 1.3.3    # 可选：IDE 式停靠布局（UseArcDock()）
+dotnet add package TKCode.Arc.Ribbon --version 1.3.3    # 可选：Office 式功能区（UseArcRibbon()）
+dotnet add package TKCode.Arc.QrCode --version 1.3.3    # 可选：零依赖二维码（UseArcQrCode()）
+dotnet add package TKCode.Arc.GradientMesh --version 1.3.3    # 可选：交互式网格渐变编辑器（UseArcGradientMesh()）
+dotnet add package TKCode.Arc.Themes.Pixel --version 1.3.3    # 可选：像素风主题（UseArcPixelTheme()）
+dotnet add package TKCode.Arc.Themes.Corners --version 1.3.3    # 可选：全局圆角风格（UseArcCorners()）
+dotnet add package TKCode.Arc.Mobile --version 1.3.3    # 可选：移动端控件，尚未在真机上验证（UseArcMobile()）
 ```
 
 ```csharp
@@ -210,9 +210,9 @@ dotnet add package TKCode.Arc.Mobile --version 1.3.2    # 可选：移动端控�
 `TKCode.Arc.Pdf`（`PdfViewer`）还需要一个渲染器：桌面上是带 PDFium 的 `TKCode.Arc.Pdf.Native`，单平台应用中约 7.5 MB；WebAssembly 中是带 pdf.js 的 `TKCode.Arc.Pdf.Browser`：
 
 ```bash
-dotnet add package TKCode.Arc.Pdf --version 1.3.2
-dotnet add package TKCode.Arc.Pdf.Native --version 1.3.2     # desktop
-dotnet add package TKCode.Arc.Pdf.Browser --version 1.3.2    # browser
+dotnet add package TKCode.Arc.Pdf --version 1.3.3
+dotnet add package TKCode.Arc.Pdf.Native --version 1.3.3     # desktop
+dotnet add package TKCode.Arc.Pdf.Browser --version 1.3.3    # browser
 ```
 
 ```csharp
@@ -227,9 +227,9 @@ await ArcPdfBrowser.UseAsync();                     // browser, before the app s
 `TKCode.Arc.Video`（`VideoPlayer`、`VideoSurface`）通过平台自带的播放器播放，由后端决定：桌面上是 `TKCode.Arc.Video.Native`（Media Foundation、AVFoundation 或 GStreamer，应用不需要附带编解码器），WebAssembly 中是 `TKCode.Arc.Video.Browser`：
 
 ```bash
-dotnet add package TKCode.Arc.Video --version 1.3.2
-dotnet add package TKCode.Arc.Video.Native --version 1.3.2     # desktop
-dotnet add package TKCode.Arc.Video.Browser --version 1.3.2    # browser
+dotnet add package TKCode.Arc.Video --version 1.3.3
+dotnet add package TKCode.Arc.Video.Native --version 1.3.3     # desktop
+dotnet add package TKCode.Arc.Video.Browser --version 1.3.3    # browser
 ```
 
 ```csharp

@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.FolderStackPreviewDemo">
+    <!-- Hover or click the folder to swing the frosted glass flap open and fan its photos into a hand of cards; click any file to fly it into a preview. -->
+    <StackPanel Spacing="{arc:ArcDesignTokenResource Space3}" MaxWidth="520" HorizontalAlignment="Stretch">
+        <arc:FolderStack x:Name="Folder"
+                         Label="Moodboard"
+                         Height="400" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{arc:ArcDesignTokenResource Space3}">
+            <TextBlock x:Name="StatusText"
+                       Grid.Column="0"
+                       Text="Hover or click the folder to fan its photos. Click any card to preview."
+                       FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap" />
+            <arc:Button x:Name="ToggleButton"
+                        Grid.Column="1"
+                        Content="Open folder"
+                        Variant="Ghost"
+                        Size="Small"
+                        Click="OnToggleFolder" />
+        </Grid>
+    </StackPanel>
+</UserControl>

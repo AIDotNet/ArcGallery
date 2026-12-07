@@ -46272,6 +46272,94 @@
         <source>Whether ancestor `ScrollViewer` scrolling and standalone wheel input automatically drive `Progress` (default `true`).</source>
         <target>是否由祖先 `ScrollViewer` 滚动及独立滚轮输入自动驱动 `Progress`（默认 `true`）。</target>
       </trans-unit>
+      <trans-unit id="FolderStack">
+        <source>A tactile folder with photos peeking over its frosted glass rim. Hovering or clicking swings the front flap open in 3D perspective while files fan out into an arc like a hand of cards; hovering or focusing a card lifts it and nudges its neighbours apart; clicking a card flies it to the centre into a blurred preview while the remaining cards tuck back into the folder.</source>
+        <target>带磨砂玻璃前盖、边缘露出照片的交互式文件夹。悬停或点击时前盖以 3D 透视向前翻开，文件扇形展开如同一手纸牌；悬停或聚焦卡片将其抬起并推开相邻卡片；点击卡片飞出至中央进行模糊遮罩预览，其余卡片收回文件夹内。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.CloseLabel">
+        <source>Accessible label for the preview close button (default "Close preview").</source>
+        <target>预览关闭按钮的无障碍标签（默认 "Close preview"）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.CountFormat">
+        <source>Format string for the total file count shown under the folder (default "{0} files").</source>
+        <target>显示在文件夹下方的文件总数格式字符串（默认 "{0} files"）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.IsOpen">
+        <source>Whether the folder flap is open and its files are fanned out. Supports two-way binding.</source>
+        <target>文件夹前盖是否打开并将文件扇形展开。支持双向绑定。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.ItemInvoked">
+        <source>Raised when the user activates an enabled file card via click, tap, Enter or Space.</source>
+        <target>当用户通过点击、轻触、Enter 或 Space 激活已启用的文件卡片时引发。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.Items">
+        <source>The files written inline in XAML, used while `ItemsSource` is null.</source>
+        <target>在 XAML 中直接声明的文件集合，当 `ItemsSource` 为 null 时使用。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.ItemsSource">
+        <source>Bound collection of files (`FolderStackItem`s, `ImageSource`s, `Uri`s or strings). Takes precedence over `Items` and follows `INotifyCollectionChanged` while attached.</source>
+        <target>绑定的文件集合（可为 `FolderStackItem`、`ImageSource`、`Uri` 或字符串）。优先级高于 `Items`，并在挂载期间响应 `INotifyCollectionChanged`。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.Label">
+        <source>Folder name displayed under the folder and used for its accessible name (default "Folder").</source>
+        <target>显示在文件夹下方并用于无障碍名称的文件夹标题（默认 "Folder"）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.MaxVisible">
+        <source>Maximum number of visible files fanned at once (default 5; clamped to 1–12). The label counts all visible files.</source>
+        <target>一次最多扇形展开的可见文件数（默认 5，范围 1–12）。标签仍统计所有可见文件。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.OpenChanged">
+        <source>Raised whenever `IsOpen` changes, whether by hover, click, keyboard or code.</source>
+        <target>每当 `IsOpen` 改变时引发（无论是悬停、点击、键盘还是代码触发）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.OpenOnHover">
+        <source>Whether hovering a mouse pointer over the folder opens it and leaving the stage closes it, unless pinned open by a click (default true). Touch and keyboard always toggle via click/activation.</source>
+        <target>是否在鼠标悬停到文件夹上时自动展开、移出舞台时收起，除非已通过点击固定打开（默认 true）。触控与键盘始终通过点击/激活切换。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.PreviewLabelFormat">
+        <source>Accessible name format for each file card button; {0} is the file title (default "Preview {0}").</source>
+        <target>每张文件卡片按钮的无障碍名称格式；{0} 为文件标题（默认 "Preview {0}"）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.SelectedItem">
+        <source>The file currently open in the fly-out preview, or null. Supports two-way binding.</source>
+        <target>当前处于飞出预览状态的文件，未预览时为 null。支持双向绑定。</target>
+      </trans-unit>
+      <trans-unit id="FolderStack.SelectionChanged">
+        <source>Raised whenever `SelectedItem` changes (a file opens in preview or the preview closes).</source>
+        <target>每当 `SelectedItem` 改变时引发（打开文件预览或关闭预览）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem">
+        <source>One file card inside a `FolderStack`.</source>
+        <target>`FolderStack` 中的一张文件卡片。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem.AccentColor">
+        <source>Optional accent tint for the built-in placeholder artwork shown when `ImageSource` is null or loading.</source>
+        <target>当 `ImageSource` 为 null 或正在加载时内置占位构图的可选强调色。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem.Alt">
+        <source>Accessible description of the image, also used as fallback caption when `Title` is null.</source>
+        <target>图像的无障碍描述，同时在 `Title` 为 null 时作为备用标题。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem.Id">
+        <source>Optional stable identifier for the file.</source>
+        <target>文件的可选稳定标识符。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem.ImageSource">
+        <source>The image displayed on the card. When null or while loading, a soft editorial gradient derived from `AccentColor` and the active theme is shown.</source>
+        <target>卡片上显示的图像。为 null 或加载中时显示由 `AccentColor` 与当前主题派生的柔和编辑式渐变。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem.IsEnabled">
+        <source>Whether the file card can be focused, hovered for lift, and opened in preview (default true).</source>
+        <target>文件卡片是否可聚焦、悬停抬起及打开预览（默认 true）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem.IsVisible">
+        <source>Whether the file is counted and eligible to be fanned from the folder (default true).</source>
+        <target>文件是否计入总数并参与文件夹扇形展开（默认 true）。</target>
+      </trans-unit>
+      <trans-unit id="FolderStackItem.Title">
+        <source>Short file name or title shown under the fly-out preview and announced by assistive technology.</source>
+        <target>显示在飞出预览下方并供辅助技术朗读的简短文件名或标题。</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

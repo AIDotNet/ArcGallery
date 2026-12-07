@@ -371,6 +371,9 @@ public static partial class GalleryCatalog
             new("GradientMesh", "Gradient mesh", "gradient-mesh", 0,
                 "A live mesh gradient editor and background renderer: drag colour points, tune spread and grain, drift seamlessly, and export as CSS or a 2400px PNG.",
                 IsArc: false, AddedOn: "2026-12-06"),
+            new("FolderStack", "Folder stack", "folder-stack", 0,
+                "A folder that falls open and fans its photos out like a hand of cards, with a fly-out preview.",
+                IsArc: false, AddedOn: "2026-12-07"),
         ], IsArc: false),
         new("AudioVideo", "Audio and video", "音频与视频",
         [

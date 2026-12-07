@@ -9,6 +9,21 @@ TKCode.Arc 的所有重要变更，最新的在前。版本遵循[语义化版�
 
 每次发布附带的 NuGet 包：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）、`TKCode.Arc.QrCode`（1.3.2-preview.8 起）、`TKCode.Arc.Monarch`、`TKCode.Arc.DataGrid`、`TKCode.Arc.RichTextEditor`、`TKCode.Arc.Special.Ai`、`TKCode.Arc.Blocks.Core`、`TKCode.Arc.Blocks.App`、`TKCode.Arc.Blocks.Ai`、`TKCode.Arc.Blocks.Analytics`、`TKCode.Arc.Blocks.Screens` 和 `TKCode.Arc.Blocks.Marketing`（1.3.3-preview.11 起）、`TKCode.Arc.GradientMesh`（1.3.3-preview.12 起）。此外还有跟随主版本发布的预览包：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
 
+## 1.3.3（2026-12-07）
+
+1.3.3 稳定版，汇总 `1.3.3-preview.1` 至 `1.3.3-preview.13`，并包含全新的 `FolderStack` 组件以及覆盖所有包的分配、内存与视觉树生命周期优化。自 `1.3.3-preview.13` 起无现有公共 API 变更。
+
+### 亮点
+
+- **模块化拆包**：10 个新的独立包——`TKCode.Arc.Monarch`、`TKCode.Arc.DataGrid`、`TKCode.Arc.RichTextEditor`、`TKCode.Arc.Special.Ai`、`TKCode.Arc.Blocks.Core`、`TKCode.Arc.Blocks.App`、`TKCode.Arc.Blocks.Ai`、`TKCode.Arc.Blocks.Analytics`、`TKCode.Arc.Blocks.Screens` 与 `TKCode.Arc.Blocks.Marketing`——外加独立的 `TKCode.Arc.GradientMesh` 包，应用只需引用（并分发）用到的部分。
+- **裁剪安全的按需与自动注册**：源生成器产出逐组件（`Use<Component>()`）与逐分类（`Use<Category>()`）注册方法并自动解析跨包依赖，配合应用侧 `<ArcAutoRegister>true</ArcAutoRegister>` / `UseArcAuto()` 扫描——实测裁剪后 Arc DLL 减少 90.6%，NativeAOT 可执行文件缩小 76.6%。
+- **新组件**：17 个 uiarc.dev 组件（`WaveText`、`LensRange`、`ChordDiagram`、`Beeswarm`、`PadlockToggle`、`DotMatrixLoader`、`GooeyMenu`、`SpoilerDust`、`GestureOnboarding`、`InfiniteMoodboard`、`OfficesMap`、`ManifestoScroll`、`ZoomIntoUi`、`AuroraHero`、`LogoField`、`FooterMarquee`、`GradientMesh`）、`FolderStack`、`SearchBox`、`SplashScreen`、`FullScreenPanel` 与窗口全屏、`ArcSmoothScroll`，以及内置中国农历与二十四节气的日历日期装饰。
+- **全面采用 Monarch 高亮**：代码高亮切换到 Arc 自有的 Monarch 分词器（不再使用 TextMate）：流式高亮平均快 7.7 倍，分配约为十分之一，首个块快 6 倍，且无原生库依赖。
+- **代码编辑器**：光标、选区、撤销/重做与查找 API，以及开箱即用的 LSP 语义高亮。
+- **Graphics3D**：斜角 PBR 卡片几何、程序化影棚柔光箱环境、HiDPI 渲染缩放，以及 WebAssembly 上的零拷贝 GPU 回读呈现。
+- **C# 15 / .NET 11**：紧凑的令牌描述符生成、`net11.0` 原生 Zstandard，以及可选启用的 Runtime Async（`<ArcRuntimeAsync>true</ArcRuntimeAsync>`；默认关闭，使 `net11.0` 库可在基于 Mono 的 WebAssembly 上运行）。
+- **内存与分配**：覆盖全库的优化——fire-and-forget 动画不再分配完成 Task、主题资源字典共享、平滑滚动禁用时零开销、懒加载的 Spinner 动画循环、Lucide 几何缓存、流式图像加载，以及渲染密集控件中的不可变画笔与池化可视元素。
+
 ## 1.3.3-preview.13（2026-12-07）
 
 紧急修复预览版：将 `net11.0` 构建上的 .NET 11 Runtime Async（`runtime-async=on`）改为默认关闭、按需开启（`<ArcRuntimeAsync>true</ArcRuntimeAsync>`），修复 `net11.0` 库程序集在 WebAssembly（`net11.0-browser`）等 Mono 运行时目标上调用异步方法崩溃的问题。安装时使用 `--version 1.3.3-preview.13`（或 `--prerelease`）。
