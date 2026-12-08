@@ -304,4 +304,36 @@ public class GalleryDemosTests
             window.Close();
         }
     }
+
+    [AvaloniaFact]
+    public async Task SplashScreen_Page_Renders_At_Narrow_Width_And_Replay_Shows_Overlay()
+    {
+        var (page, window) = await OpenDocsPage("SplashScreen", width: 800);
+        try
+        {
+            var demo = Demos(page).Single();
+            var view = demo.View.ShouldNotBeNull();
+            var button = view.FindControl<Button>("ReplayButton").ShouldNotBeNull();
+            var splash = view.FindControl<SplashScreen>("Splash").ShouldNotBeNull();
+
+            var label = button.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault();
+            label.ShouldNotBeNull();
+            label.Text.ShouldBe("Replay splash");
+            splash.IsOpen.ShouldBeFalse();
+            splash.IsVisible.ShouldBeFalse();
+
+            TKCode.Arc.Motion.ArcMotion.SetLevel(window, TKCode.Arc.Motion.ArcMotionLevel.Full);
+            Click(window, button);
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Dispatcher.UIThread.RunJobs();
+
+            splash.IsOpen.ShouldBeTrue();
+            splash.IsVisible.ShouldBeTrue();
+            splash.Opacity.ShouldBe(1.0, 1e-6);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
 }
