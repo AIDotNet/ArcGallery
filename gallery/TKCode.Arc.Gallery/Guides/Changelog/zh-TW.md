@@ -1,6 +1,6 @@
 ---
 title: 更新日誌
-source-hash: 3fa70407e78f
+source-hash: 9e765f87ab2d
 ---
 
 # 更新日誌
@@ -8,6 +8,19 @@ source-hash: 3fa70407e78f
 TKCode.Arc 的所有重要變更，最新的在前。版本遵循[語意化版本](https://semver.org/)。從 1.0.0 起，破壞性 API 變更只在新的主版本中出現；更早的 `-preview` 版本在各發行版本之間可能變更 API。同一份清單也保存在儲存庫的 `CHANGELOG.md` 中。
 
 每次發行附帶的 NuGet 套件：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）、`TKCode.Arc.QrCode`（1.3.2-preview.8 起）、`TKCode.Arc.Monarch`、`TKCode.Arc.DataGrid`、`TKCode.Arc.RichTextEditor`、`TKCode.Arc.Special.Ai`、`TKCode.Arc.Blocks.Core`、`TKCode.Arc.Blocks.App`、`TKCode.Arc.Blocks.Ai`、`TKCode.Arc.Blocks.Analytics`、`TKCode.Arc.Blocks.Screens` 和 `TKCode.Arc.Blocks.Marketing`（1.3.3-preview.11 起）、`TKCode.Arc.GradientMesh`（1.3.3-preview.12 起）。此外還有跟隨主版本發行的預覽套件：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
+
+## 1.3.4-preview.1（2026-12-09）
+
+修補預覽版：在 `TKCode.Arc.Special` 中新增互動式 `ServerRack` 伺服器機架元件，並帶來 `FolderStack` 彈簧預先計算、點陣圖快取與增量屬性更新效能最佳化。現有公開 API 無破壞性變更。安裝時使用 `--version 1.3.4-preview.1`（或 `--prerelease`）。
+
+### 新增
+
+- **特色動效元件（`TKCode.Arc.Special`）**：
+  - `ServerRack`（`Data`）：擬物髮絲紋金屬 1U/2U 伺服器機架狀態檢視（`ServerRackUnit`、`ServerRackUnitKind.Server`/`Switch`/`Storage`、`ServerRackUnitStatus`），包含程序化髮絲紋鋁與粉末噴塗材質、指標跟隨／閒置漂移高光、隨負載泊松閃爍的活動指示燈、2U 六邊形沖孔網罩後旋轉風扇、24 埠交換器連接埠燈、12 槽位儲存燈、嵌入式發光 LCD 讀數、240 Hz 硬止擋彈簧抽屜與橡皮筋拖曳物理、三層伸縮滾珠導軌及卡榫閃光、隨展開退出的滾花手轉螺絲、整座機架撞擊微晃與緩衝、深色玻璃頂蓋螢幕與 3 路 Catmull-Rom 即時捲動折線圖（CPU、記憶體、網路）、完整電源重啟週期與恢復光環／掃光／綠色波浪慶祝動效，以及完整鍵盤導覽與無障礙即時播報（`UseServerRack()`）。
+
+### 效能
+
+- `FolderStack`（`TKCode.Arc.Special`）：靜態預先計算物理彈簧常數、零配置幾何投影與影格迴圈熱路徑、使用點陣圖快取最佳化卡片陰影與翻蓋表面並移除多餘邊框包裝、支援清單項目屬性增量更新而不喚醒動效，以及預覽過渡期間精細控制遮罩的動態合成生命週期。
 
 ## 1.3.3（2026-12-07）
 

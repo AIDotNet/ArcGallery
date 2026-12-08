@@ -401,6 +401,9 @@ public static partial class GalleryCatalog
             new("DateReel", "Date reel", "date-reel", 0,
                 "A date picker of turning wheels for day, month and year: flick a wheel and it coasts, then comes to rest on a row.",
                 IsArc: false, AddedOn: "2026-11-09"),
+            new("ServerRack", "Server rack", "server-rack", 0,
+                "An infrastructure status view drawn as a rack of brushed metal servers whose activity lights blink with live load. Click or drag a unit and it slides out on telescopic rails, showing live CPU, memory and network sparklines on its lid.",
+                IsArc: false, AddedOn: "2026-12-08"),
         ], IsArc: false),
         new("Type", "Type", "文字",
         [

@@ -46360,6 +46360,126 @@
         <source>Short file name or title shown under the fly-out preview and announced by assistive technology.</source>
         <target>显示在飞出预览下方并供辅助技术朗读的简短文件名或标题。</target>
       </trans-unit>
+      <trans-unit id="ServerRack">
+        <source>An infrastructure status view drawn as a rack of brushed metal 1U and 2U units: servers with vents or spinning fans behind hex grilles, a top-of-rack switch with port lights, and a storage shelf with drive lights.</source>
+        <target>以拉丝金属 1U 和 2U 设备机架呈现的基础设施状态视图：带散热槽或六边形网罩风扇的服务器、带端口指示灯的机架顶部交换机，以及带硬盘指示灯的存储柜。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.AccentBrush">
+        <source>Optional brush overriding the color of activity lights, LCD readouts and sparklines. Defaults to the theme's first chart series color.</source>
+        <target>覆盖活动指示灯、LCD 读数与迷你折线图颜色的可选画刷。默认使用主题的第一个图表系列颜色。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.AutoOpenFault">
+        <source>When true and neither `OpenUnitId` nor `DefaultOpenUnitId` is set, automatically opens the first faulty unit on entrance. Default true.</source>
+        <target>为 true 且未设置 `OpenUnitId` 或 `DefaultOpenUnitId` 时，首次进入视口后自动滑出第一台故障设备。默认 true。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.DefaultOpenUnitId">
+        <source>Identifier of the unit that slides out automatically shortly after the rack enters view when `OpenUnitId` has not been set. When null and `AutoOpenFault` is true, the first unit in error opens automatically.</source>
+        <target>未设置 `OpenUnitId` 时，在机架进入视口片刻后自动滑出的设备标识符。为 null 且 `AutoOpenFault` 为 true 时自动打开第一台故障设备。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.HintText">
+        <source>Instructional caption shown below the rack stage. Set empty or null to hide.</source>
+        <target>显示在机架舞台下方的操作提示文案。设为空字符串或 null 可隐藏。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.IsPaused">
+        <source>Freezes the telemetry on its current frame while drawers, drags and power cycles remain interactive. Default false.</source>
+        <target>将遥测动画定格在当前帧，抽屉开关、拖动与电源重启仍可正常交互。默认 false。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.ItemsSource">
+        <source>Optional enumerable source of rack units. When null and `Units` is empty, eight sample units are shown.</source>
+        <target>可选的机架设备枚举数据源。当为 null 且 `Units` 为空时，显示八台示例设备。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.Label">
+        <source>Accessible name of the rack group. Defaults to `Title`.</source>
+        <target>机架分组的无障碍名称。默认取 `Title`。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.Location">
+        <source>Site line shown under `Title`; the total rack height in U is appended automatically. Set empty or null to hide.</source>
+        <target>显示在 `Title` 下方的机房位置说明；末尾自动附加机架总 U 数。设为空字符串或 null 可隐藏。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.OpenUnitChanged">
+        <source>Raised when a unit drawer opens, switches, or closes.</source>
+        <target>当设备抽屉打开、切换或关闭时触发。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.OpenUnitId">
+        <source>Identifier of the currently open drawer, or null when all units are closed.</source>
+        <target>当前展开抽屉的设备标识符；所有设备都关闭时为 null。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.PowerCycleRequested">
+        <source>Raised when a power cycle starts from a faceplate button, lid button, or `PowerCycle`.</source>
+        <target>当通过面板电源键、顶盖按钮或 `PowerCycle` 启动电源重启时触发。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.RestartDuration">
+        <source>Length of the simulated power cycle: shutdown, off, lamp test and boot. Default 2800 ms.</source>
+        <target>模拟电源重启的总时长：关机、断电、全灯自检与启动。默认 2800 毫秒。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.Speed">
+        <source>Multiplies the simulated telemetry: blink rates, fan speed and sparkline scroll. Drawers and restarts keep their own pace. Default 1.</source>
+        <target>模拟遥测的时间倍率：影响闪烁频率、风扇转速与迷你图滚动；抽屉与重启保持各自节奏。默认 1。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.Title">
+        <source>Rack name shown as the card heading. Default `"Rack B4"`.</source>
+        <target>显示在卡片顶部的机架名称。默认 `"Rack B4"`。</target>
+      </trans-unit>
+      <trans-unit id="ServerRack.UnitStatusChanged">
+        <source>Raised when a unit starts restarting or comes back online.</source>
+        <target>当设备开始重启或恢复在线时触发。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit">
+        <source>One rack-mounted device in a `ServerRack` (a 1U or 2U server, top-of-rack switch, or storage shelf).</source>
+        <target>`ServerRack` 中的一台机架设备（1U 或 2U 服务器、机架顶部交换机或存储柜）。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Id">
+        <source>Unique identifier of the unit within the rack. Falls back to `Name` when empty.</source>
+        <target>设备在机架内的唯一标识符。为空时回退使用 `Name`。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Issue">
+        <source>Fault summary displayed on the lid when `Status` is `Error`.</source>
+        <target>`Status` 为 `Error` 时显示在顶盖屏幕上的故障摘要。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Kind">
+        <source>Hardware faceplate layout: server, switch or storage shelf. Default `Server`.</source>
+        <target>硬件面板样式：服务器、交换机或存储柜。默认 `Server`。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Load">
+        <source>Typical CPU load from 0 to 1. Default 0.4.</source>
+        <target>典型 CPU 负载（0 到 1）。默认 0.4。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Memory">
+        <source>Typical memory utilization from 0 to 1. Default 0.5.</source>
+        <target>典型内存占用率（0 到 1）。默认 0.5。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Name">
+        <source>Short hostname displayed on the faceplate, such as `api-03`.</source>
+        <target>显示在面板上的简短主机名，例如 `api-03`。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Network">
+        <source>Typical network throughput in Gb/s. Default 2.0.</source>
+        <target>典型网络吞吐量（Gb/s）。默认 2.0。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Role">
+        <source>Short description of the unit's job, shown under `Name`.</source>
+        <target>显示在 `Name` 下方的设备角色简述。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Size">
+        <source>Rack height in U: `1` (1U) or `2` (2U). Default `1`.</source>
+        <target>设备占用的机架高度：`1`（1U）或 `2`（2U）。默认 `1`。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.Status">
+        <source>Current reported status of the unit. Set to `Error` to raise a fault.</source>
+        <target>设备当前上报状态。设为 `Error` 可触发故障。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnit.UptimeDays">
+        <source>Initial uptime in days when the rack first mounts. Default 30.</source>
+        <target>机架首次挂载时的初始连续运行天数。默认 30。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnitKind">
+        <source>Hardware faceplate type of a unit in a `ServerRack`.</source>
+        <target>`ServerRack` 中设备的硬件面板类型。</target>
+      </trans-unit>
+      <trans-unit id="ServerRackUnitStatus">
+        <source>Operational health state of a unit in a `ServerRack`.</source>
+        <target>`ServerRack` 中设备的运行健康状态。</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

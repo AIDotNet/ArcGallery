@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.ServerRackPreviewDemo">
+    <!-- Click or drag any unit down to slide it out on telescopic rails; press its power button or Power cycle to restart it. -->
+    <StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Stretch">
+        <arc:ServerRack x:Name="Rack" UnitStatusChanged="OnUnitStatusChanged" />
+        <Grid ColumnDefinitions="*,Auto" Margin="8,0">
+            <TextBlock Grid.Column="0"
+                       Text="Faults and restarts are simulated."
+                       VerticalAlignment="Center"
+                       FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                       Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+            <arc:Button x:Name="SimulateFaultButton"
+                        Grid.Column="1"
+                        Variant="Secondary"
+                        Size="Small"
+                        Click="OnSimulateFault">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <arc:ArcGlyph Data="{x:Static arc:ArcIcons.Zap}"
+                                  Width="16"
+                                  Height="16"
+                                  StrokeThickness="1.75"
+                                  Foreground="{arc:ArcDesignTokenResource Warning}" />
+                    <TextBlock Text="Simulate a fault" VerticalAlignment="Center" />
+                </StackPanel>
+            </arc:Button>
+        </Grid>
+    </StackPanel>
+</UserControl>

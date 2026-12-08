@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.ServerRackCustomRackDemo">
+    <!-- A compact custom rack combining a 1U switch, 1U API servers, a 2U database host and a 2U storage shelf. -->
+    <arc:ServerRack Title="Rack A2"
+                    Location="Amsterdam, hall 1"
+                    MaxWidth="760"
+                    HorizontalAlignment="Stretch">
+        <arc:ServerRackUnit Id="edge-sw" Name="edge-sw" Role="Top of rack switch" Kind="Switch" Load="0.30" Network="22" />
+        <arc:ServerRackUnit Id="app-1" Name="app-1" Role="Checkout API" Load="0.52" Memory="0.61" Network="1.8" UptimeDays="12" />
+        <arc:ServerRackUnit Id="app-2" Name="app-2" Role="Checkout API" Load="0.49" Memory="0.58" Network="1.7" Status="Error" Issue="Health check failing, 5xx rate at 22%" />
+        <arc:ServerRackUnit Id="pg-1" Name="pg-1" Role="Postgres primary" Size="2" Load="0.66" Memory="0.80" Network="3.2" />
+        <arc:ServerRackUnit Id="backup" Name="backup" Role="Backup storage" Kind="Storage" Size="2" Load="0.12" />
+    </arc:ServerRack>
+</UserControl>

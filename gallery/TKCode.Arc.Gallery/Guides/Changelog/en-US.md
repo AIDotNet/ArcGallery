@@ -10,6 +10,19 @@ between releases. The same list is kept in `CHANGELOG.md` in the repository.
 NuGet packages published with each release: `TKCode.Arc`, `TKCode.Arc.Core`, `TKCode.Arc.Foundation` (from 0.3.2), `TKCode.Arc.Fonts` and
 `TKCode.Arc.Icons.Lucide`, `TKCode.Arc.Blocks`, `TKCode.Arc.AdvancedCharts`, `TKCode.Arc.Special`, `TKCode.Arc.Workflow`, `TKCode.Arc.Dock` (from 0.4.0-preview.2), `TKCode.Arc.Themes.Pixel`, `TKCode.Arc.Themes.Corners`, `TKCode.Arc.Mobile`, `TKCode.Arc.Terminal`, `TKCode.Arc.Audio`, `TKCode.Arc.Audio.Native`, `TKCode.Arc.Audio.Browser`, `TKCode.Arc.Templates` (from 0.4.0-preview.6), `TKCode.Arc.Pdf`, `TKCode.Arc.Pdf.Native` and `TKCode.Arc.Pdf.Browser` (from 1.0.0), `TKCode.Arc.Video`, `TKCode.Arc.Video.Native` and `TKCode.Arc.Video.Browser` (from 1.1.0-preview.1), `TKCode.Arc.Markdown` and `TKCode.Arc.Highlighting` (from 1.1.1), `TKCode.Arc.Ribbon` (from 1.2.0), `TKCode.Arc.StreamMark`, `TKCode.Arc.StreamMark.TextMate`, `TKCode.Arc.StreamMark.RaTeX` and `TKCode.Arc.StreamMark.Mermaid` (from 1.3.0-preview.3), `TKCode.Arc.Editor`, `TKCode.Arc.Editor.Controls` and `TKCode.Arc.Editor.Lsp` (from 1.3.2-preview.1), `TKCode.Arc.QrCode` (from 1.3.2-preview.8), `TKCode.Arc.Monarch`, `TKCode.Arc.DataGrid`, `TKCode.Arc.RichTextEditor`, `TKCode.Arc.Special.Ai`, `TKCode.Arc.Blocks.Core`, `TKCode.Arc.Blocks.App`, `TKCode.Arc.Blocks.Ai`, `TKCode.Arc.Blocks.Analytics`, `TKCode.Arc.Blocks.Screens` and `TKCode.Arc.Blocks.Marketing` (from 1.3.3-preview.11), `TKCode.Arc.GradientMesh` (from 1.3.3-preview.12). Also, as previews that follow the main version: `TKCode.Arc.Graphics3D`, `TKCode.Arc.Graphics3D.WebGpu`, `TKCode.Arc.Graphics3D.Controls` and `TKCode.Arc.Graphics3D.Browser` (from 1.2.0-preview.3).
 
+## 1.3.4-preview.1 (2026-12-09)
+
+A patch preview adding the interactive `ServerRack` component in `TKCode.Arc.Special` alongside `FolderStack` spring, bitmap-cache, and incremental-update performance improvements. No existing public API changes. Install it with `--version 1.3.4-preview.1` (or `--prerelease`).
+
+### Added
+
+- **Special components (`TKCode.Arc.Special`)**:
+  - `ServerRack` (`Data`): interactive infrastructure status rack of brushed-aluminum 1U and 2U devices (`ServerRackUnit`, `ServerRackUnitKind.Server`/`Switch`/`Storage`, `ServerRackUnitStatus`) with procedural metal and powder-coat textures, pointer-tracked specular sheen, load-driven Poisson-blink activity LEDs, 2U spinning fans behind perforated hex grilles, 24-port switch LEDs, 12-bay storage drive LEDs, recessed LCD readouts, 240 Hz hard-stop spring drawers with rubber-band drag physics, telescopic 3-layer rails with latch flash, backing-out knurled thumbscrews, whole-rack sway/bump feedback, dark-glass lid displays with 3 live Catmull-Rom scrolling sparklines (CPU, memory, network), full power-cycle sequence with recovery bloom/sweep/wave celebration, and full keyboard and live-region accessibility (`UseServerRack()`).
+
+### Performance
+
+- `FolderStack` (`TKCode.Arc.Special`): pre-baked static spring constants, zero-allocation geometry and motion hot paths, bitmap-cached card shadows and flap surface without extra border wrappers, incremental item property updates without waking motion, and scoped volatile scrim lifetime during preview transitions.
+
 ## 1.3.3 (2026-12-07)
 
 Stable release of 1.3.3, consolidating `1.3.3-preview.1` through `1.3.3-preview.13` along with the new `FolderStack` component and a library-wide allocation, memory and visual-tree lifetime pass across every package. No existing public API changes since `1.3.3-preview.13`.
