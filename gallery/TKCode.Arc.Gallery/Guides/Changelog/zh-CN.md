@@ -1,6 +1,6 @@
 ---
 title: 更新日志
-source-hash: 9e765f87ab2d
+source-hash: 4bc01938c05b
 ---
 
 # 更新日志
@@ -8,6 +8,86 @@ source-hash: 9e765f87ab2d
 TKCode.Arc 的所有重要变更，最新的在前。版本遵循[语义化版本](https://semver.org/)。从 1.0.0 起，破坏性 API 变更只在新的主版本中出现；更早的 `-preview` 版本在各发布版本之间可能变更 API。同样的列表也保存在仓库的 `CHANGELOG.md` 中。
 
 每次发布附带的 NuGet 包：`TKCode.Arc`、`TKCode.Arc.Core`、`TKCode.Arc.Foundation`（0.3.2 起）、`TKCode.Arc.Fonts`、`TKCode.Arc.Icons.Lucide`、`TKCode.Arc.Blocks`、`TKCode.Arc.AdvancedCharts`、`TKCode.Arc.Special`、`TKCode.Arc.Workflow`、`TKCode.Arc.Dock`（0.4.0-preview.2 起）、`TKCode.Arc.Themes.Pixel`、`TKCode.Arc.Themes.Corners`、`TKCode.Arc.Mobile`、`TKCode.Arc.Terminal`、`TKCode.Arc.Audio`、`TKCode.Arc.Audio.Native`、`TKCode.Arc.Audio.Browser`、`TKCode.Arc.Templates`（0.4.0-preview.6 起）、`TKCode.Arc.Pdf`、`TKCode.Arc.Pdf.Native` 和 `TKCode.Arc.Pdf.Browser`（1.0.0 起）、`TKCode.Arc.Video`、`TKCode.Arc.Video.Native` 和 `TKCode.Arc.Video.Browser`（1.1.0-preview.1 起）、`TKCode.Arc.Markdown` 和 `TKCode.Arc.Highlighting`（1.1.1 起）、`TKCode.Arc.Ribbon`（1.2.0 起）、`TKCode.Arc.StreamMark`、`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.RaTeX` 和 `TKCode.Arc.StreamMark.Mermaid`（1.3.0-preview.3 起）、`TKCode.Arc.Editor`、`TKCode.Arc.Editor.Controls` 和 `TKCode.Arc.Editor.Lsp`（1.3.2-preview.1 起）、`TKCode.Arc.QrCode`（1.3.2-preview.8 起）、`TKCode.Arc.Monarch`、`TKCode.Arc.DataGrid`、`TKCode.Arc.RichTextEditor`、`TKCode.Arc.Special.Ai`、`TKCode.Arc.Blocks.Core`、`TKCode.Arc.Blocks.App`、`TKCode.Arc.Blocks.Ai`、`TKCode.Arc.Blocks.Analytics`、`TKCode.Arc.Blocks.Screens` 和 `TKCode.Arc.Blocks.Marketing`（1.3.3-preview.11 起）、`TKCode.Arc.GradientMesh`（1.3.3-preview.12 起）。此外还有跟随主版本发布的预览包：`TKCode.Arc.Graphics3D`、`TKCode.Arc.Graphics3D.WebGpu`、`TKCode.Arc.Graphics3D.Controls` 和 `TKCode.Arc.Graphics3D.Browser`（1.2.0-preview.3 起）。
+
+## 1.3.4-preview.6（2026-12-13）
+
+补丁预览版：新增面向高密度实时参数屏的 `VirtualizingUniformWrapPanel` 与 `LazyValueField`，修复 `Dialog` 背景模糊重影伪影与主题切换后背景未刷新的问题，加固 `StreamMark` 窄表格流式边界，并完成 `Input` 与 `Field` 家族的深层按需实例化性能优化。无破坏性 API 变更。安装时使用 `--version 1.3.4-preview.6`（或 `--prerelease`）。
+
+### 新增
+
+- `VirtualizingUniformWrapPanel`（`TKCode.Arc`）：基于 `EffectiveViewportChanged` 的多列响应式虚拟化面板（`UseVirtualizingUniformWrapPanel()`、`VirtualizingUniformWrapPanelTokens`），支持容器回收、自适应（`MinItemWidth`、`MinColumns`、`MaxColumns`）或固定（`Columns`）列数、统一 `ItemHeight`、`OverscanRows`、二维方向键导航，以及多分组共享外层 `ScrollViewer`（[#264](https://github.com/AIDotNet/TKCode.Arc/issues/264)，PR [#270](https://github.com/AIDotNet/TKCode.Arc/pull/270)）。
+- `LazyValueField`（`TKCode.Arc`）：静息态零编辑器值字段（`UseLazyValueField()`、`LazyValueFieldTokens`、`LazyValueCommitMode`、`LazyValueChangedEventArgs`、`LazyValueCommittedEventArgs`、`LazyValueFieldEditContext`），闲置时仅渲染轻量文本、编辑态才按需挂载默认编辑器或自定义 `EditorTemplate`，支持 `Immediate`/`Deferred` 批量提交（`IsDirty` / `:dirty`、`Commit()`、`Revert()`），默认关闭 `AnimateExternalUpdates` 适配 1 Hz 轮询并保护编辑态与未提交草稿，提供 `IsReadOnly` 快速路径（[#264](https://github.com/AIDotNet/TKCode.Arc/issues/264)，PR [#270](https://github.com/AIDotNet/TKCode.Arc/pull/270)）。
+
+### 修复
+
+- `ModalBackdrop` / `Dialog`（`TKCode.Arc.Core`）：将背景捕获从 48 DPI `RenderTargetBitmap.Render` 改为 96 DPI `VisualBrush` 缩放捕获，并在绘制前补足祖先窗口不透明背景底色，消除 Avalonia.Skia 非 96 DPI `_postTransform` 重影/双边与模糊边缘透出底层锐利文字的问题（[#265](https://github.com/AIDotNet/TKCode.Arc/issues/265)，PR [#267](https://github.com/AIDotNet/TKCode.Arc/pull/267)）。
+- `ModalStack` / `ModalPresence` / `ThemeSwitcher`（`TKCode.Arc.Core`、`TKCode.Arc`）：`ModalStack` 订阅 `ArcThemeManager.StateChanged`、`ActualThemeVariantChanged` 与 `ResourcesChanged` 在切换主题时重建 `ModalBackdrop`（含 `ArcBrushTransition` 结束后的稳定重抓），失效缓存的 `ReduceTransparency`，提升 `ThemeSwitcherSnapshot` 的 `ZIndex` 至模态宿主上方并在揭幕动画前同步刷新背景（[#266](https://github.com/AIDotNet/TKCode.Arc/issues/266)，PR [#267](https://github.com/AIDotNet/TKCode.Arc/pull/267)）。
+- `StreamMark`（`TKCode.Arc.StreamMark`）：以边界安全的 `Rune.DecodeFromUtf16` 替换 `Rune.GetRuneAt`（并修正 `FirstDifference` 避开尾部高代理字符）防止流式分块截断代理对时抛出 `ArgumentException`，同时修正 `\r\n` 边界截断/回退时的 `TextRunCache.InvalidateFrom` 失效位置（[#263](https://github.com/AIDotNet/TKCode.Arc/issues/263)，PR [#268](https://github.com/AIDotNet/TKCode.Arc/pull/268)）。
+
+### 性能
+
+- `Input` / `Field` / `FieldFrame` / `FieldTextBox`（`TKCode.Arc`）：在 `FieldLayout` 中引入按需管理模式，使 `Field`、`Input`、`PasswordField`、`Textarea`、`SearchField`、`SearchBox` 与 `PasswordStrength` 仅在首次非空时创建 `PART_Label`、`PART_Description` 与 `PART_Error`；`FieldFrame` 延迟创建 `PART_Prefix` / `PART_Suffix` 与 `AffixSpacing` 绑定；`FieldTextBox` 按需创建 `PART_Placeholder`（移除每实例 `MultiBinding` 与转换器）并精简冗余 `DynamicResource` 订阅——单个空白 `Input` 视觉树后代由 15 降至 9（−40%），静态 `DynamicResource` 订阅由 28–29 降至 11（−61%）（[#256](https://github.com/AIDotNet/TKCode.Arc/issues/256)，PR [#269](https://github.com/AIDotNet/TKCode.Arc/pull/269)）。
+
+## 1.3.4-preview.5（2026-12-11）
+
+补丁预览版：新增 `DateTimePicker` 与 `Calendar` 年/月快速选择，限制并滚动过长的 `ToastStack` 通知正文，将 `Tabs` 切换为 `Grid` 布局以开箱支持可滚动页签，并减少 `FieldMessage` 与 `Input`/`Field` 单实例模板开销。无破坏性 API 变更。安装时使用 `--version 1.3.4-preview.5`（或 `--prerelease`）。
+
+### 新增
+
+- `DateTimePicker`（`TKCode.Arc`）：独立日期时间选择器（`UseDateTimePicker()`、`DateTimePickerTokens`、`DateTimePickerSelectedDateTimeChangedEventArgs`），整合 `Calendar` 与 12/24 小时滚动时间列，支持分/秒精度、上下界裁剪、禁用日期、日期装饰、立即/清空/确认工作流、响应式并排与堆叠布局以及三语本地化（[#254](https://github.com/AIDotNet/TKCode.Arc/issues/254)，PR [#261](https://github.com/AIDotNet/TKCode.Arc/pull/261)）。
+- `Calendar`（`TKCode.Arc`）：年/月快速选择视图（`CalendarViewMode` `Day`/`Month`/`Year`、`Calendar.ViewMode`、3×4 快选网格、完整键盘导航与 `Escape` 返回、`MotionValue<double>` 视图过渡）（[#254](https://github.com/AIDotNet/TKCode.Arc/issues/254)，PR [#261](https://github.com/AIDotNet/TKCode.Arc/pull/261)）。
+
+### 变更
+
+- `DatePicker`（`TKCode.Arc`）：打开弹层时重置 `Calendar.ViewMode` 为 `Day`，按 `Escape` 优先从月/年快选视图回退（[#254](https://github.com/AIDotNet/TKCode.Arc/issues/254)，PR [#261](https://github.com/AIDotNet/TKCode.Arc/pull/261)）。
+- `ToastStack`（`TKCode.Arc`）：新增 `ToastStackTokenKind.MaxContentHeight`（默认 `240` px）并将正文包裹在纵向可滚动的 `ScrollViewer` 中（PR [#260](https://github.com/AIDotNet/TKCode.Arc/pull/260)）。
+- `Tabs`（`TKCode.Arc`）：`TabsTheme` 根容器从纵向 `StackPanel` 改为 `Grid`（`RowDefinitions="Auto,*"`），使有界父容器内的可滚动页签开箱可用（[#256](https://github.com/AIDotNet/TKCode.Arc/issues/256)）。
+
+### 性能
+
+- `Input` / `Field` / `FieldMessage`（`TKCode.Arc`）：`FieldMessage` 延迟分配内部集合并短路空测量，以 `HasVisibleLabel` 替代 `PART_Label` 的 `MultiBinding`，移除冗余的继承型 `DynamicResource` 设置（[#256](https://github.com/AIDotNet/TKCode.Arc/issues/256)）。
+
+## 1.3.4-preview.4（2026-12-10）
+
+补丁预览版：为 `FluidTabControl` 新增 `SelectedItemBackground` 与 `SelectedItemForeground`，修复按需注册与 `UseArcAuto()` 下的共享本地化目录发现，并升级 StreamMark 与项目模板依赖。无破坏性 API 变更。安装时使用 `--version 1.3.4-preview.4`（或 `--prerelease`）。
+
+### 新增
+
+- `FluidTabControl`（`TKCode.Arc`）：新增与 `Tabs` 对齐的 `SelectedItemBackground` 与可继承 `SelectedItemForeground`（[#257](https://github.com/AIDotNet/TKCode.Arc/issues/257)，PR [#258](https://github.com/AIDotNet/TKCode.Arc/pull/258)）。
+
+### 修复
+
+- 按需注册与 `UseArcAuto()`（`TKCode.Arc.Foundation.Generators`）：修复嵌套与带前缀 XAML 标记扩展的共享本地化目录扫描，使选取器按需注册与 `UseArcAuto()` 正确注册 `PickerLangResources.Catalog`（[#255](https://github.com/AIDotNet/TKCode.Arc/issues/255)，PR [#259](https://github.com/AIDotNet/TKCode.Arc/pull/259)）。
+
+### 变更
+
+- 依赖升级（`TKCode.Arc.StreamMark.TextMate`、`TKCode.Arc.StreamMark.Mermaid`、`TKCode.Arc.Templates`）：升级 `TextMateSharp` / `TextMateSharp.Grammars` 至 `3.0.1`、`Svg.*` 托管包至 `5.2.5` 并更新模板 DI 默认版本。
+
+## 1.3.4-preview.3（2026-12-09）
+
+补丁预览版：覆盖 `Foundation`、`Core`、`TKCode.Arc`、`AdvancedCharts`、`Editor.Controls`、`Markdown`、`Highlighting`、`DataGrid`、`GradientMesh`、`Special`、`Special.Ai`、`Blocks.*` 与 `Mobile` 共 137 个源文件的全库渲染、虚拟化、主题切换与内存泄漏优化。现有公开 API 无变更。安装时使用 `--version 1.3.4-preview.3`（或 `--prerelease`）。
+
+### 修复
+
+- `MrrWaterfall`（`TKCode.Arc.Blocks.Analytics`）与计时器生命周期（`CopyButton`、`PixelMascotLoop`、`CoverFlowStage`）：修复静态标签订阅泄漏并确保离开视觉树时停止计时器。
+
+### 性能
+
+- **主题与动效引擎（`TKCode.Arc.Foundation`、`TKCode.Arc.Core`）**：跳过无效全树动效遍历与主题作用域通知；将 113 处 fire-and-forget `AnimateTo` 替换为零分配 `MotionValue<T>.Start`。
+- **表格、选择器、搜索、图表、编辑器、Markdown、GradientMesh、Special、Blocks 与 Mobile**：`TreeTable` 视口虚拟化与行池化、`CommentThread` 惰性子树、`CodeEditor`/`DiffEditor` 分帧后台词法化、`ChatThread` `Markdown` 池化复用、分块 `MonarchCodeHighlighter` 以及跨 `GradientMesh`/`ServerRack`/`Special`/`Blocks` 的静态位图缓存层。
+
+## 1.3.4-preview.2（2026-12-09）
+
+补丁预览版：修复 Markdown 文本重排崩溃与 `SplashScreen` 重新打开不透明度问题，进一步优化 `ServerRack` 稳态渲染并更新项目模板。现有公开 API 无变更。安装时使用 `--version 1.3.4-preview.2`（或 `--prerelease`）。
+
+### 修复
+
+- `StreamMark`（`TKCode.Arc.StreamMark`）：宽度重排不再错误释放 Avalonia `TextRunCache` 持有的已整形文本 run。
+- `SplashScreen`（`TKCode.Arc`）：修复初始关闭态应用模板后再打开时控件不透明度未恢复的问题。
+
+### 性能
+
+- `ServerRack`（`TKCode.Arc.Special`）：预烘焙程序化材质与渲染缓存，稳态仿真热路径分配接近于零。
 
 ## 1.3.4-preview.1（2026-12-09）
 

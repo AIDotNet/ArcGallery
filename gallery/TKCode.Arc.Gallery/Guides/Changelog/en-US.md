@@ -10,6 +10,86 @@ between releases. The same list is kept in `CHANGELOG.md` in the repository.
 NuGet packages published with each release: `TKCode.Arc`, `TKCode.Arc.Core`, `TKCode.Arc.Foundation` (from 0.3.2), `TKCode.Arc.Fonts` and
 `TKCode.Arc.Icons.Lucide`, `TKCode.Arc.Blocks`, `TKCode.Arc.AdvancedCharts`, `TKCode.Arc.Special`, `TKCode.Arc.Workflow`, `TKCode.Arc.Dock` (from 0.4.0-preview.2), `TKCode.Arc.Themes.Pixel`, `TKCode.Arc.Themes.Corners`, `TKCode.Arc.Mobile`, `TKCode.Arc.Terminal`, `TKCode.Arc.Audio`, `TKCode.Arc.Audio.Native`, `TKCode.Arc.Audio.Browser`, `TKCode.Arc.Templates` (from 0.4.0-preview.6), `TKCode.Arc.Pdf`, `TKCode.Arc.Pdf.Native` and `TKCode.Arc.Pdf.Browser` (from 1.0.0), `TKCode.Arc.Video`, `TKCode.Arc.Video.Native` and `TKCode.Arc.Video.Browser` (from 1.1.0-preview.1), `TKCode.Arc.Markdown` and `TKCode.Arc.Highlighting` (from 1.1.1), `TKCode.Arc.Ribbon` (from 1.2.0), `TKCode.Arc.StreamMark`, `TKCode.Arc.StreamMark.TextMate`, `TKCode.Arc.StreamMark.RaTeX` and `TKCode.Arc.StreamMark.Mermaid` (from 1.3.0-preview.3), `TKCode.Arc.Editor`, `TKCode.Arc.Editor.Controls` and `TKCode.Arc.Editor.Lsp` (from 1.3.2-preview.1), `TKCode.Arc.QrCode` (from 1.3.2-preview.8), `TKCode.Arc.Monarch`, `TKCode.Arc.DataGrid`, `TKCode.Arc.RichTextEditor`, `TKCode.Arc.Special.Ai`, `TKCode.Arc.Blocks.Core`, `TKCode.Arc.Blocks.App`, `TKCode.Arc.Blocks.Ai`, `TKCode.Arc.Blocks.Analytics`, `TKCode.Arc.Blocks.Screens` and `TKCode.Arc.Blocks.Marketing` (from 1.3.3-preview.11), `TKCode.Arc.GradientMesh` (from 1.3.3-preview.12). Also, as previews that follow the main version: `TKCode.Arc.Graphics3D`, `TKCode.Arc.Graphics3D.WebGpu`, `TKCode.Arc.Graphics3D.Controls` and `TKCode.Arc.Graphics3D.Browser` (from 1.2.0-preview.3).
 
+## 1.3.4-preview.6 (2026-12-13)
+
+A patch preview adding `VirtualizingUniformWrapPanel` and `LazyValueField` for high-density live parameter screens, fixing `Dialog` backdrop blur artifacts and stale backgrounds during theme switches, hardening `StreamMark` narrow-table streaming boundaries, and completing the deeper lazy template-part optimization pass across `Input` and the `Field` family. No breaking API changes. Install it with `--version 1.3.4-preview.6` (or `--prerelease`).
+
+### Added
+
+- `VirtualizingUniformWrapPanel` (`TKCode.Arc`): responsive multi-column `VirtualizingPanel` (`UseVirtualizingUniformWrapPanel()`, `VirtualizingUniformWrapPanelTokens`) driven by `EffectiveViewportChanged` with container recycling, adaptive (`MinItemWidth`, `MinColumns`, `MaxColumns`) or fixed (`Columns`) column layouts, uniform `ItemHeight`, `OverscanRows`, 2D keyboard navigation, and shared outer `ScrollViewer` support ([#264](https://github.com/AIDotNet/TKCode.Arc/issues/264), PR [#270](https://github.com/AIDotNet/TKCode.Arc/pull/270)).
+- `LazyValueField` (`TKCode.Arc`): zero-editor-at-rest value field (`UseLazyValueField()`, `LazyValueFieldTokens`, `LazyValueCommitMode`, `LazyValueChangedEventArgs`, `LazyValueCommittedEventArgs`, `LazyValueFieldEditContext`) that renders lightweight display text while idle, lazily mounts a default editor or custom `EditorTemplate` only while editing, supports `Immediate`/`Deferred` batch commit (`IsDirty` / `:dirty`, `Commit()`, `Revert()`), defaults `AnimateExternalUpdates` to `false` for 1 Hz polling while protecting active edits and dirty drafts, and provides an `IsReadOnly` fast path ([#264](https://github.com/AIDotNet/TKCode.Arc/issues/264), PR [#270](https://github.com/AIDotNet/TKCode.Arc/pull/270)).
+
+### Fixed
+
+- `ModalBackdrop` / `Dialog` (`TKCode.Arc.Core`): switched backdrop capture from 48-DPI `RenderTargetBitmap.Render` to a 96-DPI `VisualBrush` scaled capture over resolved ancestor window opaque background fills, eliminating Avalonia.Skia non-96-DPI `_postTransform` ghosting/doubled edges and sharp-text bleed-through behind blurred dialogs ([#265](https://github.com/AIDotNet/TKCode.Arc/issues/265), PR [#267](https://github.com/AIDotNet/TKCode.Arc/pull/267)).
+- `ModalStack` / `ModalPresence` / `ThemeSwitcher` (`TKCode.Arc.Core`, `TKCode.Arc`): subscribed `ModalStack` to `ArcThemeManager.StateChanged`, `ActualThemeVariantChanged`, and `ResourcesChanged` to recapture `ModalBackdrop` on theme switches (including a settle recapture after `ArcBrushTransition` completes), invalidated cached `ReduceTransparency`, raised `ThemeSwitcherSnapshot` `ZIndex` above open modal hosts, and synchronized backdrop refresh before playing the reveal transition ([#266](https://github.com/AIDotNet/TKCode.Arc/issues/266), PR [#267](https://github.com/AIDotNet/TKCode.Arc/pull/267)).
+- `StreamMark` (`TKCode.Arc.StreamMark`): replaced `Rune.GetRuneAt` with bounded `Rune.DecodeFromUtf16` (and backed `FirstDifference` off trailing high surrogates) so streamed chunks split mid-surrogate pair no longer throw `ArgumentException`, and backed `TextRunCache.InvalidateFrom` across `\r\n` boundaries on shrink/split ([#263](https://github.com/AIDotNet/TKCode.Arc/issues/263), PR [#268](https://github.com/AIDotNet/TKCode.Arc/pull/268)).
+
+### Performance
+
+- `Input` / `Field` / `FieldFrame` / `FieldTextBox` (`TKCode.Arc`): added opt-in `FieldLayout` chrome management so `PART_Label`, `PART_Description`, and `PART_Error` instantiate only on first non-empty text across `Field`, `Input`, `PasswordField`, `Textarea`, `SearchField`, `SearchBox`, and `PasswordStrength`; deferred `PART_Prefix` / `PART_Suffix` presenters and `AffixSpacing` binding in `FieldFrame` until non-null; lazily created `PART_Placeholder` (removing the per-instance `MultiBinding` and converters); and trimmed redundant per-instance `DynamicResource` setters—cutting a plain `Input` from 15 to 9 visual-tree descendants (−40%) and from 28–29 to 11 active `DynamicResource` subscriptions (−61%) ([#256](https://github.com/AIDotNet/TKCode.Arc/issues/256), PR [#269](https://github.com/AIDotNet/TKCode.Arc/pull/269)).
+
+## 1.3.4-preview.5 (2026-12-11)
+
+A patch preview adding `DateTimePicker` and `Calendar` year/month quick-pick, capping and scrolling long `ToastStack` notification bodies, switching `Tabs` to a `Grid` layout for scrollable tab pages, and trimming per-instance `FieldMessage` and `Input`/`Field` template overhead. No breaking API changes. Install it with `--version 1.3.4-preview.5` (or `--prerelease`).
+
+### Added
+
+- `DateTimePicker` (`TKCode.Arc`): standalone `DateTimePicker` control (`UseDateTimePicker()`, `DateTimePickerTokens`, `DateTimePickerSelectedDateTimeChangedEventArgs`) combining a `Calendar` and 12/24-hour `TimePicker`-style rolling columns, `Minute`/`Second` precision, `MinDateTime`/`MaxDateTime` clamping, `DisabledDates`, `DayDecorationProvider`, `Now`/`Clear`/`Confirm` draft workflow, responsive side-by-side and `:stacked` layouts, and `en-US`/`zh-CN`/`zh-TW` localization ([#254](https://github.com/AIDotNet/TKCode.Arc/issues/254), PR [#261](https://github.com/AIDotNet/TKCode.Arc/pull/261)).
+- `Calendar` (`TKCode.Arc`): fast year/month quick-pick (`CalendarViewMode` `Day`/`Month`/`Year`, `Calendar.ViewMode`, 3×4 quick-pick grid, full keyboard navigation and `Escape` step-back, `MotionValue<double>` view transitions) ([#254](https://github.com/AIDotNet/TKCode.Arc/issues/254), PR [#261](https://github.com/AIDotNet/TKCode.Arc/pull/261)).
+
+### Changed
+
+- `DatePicker` (`TKCode.Arc`): opening the popup resets `Calendar.ViewMode` to `Day`, and `Escape` steps back from `Month`/`Year` quick-pick views before dismissing the popup ([#254](https://github.com/AIDotNet/TKCode.Arc/issues/254), PR [#261](https://github.com/AIDotNet/TKCode.Arc/pull/261)).
+- `ToastStack` (`TKCode.Arc`): added `ToastStackTokenKind.MaxContentHeight` (default `240` px) and wrapped toast copy in a vertically scrollable `ScrollViewer` (PR [#260](https://github.com/AIDotNet/TKCode.Arc/pull/260)).
+- `Tabs` (`TKCode.Arc`): switched `TabsTheme` root layout panel from a vertical `StackPanel` to a `Grid` (`RowDefinitions="Auto,*"`) so scrollable tab pages scroll out of the box ([#256](https://github.com/AIDotNet/TKCode.Arc/issues/256)).
+
+### Performance
+
+- `Input` / `Field` / `FieldMessage` (`TKCode.Arc`): lazily allocated `FieldMessage` internal collections and fast-pathed empty measure, replaced `PART_Label` `MultiBinding` with `HasVisibleLabel`, and trimmed redundant inherited `DynamicResource` setters ([#256](https://github.com/AIDotNet/TKCode.Arc/issues/256)).
+
+## 1.3.4-preview.4 (2026-12-10)
+
+A patch preview adding `SelectedItemBackground` and `SelectedItemForeground` to `FluidTabControl`, fixing shared localization catalog discovery during selective registration and `UseArcAuto()`, and updating StreamMark and template package dependencies. No breaking API changes. Install it with `--version 1.3.4-preview.4` (or `--prerelease`).
+
+### Added
+
+- `FluidTabControl` (`TKCode.Arc`): added `SelectedItemBackground` and inherited `SelectedItemForeground` matching `Tabs` ([#257](https://github.com/AIDotNet/TKCode.Arc/issues/257), PR [#258](https://github.com/AIDotNet/TKCode.Arc/pull/258)).
+
+### Fixed
+
+- Selective registration & `UseArcAuto()` (`TKCode.Arc.Foundation.Generators`): fixed shared localization catalog discovery for nested/prefixed XAML markup extensions so picker selective registration and `UseArcAuto()` register `PickerLangResources.Catalog` ([#255](https://github.com/AIDotNet/TKCode.Arc/issues/255), PR [#259](https://github.com/AIDotNet/TKCode.Arc/pull/259)).
+
+### Changed
+
+- Dependencies (`TKCode.Arc.StreamMark.TextMate`, `TKCode.Arc.StreamMark.Mermaid`, `TKCode.Arc.Templates`): updated `TextMateSharp` / `TextMateSharp.Grammars` to `3.0.1`, `Svg.*` managed packages to `5.2.5`, and template DI defaults.
+
+## 1.3.4-preview.3 (2026-12-09)
+
+A patch preview delivering a library-wide rendering, virtualization, theme-switching, and memory-leak optimization pass across 137 source files in `Foundation`, `Core`, `TKCode.Arc`, `AdvancedCharts`, `Editor.Controls`, `Markdown`, `Highlighting`, `DataGrid`, `GradientMesh`, `Special`, `Special.Ai`, `Blocks.*`, and `Mobile`. No existing public API changes. Install it with `--version 1.3.4-preview.3` (or `--prerelease`).
+
+### Fixed
+
+- `MrrWaterfall` (`TKCode.Arc.Blocks.Analytics`) and timer lifecycles (`CopyButton`, `PixelMascotLoop`, `CoverFlowStage`): fixed static label subscription leak and ensured timers stop cleanly on visual-tree detach.
+
+### Performance
+
+- **Theme & motion engine (`TKCode.Arc.Foundation`, `TKCode.Arc.Core`)**: skipped redundant full-tree motion walks and theme scope updates; replaced 113 fire-and-forget `AnimateTo` calls with zero-allocation `MotionValue<T>.Start`.
+- **Tables, selects, search, charts, editor, markdown, GradientMesh, Special, Blocks, and Mobile**: viewport virtualization & row pooling in `TreeTable`, lazy subtrees in `CommentThread`, frame-paced background tokenization in `CodeEditor`/`DiffEditor`, pooled `Markdown` recycling in `ChatThread`, chunked `MonarchCodeHighlighter`, and cached bitmap layers across `GradientMesh`, `ServerRack`, `Special`, and `Blocks`.
+
+## 1.3.4-preview.2 (2026-12-09)
+
+A patch preview fixing Markdown text reflow and `SplashScreen` reopening, further optimizing `ServerRack` steady-state rendering, and updating project templates. No existing public API changes. Install it with `--version 1.3.4-preview.2` (or `--prerelease`).
+
+### Fixed
+
+- `StreamMark` (`TKCode.Arc.StreamMark`): repeated width reflow no longer disposes shaped text runs owned by Avalonia's `TextRunCache`.
+- `SplashScreen` (`TKCode.Arc`): opening a splash screen whose initial template was applied while closed now restores control opacity correctly.
+
+### Performance
+
+- `ServerRack` (`TKCode.Arc.Special`): pre-baked procedural textures and render caches, reducing steady-state simulation hot-path allocations to effectively zero.
+
 ## 1.3.4-preview.1 (2026-12-09)
 
 A patch preview adding the interactive `ServerRack` component in `TKCode.Arc.Special` alongside `FolderStack` spring, bitmap-cache, and incremental-update performance improvements. No existing public API changes. Install it with `--version 1.3.4-preview.1` (or `--prerelease`).
