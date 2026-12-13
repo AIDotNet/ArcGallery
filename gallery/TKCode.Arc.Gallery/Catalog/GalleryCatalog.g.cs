@@ -43,6 +43,7 @@ public static partial class GalleryCatalog
             new("SearchBox", "Search box", "search-box", 3, "A search field with a custom anchored popup panel that never steals keyboard focus while typing.", IsArc: false, AddedOn: "2026-12-06"),
             new("ExpandingSearch", "Expanding search", "expanding-search", 6, "An icon that morphs into a search field with results beneath it."),
             new("InlineEdit", "Inline edit", "inline-edit", 6, "Rename in place: the text becomes a field without moving."),
+            new("LazyValueField", "Lazy value field", "lazy-value-field", 0, "A zero-editor-at-rest value field that renders lightweight text while idle and lazily mounts its editor only while editing.", IsArc: false, AddedOn: "2026-12-13"),
         ]),
         new("SpecialInputs", "Special inputs", "特殊输入",
         [

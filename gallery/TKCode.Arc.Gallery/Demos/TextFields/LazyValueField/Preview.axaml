@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             x:Class="TKCode.Arc.Gallery.Demos.LazyValueFieldPreviewDemo">
+    <StackPanel Spacing="14" Width="440" HorizontalAlignment="Center">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="12">
+            <arc:LazyValueField x:Name="SetpointField"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Label="Setpoint"
+                                Unit="°C"
+                                Value="72.5"
+                                OriginalValue="72.5"
+                                CommitMode="Deferred" />
+            <arc:LazyValueField x:Name="PressureField"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Label="Pressure limit"
+                                Unit="kPa"
+                                Value="140.0"
+                                OriginalValue="140.0"
+                                CommitMode="Deferred" />
+            <arc:LazyValueField Grid.Row="1"
+                                Grid.Column="0"
+                                Label="Live sensor"
+                                Unit="°C"
+                                Value="71.8"
+                                IsReadOnly="True" />
+            <arc:LazyValueField Grid.Row="1"
+                                Grid.Column="1"
+                                Label="Device tag"
+                                Value="PLC-A04"
+                                CommitMode="Immediate" />
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <arc:Button x:Name="RevertButton" Variant="Secondary" Size="Small" Content="Revert" />
+            <arc:Button x:Name="CommitButton" Variant="Primary" Size="Small" Content="Commit batch" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>
