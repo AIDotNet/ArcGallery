@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:arc="https://github.com/AIDotNet/TKCode.Arc"
+             xmlns:demos="using:TKCode.Arc.Gallery.Demos"
+             x:Class="TKCode.Arc.Gallery.Demos.VirtualizingUniformWrapPanelPreviewDemo">
+    <StackPanel Spacing="12">
+        <TextBlock x:Name="StatusText"
+                   FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                   Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+        <Border Height="260"
+                BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                BorderBrush="{arc:ArcDesignTokenResource Border}"
+                CornerRadius="{arc:ArcDesignTokenResource RadiusPanel}"
+                Padding="12">
+            <ScrollViewer>
+                <ItemsControl x:Name="GridItems">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <arc:VirtualizingUniformWrapPanel x:Name="GridPanel"
+                                                              MinItemWidth="150"
+                                                              ItemHeight="64"
+                                                              ColumnSpacing="10"
+                                                              RowSpacing="10"
+                                                              OverscanRows="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="demos:VirtualizingUniformWrapPanelSampleItem">
+                            <Border Background="{arc:ArcDesignTokenResource SurfaceMuted}"
+                                    BorderThickness="{arc:ArcDesignTokenResource EdgeThickness}"
+                                    BorderBrush="{arc:ArcDesignTokenResource BorderSubtle}"
+                                    CornerRadius="{arc:ArcDesignTokenResource RadiusControl}"
+                                    Padding="12,8">
+                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Label}"
+                                               FontSize="{arc:ArcDesignTokenResource TypeXS}"
+                                               Foreground="{arc:ArcDesignTokenResource TextMuted}" />
+                                    <TextBlock Text="{Binding Value}"
+                                               FontSize="{arc:ArcDesignTokenResource TypeSM}"
+                                               FontWeight="{arc:ArcDesignTokenResource WeightMedium}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </StackPanel>
+</UserControl>

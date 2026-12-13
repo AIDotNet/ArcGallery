@@ -228,6 +228,9 @@ public static partial class GalleryCatalog
             new("FullScreenPanel", "Full-screen panel", "full-screen-panel", 0,
                 "Expand any panel, chart or page into the content area, window or full screen without recreating its visual tree or losing state.",
                 IsArc: false, AddedOn: "2026-12-06"),
+            new("VirtualizingUniformWrapPanel", "Virtualizing uniform wrap panel", "virtualizing-uniform-wrap-panel", 0,
+                "A responsive multi-column virtualizing panel that lays uniform cards into adaptive columns and recycles off-screen containers.",
+                IsArc: false, AddedOn: "2026-12-13"),
         ], IsArc: false),
         new("Content", "Extras", "扩展",
         [

@@ -46480,6 +46480,146 @@
         <source>Operational health state of a unit in a `ServerRack`.</source>
         <target>`ServerRack` 中设备的运行健康状态。</target>
       </trans-unit>
+      <trans-unit id="LazyValueField">
+        <source>A zero-editor-at-rest value field designed for high-density live telemetry and parameter screens (HMI/SCADA/PLC). At rest (`IsEditing` is `false`), only a lightweight display surface and text block exist in the visual tree — no `TextBox`, no `ScrollViewer`, no validation message host, and no swap animations. Entering edit mode lazily mounts the default editor (or `EditorTemplate`), focuses it, and removes it on commit or cancel.</source>
+        <target>专为高密度实时遥测与参数界面（HMI/SCADA/PLC）设计的静息零编辑器值字段。未编辑（`IsEditing` 为 `false`）时视觉树中仅保留轻量展示层与文本块，不含 `TextBox`、`ScrollViewer`、校验提示或切换动画；进入编辑时按需挂载默认编辑器（或 `EditorTemplate`）并聚焦，提交或取消后立即移除。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.AnimateExternalUpdates">
+        <source>Whether external `Value` updates trigger a subtle opacity pulse. Defaults to `false` so high-frequency telemetry polling incurs zero animations and zero per-update allocations.</source>
+        <target>外部更新 `Value` 时是否触发轻微透明度脉冲。默认 `false`，避免高频遥测轮询产生动画与逐次分配。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.CommitMode">
+        <source>Controls whether completing an edit writes to `Value` immediately or stages a dirty draft for batch `Commit`.</source>
+        <target>控制编辑完成时是立即写入 `Value`，还是暂存为待批量 `Commit` 的脏草稿。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.CommitOnLostFocus">
+        <source>When true (default), moving focus out of the active editor commits the edit; when false, losing focus cancels it.</source>
+        <target>为 true（默认）时编辑器失去焦点自动提交；为 false 时失去焦点取消本次编辑。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.DisplayText">
+        <source>The formatted text currently rendered at rest.</source>
+        <target>静息态当前渲染的格式化文本。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.DraftValue">
+        <source>The uncommitted draft value staged in `Deferred` mode; null when clean.</source>
+        <target>`Deferred` 模式下暂存的未提交草稿值；无修改时为 null。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.EditCanceled">
+        <source>Raised when an active edit is canceled.</source>
+        <target>当前编辑被取消时触发。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.EditStarted">
+        <source>Raised when the field enters edit mode and mounts its editor.</source>
+        <target>字段进入编辑模式并挂载编辑器时触发。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.EditorTemplate">
+        <source>Optional custom editor template lazily instantiated while editing. Receives a `LazyValueFieldEditContext` as its content and `DataContext`.</source>
+        <target>可选自定义编辑模板，仅在编辑态按需实例化，其内容与 `DataContext` 为 `LazyValueFieldEditContext`。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.IsDirty">
+        <source>True when a deferred draft is pending or `Value` differs from `OriginalValue`.</source>
+        <target>存在未提交的延迟草稿，或 `Value` 与 `OriginalValue` 不同时为 true。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.IsEditing">
+        <source>True while the lazy editor is mounted in the visual tree.</source>
+        <target>惰性编辑器挂载在视觉树中时为 true。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.IsInvalid">
+        <source>Shows the invalid border state.</source>
+        <target>显示无效边框状态。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.IsReadOnly">
+        <source>When true, disables editing completely and never instantiates an editor.</source>
+        <target>为 true 时完全禁用编辑且永不实例化编辑器。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.Label">
+        <source>Optional compact inline label (lazily materialized only when non-empty; also provides the accessible name).</source>
+        <target>可选紧凑内联标签（仅非空时按需创建，同时作为无障碍名称）。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.OriginalValue">
+        <source>Optional baseline value for dirty tracking in `Immediate` mode. When non-null, `IsDirty` is true whenever the current value differs from `OriginalValue`.</source>
+        <target>`Immediate` 模式下可选的基准值；非 null 时，当前值与 `OriginalValue` 不同则 `IsDirty` 为 true。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.PlaceholderText">
+        <source>Fallback text shown when the displayed value is null or empty.</source>
+        <target>显示值为 null 或空字符串时的占位文本。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.PreserveDirtyOnExternalUpdate">
+        <source>In `Deferred` mode, preserves the user's dirty `DraftValue` when external polling updates `Value` (default `true`).</source>
+        <target>在 `Deferred` 模式下，外部轮询更新 `Value` 时保留用户未提交的 `DraftValue`（默认 `true`）。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.SelectAllOnEdit">
+        <source>When true (default), entering edit mode selects all text in the default editor.</source>
+        <target>为 true（默认）时进入编辑模式自动全选默认编辑器中的文本。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.Size">
+        <source>Field height and padding preset (`Small`, `Medium`, `Large`).</source>
+        <target>字段高度与内边距预设（`Small`、`Medium`、`Large`）。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.Unit">
+        <source>Optional unit or suffix text such as `"°C"` or `"bar"` (lazily materialized only when non-empty).</source>
+        <target>可选单位或后缀文本，例如 `"°C"` 或 `"bar"`（仅非空时按需创建）。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.Validator">
+        <source>Optional synchronous validator checked before committing an edit; returning `false` marks `IsInvalid` and rejects the commit.</source>
+        <target>可选同步校验器，提交前调用；返回 `false` 时置 `IsInvalid` 为 true 并拒绝提交。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.Value">
+        <source>The bound value (two-way). External updates refresh the resting display without clobbering active edits.</source>
+        <target>双向绑定的值。外部更新会刷新静息展示，但不会覆盖正在进行的编辑。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.ValueChanged">
+        <source>Raised whenever `Value` changes (programmatically or from user commit).</source>
+        <target>`Value` 发生变化时触发（包括代码赋值与用户提交）。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.ValueCommitted">
+        <source>Raised when an edit or deferred draft is committed to `Value`.</source>
+        <target>编辑或延迟草稿提交写入 `Value` 时触发。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.ValueFormatter">
+        <source>Optional formatter applied to the resting display text without mutating `Value`.</source>
+        <target>可选静息显示文本格式化器，不修改 `Value` 本身。</target>
+      </trans-unit>
+      <trans-unit id="LazyValueField.ValueTextAlignment">
+        <source>Horizontal alignment of the resting value text.</source>
+        <target>静息值文本的水平对齐方式。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel">
+        <source>A virtualized, responsive multi-column wrap panel that arranges uniform-width cards into equal columns and realizes only the rows intersecting the effective viewport plus `OverscanRows`, recycling off-screen containers through a pool. Designed as an `ItemsPanel` for dense parameter and diagnostics grids inside a `ScrollViewer` (including multiple grouped lists sharing one outer scroller), and also supports direct `Children` when used standalone.</source>
+        <target>支持虚拟化与响应式多列的等宽流式面板：将等宽卡片排布为多列，仅实例化与有效视口相交的行及 `OverscanRows` 缓冲行，并通过对象池回收离屏容器。专为 `ScrollViewer` 内的高密度参数与诊断网格（含多分组共享外层滚动条）设计，也支持独立使用直接子项。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.ColumnSpacing">
+        <source>Horizontal spacing between adjacent columns.</source>
+        <target>相邻列之间的水平间距。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.Columns">
+        <source>Fixed number of columns when greater than 0; 0 computes columns responsively from `MinItemWidth`.</source>
+        <target>大于 0 时使用固定列数；为 0 时按 `MinItemWidth` 自适应计算列数。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.ItemHeight">
+        <source>Uniform height of each item row. When `NaN` (the default), the height is measured from realized items and kept uniform across rows.</source>
+        <target>每行的统一高度。为 `NaN`（默认）时从已实例化子项测量并保持各行等高。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.MaxColumns">
+        <source>Maximum number of columns when computing columns responsively; 0 means no upper limit.</source>
+        <target>自适应计算列数时的最大列数；0 表示不设上限。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.MinColumns">
+        <source>Minimum number of columns when computing columns responsively (at least 1).</source>
+        <target>自适应计算列数时的最小列数（至少为 1）。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.MinItemWidth">
+        <source>Minimum width of each column when `Columns` is 0 and column count adapts to viewport width.</source>
+        <target>`Columns` 为 0 且列数随视口自适应时的最小列宽。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.OverscanRows">
+        <source>Number of extra rows realized above and below the effective viewport to keep scrolling smooth.</source>
+        <target>在有效视口上下额外实例化的缓冲行数，用于保持滚动顺滑。</target>
+      </trans-unit>
+      <trans-unit id="VirtualizingUniformWrapPanel.RowSpacing">
+        <source>Vertical spacing between adjacent rows.</source>
+        <target>相邻行之间的垂直间距。</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
