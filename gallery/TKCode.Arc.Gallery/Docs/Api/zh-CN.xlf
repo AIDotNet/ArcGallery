@@ -44168,6 +44168,10 @@
         <source>Whether the step has an implicit input when `Inputs` is empty (default true). Turn it off for a step nothing leads into, such as a trigger.</source>
         <target>当 `Inputs` 为空时，步骤是否具有隐式输入（默认 true）。对于没有任何连线指向它的步骤（例如触发器），请将其关闭。</target>
       </trans-unit>
+      <trans-unit id="WorkflowNode.HasDefaultOutput">
+        <source>Whether the step has an implicit output when `Outputs` is empty (default true). Turn it off for a step nothing follows, such as an end step.</source>
+        <target>当 `Outputs` 为空时，步骤是否具有隐式输出（默认 true）。对于后面不再连接其他步骤的节点（例如结束步骤），请将其关闭。</target>
+      </trans-unit>
       <trans-unit id="WorkflowNode.Icon">
         <source>The 20 × 20 mark at the start of the card: a Lucide geometry from `ArcIcons` (drawn as a stroke), an image, or any control.</source>
         <target>卡片起始处的 20 × 20 标记：来自 `ArcIcons` 的 Lucide 几何图形（以描边绘制）、图片或任意控件。</target>

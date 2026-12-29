@@ -143,7 +143,7 @@ A step you move is yours from then on: the canvas no longer arranges it when the
 
 On an editable canvas a card shows its ports when you point at it, select it or focus it: the input on its top side and the outputs on its bottom side (left and right when the workflow runs across). Drag from an output onto another step, or close to one of its inputs, to connect them. While you drag, the steps the connection cannot go to fade, and pointing at one tells you why. Drag the end of an edge off its input to move it to another step, or let go on the empty canvas to remove it. Click an edge to select it (Ctrl / ⌘ + click toggles it, Shift + click adds it); Delete removes it. With the keyboard, C starts a connection from the focused step: when it has several outputs, choose one with the arrow keys and press Enter; then choose a step with the arrow keys and press Enter to connect.
 
-A step without ports has one input and one output of its own (the edge's port is then null). Give a step named ports where the workflow branches, such as the "Yes" and "No" of a condition; their labels always show beside them. Turn `HasDefaultInput` off for a trigger, which nothing leads into.
+A step without ports has one input and one output of its own (the edge's port is then null). Give a step named ports where the workflow branches, such as the "Yes" and "No" of a condition; their labels always show beside them. Turn `HasDefaultInput` off for a trigger, which nothing leads into, and `HasDefaultOutput` off for an end step, which nothing follows.
 
 ```csharp
 var yes = new WorkflowPort(WorkflowPortDirection.Output, "Yes");
